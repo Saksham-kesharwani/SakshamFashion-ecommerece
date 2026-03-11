@@ -1,0 +1,226 @@
+.background {
+    background-color: #f0f2f5;
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: top;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.mainArea {
+    width: 100%;
+    height: fit-content;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transform: translateZ(0);
+}
+
+.infoText {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.editBtn {
+    background: none;
+    border: none;
+    color: #0066cc;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 8px;
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.otpInput {
+    text-align: center;
+    letter-spacing: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 12px;
+}
+
+.resendText {
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    margin-top: 15px;
+}
+
+.textBtn {
+    background: none;
+    border: none;
+    color: #ff3f6c;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 0;
+}
+
+.textBtn:disabled {
+    color: #999;
+    cursor: not-allowed;
+}
+
+.authContainer {
+    padding: 48px 40px;
+}
+
+.header {
+    margin-bottom: 32px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 8px;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.phoneInputContainer {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fff;
+}
+
+.phoneInputContainer:focus-within {
+    border-color: #0066cc;
+    box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+}
+
+.errorContainer {
+    border-color: #e74c3c !important;
+}
+
+.errorContainer:focus-within {
+    box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.1) !important;
+}
+
+.errorMessage {
+    color: #e74c3c;
+    font-size: 13px;
+    margin-top: -4px;
+    font-weight: 500;
+}
+
+.countryCode {
+    padding: 16px;
+    background: #f9f9f9;
+    color: #333;
+    font-weight: 600;
+    font-size: 15px;
+    border-right: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.phoneInput {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    font-size: 15px;
+    outline: none;
+    background: transparent;
+    color: #111;
+    min-width: 0;
+}
+
+.phoneInput::placeholder {
+    color: #999;
+}
+
+.termsText {
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.termsText a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.termsText a:hover {
+    text-decoration: underline;
+}
+
+.submitBtn {
+    background: #0066cc;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.submitBtn:hover {
+    background: #0052a3;
+}
+
+.helpText {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    border-top: 1px solid #eee;
+    padding-top: 24px;
+}
+
+.helpText a {
+    color: #0066cc;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.helpText a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .background {
+        padding: 20px 16px;
+    }
+
+    .authContainer {
+        padding: 32px 24px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+}

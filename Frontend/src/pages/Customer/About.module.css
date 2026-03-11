@@ -1,0 +1,155 @@
+.aboutPage {
+    background: #ffffff;
+}
+
+.hero {
+    height: 400px;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1490481651871-ab68625d5e21?auto=format&fit=crop&q=80&w=2000');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.heroContent h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.heroContent p {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.content {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+.section {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 100px;
+}
+
+.section.reverse {
+    flex-direction: row-reverse;
+}
+
+.textBlock {
+    flex: 1;
+}
+
+.textBlock h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #1a1a1a;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.textBlock h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: #0984e3;
+    border-radius: 2px;
+}
+
+.textBlock p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #4b5563;
+    margin-bottom: 20px;
+}
+
+.imageBlock {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.imageBlock img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+}
+
+.values {
+    text-align: center;
+    margin-top: 120px;
+}
+
+.values h2 {
+    font-size: 36px;
+    margin-bottom: 60px;
+}
+
+.valueGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.valueCard {
+    padding: 40px 30px;
+    background: #f8fafc;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
+}
+
+.valueCard:hover {
+    transform: translateY(-10px);
+    background: #f1f5f9;
+}
+
+.valueCard h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: #1a1a1a;
+}
+
+.valueCard p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 300px;
+    }
+
+    .heroContent h1 {
+        font-size: 32px;
+    }
+
+    .section {
+        flex-direction: column !important;
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .textBlock h2 {
+        font-size: 28px;
+    }
+
+    .imageBlock img {
+        height: 300px;
+    }
+
+    .valueGrid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,266 @@
+.categ {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.collection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 16px 0px;
+    text-align: center;
+    width: 100%;
+    margin: 0 auto;
+    background: #fafafa;
+}
+
+.section:nth-child(odd) {
+    background: #fff;
+}
+
+.productSlider {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px calc((100% - min(1360px, 100%)) / 2);
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.productSlider::-webkit-scrollbar {
+    display: none;
+}
+
+.heading {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.heading::before {
+    content: "";
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #0066cc 0%, #0052a3 100%);
+    position: absolute;
+    left: calc(50% - 40px);
+    bottom: 0px;
+    border-radius: 2px;
+}
+
+.bottomControls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    padding-bottom: 24px;
+}
+
+.viewAllBtnBottom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #0066cc;
+    border: 1px solid #0066cc;
+    padding: 10px 24px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.viewAllBtnBottom:hover {
+    background: #0281ff;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .heading {
+        font-size: 24px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+    }
+
+    .productSlider {
+        padding: 6px 0px 10px;
+        gap: 0px;
+    }
+
+    .bottomControls {
+        gap: 12px;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+    }
+
+    .section {
+        padding: 24px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .heading {
+        font-size: 20px;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+    }
+
+    .productSlider {
+        padding: 4px 0px 8px;
+        gap: 0px;
+    }
+
+    .viewAllBtnBottom {
+        padding: 10px 24px;
+        font-size: 12px;
+        border-radius: 8px;
+    }
+
+    .navButton {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+    }
+
+    .bottomControls {
+        gap: 10px;
+        margin-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .section {
+        padding: 20px 0;
+    }
+}
+
+.whatsappButton {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    background-color: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.whatsappButton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 480px) {
+    .whatsappButton {
+        bottom: 16px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .whatsappButton:hover {
+        transform: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+}
+
+.buttonContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 12px;
+}
+
+.navButton {
+    background-color: #f1f2f6;
+    border: none;
+    color: #2d3436;
+    font-size: 16px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.navButton:hover {
+    background-color: #0984e3;
+    color: #ffffff;
+}
+
+
+.itemCounter {
+    font-size: 13px;
+    color: #666;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.loadingContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    gap: 16px;
+}
+
+.spinner {
+    font-size: 24px;
+    color: #0066cc;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.errorContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 20px 0;
+    background-color: #fee;
+    border: 1px solid #fcc;
+    border-radius: 8px;
+}
+
+.errorText {
+    color: #c33;
+    font-weight: 500;
+    text-align: center;
+}

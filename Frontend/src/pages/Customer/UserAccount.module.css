@@ -1,0 +1,220 @@
+.accountPage {
+    background: #f8fafc;
+    min-height: calc(100vh - 100px);
+    padding: 60px 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+    padding: 0 20px;
+}
+
+.sidebar {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    height: fit-content;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.userBrief {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    background: #0984e3;
+    color: white;
+    font-size: 32px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+}
+
+.userBrief h3 {
+    margin: 0 0 5px;
+    color: #1e293b;
+}
+
+.userBrief p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.navItem {
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: #4b5563;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.navItem:hover {
+    background: #f1f5f9;
+    color: #0984e3;
+}
+
+.navItem.active {
+    background: #e0f2fe;
+    color: #0984e3;
+}
+
+.logoutBtn {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.logoutBtn:hover {
+    background: #fee2e2;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.cardHeader h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.editBtn {
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+}
+
+.editBtn:hover {
+    background: #f8fafc;
+}
+
+.editActions {
+    display: flex;
+    gap: 10px;
+}
+
+.saveBtn {
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancelBtn {
+    background: #f3f4f6;
+    color: #4b5563;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.infoGrid {
+    display: grid;
+    gap: 25px;
+}
+
+.infoGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.infoGroup label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.infoGroup p {
+    font-size: 16px;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.disabledInfo {
+    color: #94a3b8 !important;
+}
+
+.infoGroup input, .infoGroup textarea {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.infoGroup textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 24px;
+    }
+}

@@ -1,0 +1,178 @@
+.heroSection {
+    width: 100%;
+    background: #f0f2f5;
+    overflow: hidden;
+}
+
+.slides {
+    padding: 20px max(12px, calc((100vw - 1360px) / 2));
+    background: #f0f2f5;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    height: 400px;
+    overflow-x: auto;
+    gap: 20px;
+    scrollbar-width: none;
+}
+
+.slide {
+    min-width: min(1360px, calc(100vw - 24px));
+    width: min(1360px, calc(100vw - 24px));
+    height: 400px;
+    border-radius: 24px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.content {
+    text-align: left;
+    color: #fff;
+    z-index: 3;
+    animation: slideIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    max-width: 700px;
+    padding: 0 6%;
+    width: 100%;
+}
+
+.title {
+    font-size: 56px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    font-family: 'Inter', -apple-system, sans-serif;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 32px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+    opacity: 0.95;
+    font-family: 'Inter', sans-serif;
+}
+
+.ctaButton {
+    display: inline-block;
+    padding: 16px 40px;
+    background: #ffffff;
+    color: #1a1a1a;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Inter', sans-serif;
+}
+
+.ctaButton:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    background: #0984e3;
+    /* Premium blue hover */
+    color: #ffffff;
+    /* White text on hover */
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 1024px) {
+    .slides {
+        height: 340px;
+        padding: 16px 16px;
+    }
+
+    .slide {
+        min-width: calc(100vw - 32px);
+        width: calc(100vw - 32px);
+        height: 340px;
+    }
+
+    .title {
+        font-size: 42px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .slides {
+        height: 300px;
+        padding: 12px 12px;
+        gap: 12px;
+    }
+
+    .slide {
+        min-width: calc(100vw - 24px);
+        width: calc(100vw - 24px);
+        height: 300px;
+        border-radius: 16px;
+    }
+
+    .title {
+        font-size: 32px;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+        margin-bottom: 24px;
+    }
+
+    .ctaButton {
+        padding: 12px 32px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slides {
+        height: 240px;
+        padding: 8px 8px;
+        gap: 8px;
+    }
+
+    .slide {
+        min-width: calc(100vw - 16px);
+        width: calc(100vw - 16px);
+        height: 240px;
+        border-radius: 12px;
+    }
+
+    .content {
+        padding: 0 8%;
+    }
+
+    .title {
+        font-size: 24px;
+        letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        margin-bottom: 16px;
+        line-height: 1.4;
+    }
+
+    .ctaButton {
+        padding: 10px 24px;
+        font-size: 11px;
+    }
+}

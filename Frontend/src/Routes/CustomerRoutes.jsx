@@ -1,0 +1,44 @@
+import React from 'react'
+import { Route } from 'react-router-dom'
+import Layout from '../Layouts/Layout'
+import ProtectedRoute from '../components/ui/ProtectedRoute'
+import Home from '../pages/Customer/Home'
+import Products from '../pages/Customer/Products'
+import About from '../pages/Customer/About'
+import Contact from '../pages/Customer/Contact'
+import Cart from '../pages/Customer/Cart'
+import UserAuth from '../pages/Customer/UserAuth'
+import UserAccount from '../pages/Customer/UserAccount'
+import UserOrders from '../pages/Customer/UserOrders'
+import ShippingPolicy from '../pages/Customer/ShippingPolicy'
+import ReturnExchange from '../pages/Customer/ReturnExchange'
+import RefundPolicy from '../pages/Customer/RefundPolicy'
+import SizeGuide from '../pages/Customer/SizeGuide'
+import TermsAndConditions from '../pages/Customer/TermsAndConditions'
+import PrivacyPolicy from '../pages/Customer/PrivacyPolicy'
+import FAQs from '../pages/Customer/FAQs'
+
+
+export const customerRoutes = (
+  <Route element={<Layout />}>
+    <Route path="/" element={<Home />} />
+    <Route path="/products" element={<Products />} />
+    <Route path="/about" element={<About />} />
+    <Route path="/contact" element={<Contact />} />
+    <Route path="/login" element={<UserAuth />} />
+    <Route path="/shipping-policy" element={<ShippingPolicy />} />
+    <Route path="/return-exchange" element={<ReturnExchange />} />
+    <Route path="/refund-policy" element={<RefundPolicy />} />
+    <Route path="/size-guide" element={<SizeGuide />} />
+    <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+    <Route path="/faqs" element={<FAQs />} />
+
+    {/* Protected customer routes */}
+    <Route element={<ProtectedRoute />}>
+      <Route path="/cart" element={<Cart />} />
+      <Route path="/account" element={<UserAccount />} />
+      <Route path="/orders" element={<UserOrders />} />
+    </Route>
+  </Route>
+)

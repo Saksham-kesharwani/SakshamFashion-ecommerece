@@ -1,0 +1,171 @@
+.footer {
+    width: 100%;
+    background-color: rgb(29, 36, 45);
+}
+
+/* ===================== Hero banner strip ===================== */
+.footerImage {
+    height: 220px;
+    background-image:
+        linear-gradient(rgba(29, 36, 45, 0.55), rgba(29, 36, 45, 0.55)),
+        url('/footer-background.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: white;
+    font-weight: 600;
+    font-family: sans-serif;
+    font-style: italic;
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* ===================== Link columns row ===================== */
+.footerDown {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 48px 24px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    /* wraps on small screens */
+    justify-content: space-between;
+    gap: 36px 24px;
+}
+
+/* ===================== Logo + social ===================== */
+.footerLogoSection {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 180px;
+    flex: 1 1 180px;
+}
+
+.logoPart1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.logoPart2 {
+    font-size: 0.85rem;
+    color: #A2A6AD;
+    margin-top: 4px;
+    display: block;
+}
+
+.footerAddress {
+    color: #A2A6AD;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: -6px;
+}
+
+.footerContact {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.footerContact a svg {
+    color: #797D82;
+    font-size: 1.3rem;
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+.footerContact a:hover svg {
+    color: #fff;
+}
+
+/* ===================== Each link group ===================== */
+.footerLinks {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    min-width: 130px;
+    flex: 1 1 130px;
+}
+
+.footerLinkTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #A2A6AD;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.footerLinks span {
+    margin-bottom: 10px;
+}
+
+.footerLinks span a {
+    text-decoration: none;
+    color: #D1D5DB;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.footerLinks span a:hover {
+    color: #ffffff;
+}
+
+/* ===================== Copyright bar ===================== */
+.footerCopyright {
+    text-align: center;
+    color: #A2A6AD;
+    font-size: 0.85rem;
+    padding: 16px 0;
+    border-top: 1px solid #39414A;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 768px) {
+    .footerImage {
+        height: 160px;
+        font-size: 1.4rem;
+    }
+
+    .footerDown {
+        padding: 32px 20px 28px;
+        gap: 28px 20px;
+    }
+
+    .footerLogoSection {
+        flex: 1 1 100%;
+        /* full width on mobile */
+    }
+
+    .footerLinks {
+        flex: 1 1 calc(50% - 20px);
+        /* two columns on tablet */
+        min-width: 130px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footerImage {
+        height: 130px;
+        font-size: 1.15rem;
+    }
+
+    .footerDown {
+        padding: 24px 16px 20px;
+        gap: 24px 16px;
+    }
+
+    .footerLinks {
+        flex: 1 1 calc(50% - 16px);
+        /* keep 2-col grid */
+    }
+
+    .logoPart1 {
+        font-size: 1.4rem;
+    }
+}

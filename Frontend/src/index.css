@@ -1,0 +1,25 @@
+* {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*:focus {
+  outline: none;
+}
+
+:root {
+  --border-color : #E9E9E9;
+  --admin-bg: #f8fafc;
+  --admin-surface: #ffffff;
+  --admin-primary: #0066cc;
+  --admin-primary-hover: #0052a3;
+  --admin-text-main: #0f172a;
+  --admin-text-muted: #64748b;
+  --admin-border: #e2e8f0;
+}
+
+.container {
+  max-width: 1440px;
+}

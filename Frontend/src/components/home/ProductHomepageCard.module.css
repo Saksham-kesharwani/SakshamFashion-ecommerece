@@ -1,0 +1,269 @@
+.card {
+    width: 320px;
+    background: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    border: 1px solid #f0f0f0;
+    position: relative;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+.imageContainer {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #f8f9fa;
+    position: relative;
+    display: flex;
+}
+
+.productImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mainImage {
+    opacity: 1;
+    z-index: 1;
+}
+
+.hoverImage {
+    opacity: 0;
+    z-index: 2;
+}
+
+.card:hover .mainImage {
+    opacity: 0;
+}
+
+.card:hover .hoverImage {
+    opacity: 1;
+}
+
+.badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 2;
+}
+
+.metaData {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+    z-index: 2;
+}
+
+.titleInfo {
+    margin-bottom: 8px;
+}
+
+.title {
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d3436;
+    margin: 0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.priceRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.actionButtons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* space between Buy Now and Cart icon */
+}
+
+.price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0984e3;
+    /* Premium blue accent */
+    letter-spacing: -0.5px;
+}
+
+.buyNowBtn {
+    background: #1a1a1a;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.buyNowBtn:hover {
+    background: #0984e3;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(9, 132, 227, 0.25);
+}
+
+.cartIcon {
+    background: #f1f2f6;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2d3436;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: 16px;
+}
+
+.cartIcon:hover {
+    background: #0984e3;
+    color: #ffffff;
+    transform: rotate(-10deg) scale(1.1);
+    /* Fun micro-animation */
+    box-shadow: 0 6px 15px rgba(9, 132, 227, 0.3);
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .card {
+        width: 260px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .card {
+        width: 50%;
+        border-radius: 0;
+        box-sizing: border-box;
+    }
+
+    .metaData {
+        padding: 7px 8px;
+    }
+
+    .title {
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .price {
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .priceRow {
+        justify-content: flex-start;
+    }
+
+    .buyNowBtn {
+        display: none;
+    }
+
+    .cartIcon {
+        display: none;
+    }
+
+    .badge {
+        top: 6px;
+        left: 6px;
+    }
+
+    /* Disable hover effects for touch devices */
+    .card:hover {
+        transform: none;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        /* Same as default */
+    }
+
+    .card:hover .productImage {
+        transform: none;
+    }
+
+    .card:hover .mainImage {
+        opacity: 1;
+        /* Keep main image visible */
+    }
+
+    .card:hover .hoverImage {
+        opacity: 0;
+        /* Keep hover image hidden */
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .card {
+        width: 50%;
+        border-radius: 0;
+        box-sizing: border-box;
+    }
+
+    .metaData {
+        padding: 5px 7px;
+    }
+
+    .title {
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .price {
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .priceRow {
+        justify-content: flex-start;
+    }
+
+    .buyNowBtn {
+        display: none;
+    }
+
+    .cartIcon {
+        display: none;
+    }
+
+    .badge {
+        top: 5px;
+        left: 5px;
+    }
+}

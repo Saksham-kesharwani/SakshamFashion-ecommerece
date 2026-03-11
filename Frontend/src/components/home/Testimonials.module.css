@@ -1,0 +1,156 @@
+.testimonials {
+    padding: 32px 0;
+    background: #fff;
+    text-align: center;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 32px;
+    position: relative;
+    padding-bottom: 12px;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.5px;
+}
+
+.title::before {
+    content: "";
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #0066cc 0%, #0052a3 100%);
+    position: absolute;
+    left: calc(50% - 40px);
+    bottom: 0px;
+    border-radius: 2px;
+}
+
+.testimonialsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.testimonialCard {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #f0f0f0;
+}
+
+.testimonialCard:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.quoteIcon {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #0066cc;
+    opacity: 0.2;
+    font-size: 24px;
+}
+
+.rating {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.star {
+    color: #ffc107;
+    font-size: 18px;
+    margin: 0 2px;
+}
+
+.text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 25px;
+    font-style: italic;
+    font-family: 'Inter', sans-serif;
+}
+
+.customer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0984e3;
+}
+
+.customerInfo {
+    text-align: left;
+}
+
+.name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 5px 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.location {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .testimonials {
+        padding: 40px 0;
+    }
+
+    .title {
+        font-size: 24px;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+    }
+
+    .testimonialsGrid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .testimonialCard {
+        padding: 20px;
+    }
+
+    .customer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .customerInfo {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 20px;
+        padding-bottom: 16px !important;
+        margin-bottom: 24px;
+        padding: 0 12px 6px;
+    }
+}

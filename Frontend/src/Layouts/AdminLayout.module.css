@@ -1,0 +1,36 @@
+.adminContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--admin-bg, #f8fafc);
+}
+
+.adminContent {
+  display: flex;
+  flex: 1;
+  margin-top: 60px; /* Reduced header height */
+}
+
+.mainContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0; /* Removing padding to allow content to span full width */
+  background-color: #f0f2f5;
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .adminContent {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainContent {
+    padding: 0;
+  }
+}
