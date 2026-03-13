@@ -17,12 +17,15 @@ import SizeGuide from '../pages/Customer/SizeGuide'
 import TermsAndConditions from '../pages/Customer/TermsAndConditions'
 import PrivacyPolicy from '../pages/Customer/PrivacyPolicy'
 import FAQs from '../pages/Customer/FAQs'
+import ProductDetails from '../pages/Customer/ProductDetails'
+import { CartProvider } from '../Context/CartContext'
 
 
 export const customerRoutes = (
-  <Route element={<Layout />}>
+  <Route element={<CartProvider><Layout /></CartProvider>}>
     <Route path="/" element={<Home />} />
     <Route path="/products" element={<Products />} />
+    <Route path="/product/:id" element={<ProductDetails />} />
     <Route path="/about" element={<About />} />
     <Route path="/contact" element={<Contact />} />
     <Route path="/login" element={<UserAuth />} />
@@ -33,10 +36,10 @@ export const customerRoutes = (
     <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
     <Route path="/faqs" element={<FAQs />} />
+    <Route path="/cart" element={<Cart />} />
 
     {/* Protected customer routes */}
     <Route element={<ProtectedRoute />}>
-      <Route path="/cart" element={<Cart />} />
       <Route path="/account" element={<UserAccount />} />
       <Route path="/orders" element={<UserOrders />} />
     </Route>

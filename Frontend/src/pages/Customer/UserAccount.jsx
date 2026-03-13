@@ -3,20 +3,29 @@ import styles from './UserAccount.module.css';
 import { useAuth } from '../../Context/AuthContext';
 import { Link } from 'react-router-dom';
 import { FaUser, FaPhone, FaMapMarkerAlt, FaSignOutAlt } from 'react-icons/fa';
+import axiosClient from '../../api/axiosClient';
+import { toast } from 'react-toastify';
 
 function UserAccount() {
-    const { user, logout } = useAuth();
+    const { user, setUser, logout, handleAuthentication } = useAuth();
     const [isEditing, setIsEditing] = useState(false);
     const [profile, setProfile] = useState({
         name: user?.name || 'Customer Name',
         phone: user?.phone || '+91 00000 00000',
         email: user?.email || 'customer@example.com',
-        address: '123, Street Name, City, State, 123456'
+        address: user?.address || ''
     });
 
-    const handleSave = () => {
-        setIsEditing(false);
-        // Save logic here
+    const handleSave = async () => {
+        try {
+            const res = await axiosClient.put('/auth/profile', profile);
+            toast.success("Profile updated successfully!");
+            setUser(res.data);
+            setIsEditing(false);
+        } catch (error) {
+            toast.error(error.response?.data?.message || "Failed to update profile");
+            console.error(error);
+        }
     };
 
     return (
@@ -32,7 +41,7 @@ function UserAccount() {
                     </div>
                     <nav className={styles.nav}>
                         <button className={styles.navItem + ' ' + styles.active}>Profile Info</button>
-                        <button className={styles.navItem} onClick={() => window.location.href='/orders'}>My Orders</button>
+                        <button className={styles.navItem} onClick={() => window.location.href = '/orders'}>My Orders</button>
                         <button className={styles.logoutBtn} onClick={logout}>
                             <FaSignOutAlt /> Logout
                         </button>
@@ -57,7 +66,7 @@ function UserAccount() {
                             <div className={styles.infoGroup}>
                                 <label><FaUser /> Full Name</label>
                                 {isEditing ? (
-                                    <input type="text" value={profile.name} onChange={(e) => setProfile({...profile, name: e.target.value})} />
+                                    <input type="text" value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} />
                                 ) : (
                                     <p>{profile.name}</p>
                                 )}
@@ -69,7 +78,7 @@ function UserAccount() {
                             <div className={styles.infoGroup}>
                                 <label><FaMapMarkerAlt /> Default Address</label>
                                 {isEditing ? (
-                                    <textarea value={profile.address} onChange={(e) => setProfile({...profile, address: e.target.value})} />
+                                    <textarea value={profile.address} onChange={(e) => setProfile({ ...profile, address: e.target.value })} />
                                 ) : (
                                     <p>{profile.address}</p>
                                 )}

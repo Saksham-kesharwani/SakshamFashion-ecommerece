@@ -16,6 +16,10 @@ const customerSchema = new Schema({
     type: Number,
     required: true,
     unique: true
+  },
+  address: {
+    type: String,
+    default: ""
   }
 });
 

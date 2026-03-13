@@ -8,16 +8,16 @@ function UserAuth() {
     // Component States
     // step 1: phone input, step 2: otp input, step 3: registration (if new)
     const [step, setStep] = useState(1);
-    
+
     // User Data State
     const [phone, setPhone] = useState('');
     const [otp, setOtp] = useState('');
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
-    
+
     // Auth metadata
     const [userExists, setUserExists] = useState(false);
-    
+
     // Status UI State
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -77,20 +77,20 @@ function UserAuth() {
             return setError('Please enter the 6-digit OTP');
         }
 
-        if (!userExists) {
-            // New user - OTP will be verified during Registration
-            setStep(3);
-            return;
-        }
-
-        // Existing user - verify and login
         setIsLoading(true);
         setError('');
 
         try {
             const res = await axiosClient.post('/auth/verify-otp-login', { phone, otp });
-            handleAuthentication(res.data.user, res.data.token);
-            navigate('/');
+            
+            if (res.data.newUser) {
+                // Verified but user doesn't exist - move to registration
+                setStep(3);
+            } else {
+                // Existing user - login
+                handleAuthentication(res.data.user, res.data.token);
+                navigate('/');
+            }
         } catch (err) {
             setError(err.response?.data?.message || 'Invalid OTP');
         } finally {
@@ -140,7 +140,7 @@ function UserAuth() {
                 </div>
             </div>
             {error && <div className={styles.errorMessage}>{error}</div>}
-            
+
             <p className={styles.termsText}>
                 By continuing, I agree to the <a href="#">Terms of Use</a> & <a href="#">Privacy Policy</a>
             </p>
@@ -174,7 +174,7 @@ function UserAuth() {
             <button type="submit" className={styles.submitBtn} disabled={isLoading}>
                 {isLoading ? 'Verifying...' : (userExists ? 'Login' : 'Verify & Continue')}
             </button>
-            
+
             <div className={styles.resendText}>
                 Didn't receive code? <button type="button" onClick={submitPhone} className={styles.textBtn} disabled={isLoading}>Resend OTP</button>
             </div>
@@ -184,13 +184,13 @@ function UserAuth() {
     const renderStep3 = () => (
         <form className={styles.form} onSubmit={submitRegistration} noValidate>
             <p className={styles.infoText}>Almost there! Please provide your details to complete registration.</p>
-            
+
             <div className={styles.inputGroup}>
                 <input
                     type="text"
                     placeholder="Full Name"
                     value={name}
-                    onChange={(e) => {setName(e.target.value); setError('');}}
+                    onChange={(e) => { setName(e.target.value); setError(''); }}
                     className={`${styles.phoneInput} ${styles.fullWidthInput}`}
                     autoFocus
                 />
@@ -200,7 +200,7 @@ function UserAuth() {
                     type="email"
                     placeholder="Email Address"
                     value={email}
-                    onChange={(e) => {setEmail(e.target.value); setError('');}}
+                    onChange={(e) => { setEmail(e.target.value); setError(''); }}
                     className={`${styles.phoneInput} ${styles.fullWidthInput}`}
                 />
             </div>

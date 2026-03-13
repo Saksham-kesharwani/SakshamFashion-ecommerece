@@ -5,12 +5,17 @@ import { FaShoppingBag, FaBars, FaTimes } from 'react-icons/fa'
 import { IoNotifications } from 'react-icons/io5'
 import { CiSearch } from 'react-icons/ci'
 import { useAuth } from '../../Context/AuthContext'
+import { useCart } from '../../Context/CartContext'
 
 function NavBar() {
     const { user } = useAuth();
+    const { cart, cartCount } = useCart();
     const [search, setSearch] = useState('')
     const [menuOpen, setMenuOpen] = useState(false)
     const navigate = useNavigate()
+
+    // calculate total amount in cart
+    const cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
     const handleSearch = (e) => {
         e.preventDefault()
@@ -73,7 +78,17 @@ function NavBar() {
                 </form>
 
                 <div className={styles.Buttons}>
-                    <Link to="/cart" className={styles.cart} aria-label="Cart"><FaShoppingBag /></Link>
+                    <Link to="/cart" className={styles.cart}>
+                        <div className={styles.cartWrapper} aria-label="Cart">
+                            <FaShoppingBag />
+                            {cartCount > 0 && (
+                                <span className={styles.cartBadgeCount}>{cartCount}</span>
+                            )}
+                        </div>
+                        {cartTotal > 0 && (
+                            <span className={styles.cartTotal}>₹{cartTotal.toLocaleString('en-IN')}</span>
+                        )}
+                    </Link>
                     <button className={styles.notification} aria-label="Notifications"><IoNotifications /></button>
                 </div>
             </div>

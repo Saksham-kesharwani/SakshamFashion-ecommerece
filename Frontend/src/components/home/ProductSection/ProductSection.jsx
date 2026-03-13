@@ -29,6 +29,7 @@ const ProductSection = ({
                         {products.map((elem) => (
                             <ProductHomepageCard 
                                 key={elem._id} 
+                                product={elem}
                                 images={elem.images} 
                                 title={elem.title} 
                                 price={elem.price} 

@@ -13,7 +13,9 @@ app.use(express.urlencoded({ extended: true }));
 
 const authRoutes = require("./Routes/authRoutes");
 const productRoutes = require("./Routes/productRoutes");
+const cartRoutes = require("./Routes/cartRoutes");
 const statsRoutes = require("./Routes/statsRoutes");
+const orderRoutes = require("./Routes/orderRoutes");
 
 // MongoDB Connection
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/sakshamfashion";
@@ -24,6 +26,8 @@ mongoose.connect(MONGODB_URI)
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/cart", cartRoutes);
+app.use("/api/orders", orderRoutes);
 app.use("/stats", statsRoutes);
 
 app.listen(PORT, '0.0.0.0', () => {

@@ -1,46 +1,63 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import styles from './Cart.module.css';
 import { FaTrash, FaPlus, FaMinus, FaArrowLeft } from 'react-icons/fa';
+import { useCart } from '../../Context/CartContext';
+import { useAuth } from '../../Context/AuthContext';
+import axiosClient from '../../api/axiosClient';
+import { toast } from 'react-toastify';
 
 function Cart() {
-    // Mock data for cart items
-    const [cartItems, setCartItems] = useState([
-        {
-            _id: '1',
-            title: 'Cotton Linen Shirt',
-            price: 1299,
-            quantity: 1,
-            images: ['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&q=80&w=200'],
-            size: 'M',
-            category: 'Shirts'
-        },
-        {
-            _id: '2',
-            title: 'Slim Fit Jeans',
-            price: 2499,
-            quantity: 1,
-            images: ['https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&q=80&w=200'],
-            size: '32',
-            category: 'Jeans'
-        }
-    ]);
+    const { cart, removeFromCart, updateQuantity, clearCart, cartCount } = useCart();
+    const { user } = useAuth();
+    const navigate = useNavigate();
+    const [isCheckingOut, setIsCheckingOut] = useState(false);
 
-    const updateQuantity = (id, delta) => {
-        setCartItems(prev => prev.map(item => 
-            item._id === id ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item
-        ));
-    };
-
-    const removeItem = (id) => {
-        setCartItems(prev => prev.filter(item => item._id !== id));
-    };
-
-    const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+    const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
     const shipping = subtotal > 0 ? 99 : 0;
     const total = subtotal + shipping;
 
-    if (cartItems.length === 0) {
+    const handleCheckout = async () => {
+        if (!user) {
+            toast.info("Please login to proceed to checkout");
+            navigate('/login');
+            return;
+        }
+        if (!user.address) {
+            toast.warn("Please add a delivery address in your profile before checking out");
+            navigate('/account');
+            return;
+        }
+
+        try {
+            setIsCheckingOut(true);
+            const orderData = {
+                items: cart.map(item => ({
+                    product: item._id,
+                    title: item.title,
+                    price: item.price,
+                    size: item.size,
+                    quantity: item.quantity,
+                    image: item.images && item.images.length > 0 ? item.images[0] : ''
+                })),
+                totalAmount: total,
+                shippingAddress: user.address,
+                paymentMethod: 'COD'
+            };
+
+            await axiosClient.post('/orders', orderData);
+            toast.success("Order placed successfully!");
+            await clearCart(); // Clear frontend state since backend is cleared
+            navigate('/orders');
+        } catch (error) {
+            console.error(error);
+            toast.error(error.response?.data?.message || "Failed to place order");
+        } finally {
+            setIsCheckingOut(false);
+        }
+    };
+
+    if (cartCount === 0) {
         return (
             <div className={styles.emptyCart}>
                 <div className={styles.emptyIcon}>🛒</div>
@@ -57,11 +74,11 @@ function Cart() {
                 <div className={styles.cartList}>
                     <div className={styles.header}>
                         <h1>Shopping Cart</h1>
-                        <span>{cartItems.length} Items</span>
+                        <span>{cartCount} Items</span>
                     </div>
 
                     <div className={styles.items}>
-                        {cartItems.map(item => (
+                        {cart.map(item => (
                             <div key={item._id} className={styles.cartItem}>
                                 <div className={styles.itemImage}>
                                     <img src={item.images[0]} alt={item.title} />
@@ -69,7 +86,7 @@ function Cart() {
                                 <div className={styles.itemInfo}>
                                     <div className={styles.itemHeader}>
                                         <h3>{item.title}</h3>
-                                        <button className={styles.removeBtn} onClick={() => removeItem(item._id)}>
+                                        <button className={styles.removeBtn} onClick={() => removeFromCart(item._id, item.size)}>
                                             <FaTrash />
                                         </button>
                                     </div>
@@ -77,9 +94,9 @@ function Cart() {
                                     
                                     <div className={styles.itemControls}>
                                         <div className={styles.quantity}>
-                                            <button onClick={() => updateQuantity(item._id, -1)}><FaMinus /></button>
+                                            <button onClick={() => updateQuantity(item._id, item.size, item.quantity - 1)}><FaMinus /></button>
                                             <span>{item.quantity}</span>
-                                            <button onClick={() => updateQuantity(item._id, 1)}><FaPlus /></button>
+                                            <button onClick={() => updateQuantity(item._id, item.size, item.quantity + 1)}><FaPlus /></button>
                                         </div>
                                         <div className={styles.itemPrice}>
                                             ₹{item.price * item.quantity}
@@ -114,8 +131,8 @@ function Cart() {
                         <span>₹{total}</span>
                     </div>
 
-                    <button className={styles.checkoutBtn} onClick={() => alert('Proceeding to Checkout...')}>
-                        Proceed to Checkout
+                    <button className={styles.checkoutBtn} onClick={handleCheckout} disabled={isCheckingOut}>
+                        {isCheckingOut ? 'Processing...' : 'Proceed to Checkout'}
                     </button>
 
                     <div className={styles.paymentMethods}>

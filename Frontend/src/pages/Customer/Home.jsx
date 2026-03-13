@@ -134,47 +134,47 @@ function Home() {
         </div>
       )}
 
-      <ProductSection 
-          title="Featured Products" 
-          products={getSectionProducts('featured')} 
-          loading={loading} 
-          sectionKey="featured" 
-          sliderRef={(el) => sliderRefs.current['featured'] = el} 
+      <ProductSection
+        title="Featured Products"
+        products={getSectionProducts('featured')}
+        loading={loading}
+        sectionKey="featured"
+        sliderRef={(el) => sliderRefs.current['featured'] = el}
       />
-      <ProductSection 
-          title="T-Shirts" 
-          products={getSectionProducts('tshirts')} 
-          loading={loading} 
-          sectionKey="tshirts" 
-          sliderRef={(el) => sliderRefs.current['tshirts'] = el} 
+      <ProductSection
+        title="T-Shirts"
+        products={getSectionProducts('tshirts')}
+        loading={loading}
+        sectionKey="tshirts"
+        sliderRef={(el) => sliderRefs.current['tshirts'] = el}
       />
-      <ProductSection 
-          title="Sweaters" 
-          products={getSectionProducts('sweaters')} 
-          loading={loading} 
-          sectionKey="sweaters" 
-          sliderRef={(el) => sliderRefs.current['sweaters'] = el} 
+      <ProductSection
+        title="Sweaters"
+        products={getSectionProducts('sweaters')}
+        loading={loading}
+        sectionKey="sweaters"
+        sliderRef={(el) => sliderRefs.current['sweaters'] = el}
       />
-      <ProductSection 
-          title="Jeans" 
-          products={getSectionProducts('jeans')} 
-          loading={loading} 
-          sectionKey="jeans" 
-          sliderRef={(el) => sliderRefs.current['jeans'] = el} 
+      <ProductSection
+        title="Jeans"
+        products={getSectionProducts('jeans')}
+        loading={loading}
+        sectionKey="jeans"
+        sliderRef={(el) => sliderRefs.current['jeans'] = el}
       />
-      <ProductSection 
-          title="Shirts" 
-          products={getSectionProducts('shirts')} 
-          loading={loading} 
-          sectionKey="shirts" 
-          sliderRef={(el) => sliderRefs.current['shirts'] = el} 
+      <ProductSection
+        title="Shirts"
+        products={getSectionProducts('shirts')}
+        loading={loading}
+        sectionKey="shirts"
+        sliderRef={(el) => sliderRefs.current['shirts'] = el}
       />
-      <ProductSection 
-          title="Pants" 
-          products={getSectionProducts('pants')} 
-          loading={loading} 
-          sectionKey="pants" 
-          sliderRef={(el) => sliderRefs.current['pants'] = el} 
+      <ProductSection
+        title="Pants"
+        products={getSectionProducts('pants')}
+        loading={loading}
+        sectionKey="pants"
+        sliderRef={(el) => sliderRefs.current['pants'] = el}
       />
 
       <Testimonials />

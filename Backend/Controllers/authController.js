@@ -59,10 +59,14 @@ const verifyOtpLogin = async (req, res) => {
         // Check if user exists
         const user = await Customer.findOne({ phone });
         if (!user) {
-            return res.status(400).json({ message: 'User does not exist. Please register.' });
+            // If new user, do NOT delete OTP record yet as it's needed for registration verification
+            return res.json({
+                message: 'OTP verified. Please complete registration.',
+                newUser: true
+            });
         }
 
-        // OTP valid, delete the record
+        // Existing user - OTP valid, delete the record
         await OtpUser.deleteOne({ _id: otpRecord._id });
 
         // Generate JWT
@@ -149,22 +153,50 @@ const registerUser = async (req, res) => {
 // @desc Verify token and return user details (used by AuthContext)
 const getUserDetails = async (req, res) => {
     try {
-        const authHeader = req.header('Authorization');
-        const token = authHeader && authHeader.split(' ')[1];
-        
-        if (!token) {
-            return res.status(401).json({ message: 'No token, authorization denied' });
-        }
-
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secretkey');
-        const user = await Customer.findById(decoded.user.id);
+        const user = await Customer.findById(req.user.id);
         
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
         res.json(user);
     } catch (err) {
-        res.status(401).json({ message: 'Token is not valid' });
+        console.error(err);
+        res.status(500).json({ message: 'Server error' });
+    }
+};
+
+// @desc Update user profile details
+const updateProfile = async (req, res) => {
+    try {
+        const { name, email, phone, address } = req.body;
+        
+        let user = await Customer.findById(req.user.id);
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        // Optional: Check if new email/phone already used by someone else
+        if (email && email !== user.email) {
+            const existingEmail = await Customer.findOne({ email, _id: { $ne: user._id } });
+            if (existingEmail) return res.status(400).json({ message: 'Email already in use' });
+        }
+        if (phone && phone !== user.phone) {
+            const existingPhone = await Customer.findOne({ phone, _id: { $ne: user._id } });
+            if (existingPhone) return res.status(400).json({ message: 'Phone already in use' });
+        }
+
+        user.name = name || user.name;
+        user.email = email || user.email;
+        user.phone = phone || user.phone;
+        if (address !== undefined) {
+            user.address = address;
+        }
+
+        await user.save();
+        res.json(user);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error updating profile' });
     }
 };
 
@@ -172,5 +204,6 @@ module.exports = {
     requestOtp,
     verifyOtpLogin,
     registerUser,
-    getUserDetails
+    getUserDetails,
+    updateProfile
 };

@@ -1,43 +1,36 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from './UserOrders.module.css';
 import StatusBadge from '../../components/ui/StatusBadge/StatusBadge';
+import axiosClient from '../../api/axiosClient';
+import { toast } from 'react-toastify';
 
 function UserOrders() {
-    // Mock data for user orders
-    const orders = [
-        {
-            id: '#SF-10254',
-            date: 'Oct 24, 2023',
-            total: 3897,
-            status: 'Delivered',
-            items: [
-                { title: 'Cotton Linen Shirt', quantity: 1 },
-                { title: 'Slim Fit Jeans', quantity: 1 }
-            ]
-        },
-        {
-            id: '#SF-10255',
-            date: 'Oct 26, 2023',
-            total: 1299,
-            status: 'Shipped',
-            items: [
-                { title: 'Graphic Tee', quantity: 1 }
-            ]
-        },
-        {
-            id: '#SF-10256',
-            date: 'Oct 28, 2023',
-            total: 4500,
-            status: 'Pending',
-            items: [
-                { title: 'Winter Jacket', quantity: 1 }
-            ]
-        }
-    ];
+    const [orders, setOrders] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchOrders = async () => {
+            try {
+                const res = await axiosClient.get('/orders/myorders');
+                setOrders(res.data);
+            } catch (error) {
+                console.error(error);
+                toast.error("Failed to load orders");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchOrders();
+    }, []);
+
+    if (loading) {
+        return <div className={styles.ordersPage}><div className={styles.container}>Loading orders...</div></div>;
+    }
 
     return (
         <div className={styles.ordersPage}>
-            <div className={styles.container}>
+                    <div className={styles.container}>
                 <div className={styles.header}>
                     <h1>My Orders</h1>
                     <p>Track your orders and view order history</p>
@@ -58,7 +51,10 @@ function UserOrders() {
                                 <div className={styles.orderBody}>
                                     <div className={styles.itemList}>
                                         {order.items.map((item, idx) => (
-                                            <p key={idx}>{item.title} x {item.quantity}</p>
+                                            <div key={idx} style={{display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px'}}>
+                                                {item.image && <img src={item.image} alt={item.title} style={{width: '40px', height: '40px', objectFit: 'cover', borderRadius: '4px'}} />}
+                                                <p style={{margin: 0}}>{item.title} x {item.quantity} (Size: {item.size})</p>
+                                            </div>
                                         ))}
                                     </div>
                                     <div className={styles.orderTotal}>

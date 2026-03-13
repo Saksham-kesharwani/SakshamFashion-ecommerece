@@ -64,6 +64,7 @@ header {
     white-space: nowrap;
     color: #0066cc;
     text-decoration: none;
+    line-height: 0.8;
 }
 
 /* ===================== Search field ===================== */
@@ -135,13 +136,28 @@ header {
     align-items: center;
 }
 
-.cart,
-.notification {
+/* wrapper to position badges */
+.cartWrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
     background: transparent;
     border: none;
     font-size: 20px;
     cursor: pointer;
-    padding: 8px;
+    padding: 3px;
+    color: #6d6d6d;
+    transition: color 0.2s ease, transform 0.2s ease;
+    border-radius: 8px;
+}
+
+.cart,
+.notification {
+    background: transparent;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 3px;
     display: flex;
     align-items: center;
     color: #6d6d6d;
@@ -149,10 +165,39 @@ header {
     border-radius: 8px;
 }
 
-.cart:hover,
+.cartWrapper:hover,
 .notification:hover {
     color: #111;
+}
+
+.notification:hover {
     transform: scale(1.05);
+}
+
+/* badge for item count */
+.cartBadgeCount {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #e63946;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+/* total cart amount display */
+.cartTotal {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-left: 8px;
 }
 
 /* Hamburger — hidden on desktop */
@@ -226,6 +271,13 @@ header {
     color: #0b5ed7;
 }
 
+.cart {
+    background-color: #ffffff;
+    padding: 4px 6px !important;
+    border: 1px solid #f0f2f5;
+    text-decoration: none;
+}
+
 /* ===================== Responsive ===================== */
 
 /* Tablet/Mobile ≤768px — always show search bar, wrap it below logo */
@@ -235,8 +287,8 @@ header {
     }
 
     .mainNav {
-        padding: 8px 14px;
-        gap: 10px;
+        padding: 5px 5px 10px 5px !important;
+        gap: 4px !important;
         flex-wrap: wrap;
     }
 
@@ -264,15 +316,15 @@ header {
     }
 
     .hamburger {
-        padding: 2px !important;
+        padding: 0px 2px !important;
         display: flex;
         order: 0;
     }
 
     .cart,
     .notification {
-        font-size: 18px;
-        padding: 6px;
+        font-size: 25px;
+        padding: 3px;
     }
 }
 
@@ -298,7 +350,10 @@ header {
     }
 
     .mainNav {
-        padding: 8px 10px;
-        gap: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 8px 6px;
+        gap: 2px;
     }
 }

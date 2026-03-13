@@ -1,21 +1,21 @@
 .cartPage {
     background: #f8fafc;
     min-height: calc(100vh - 200px);
-    padding: 60px 0;
+    padding: 15px 0;
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1360px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 380px;
-    gap: 40px;
-    padding: 0 20px;
+    gap: 10px;
+    padding: 0 10px;
 }
 
 .cartList {
     background: #ffffff;
-    border-radius: 20px;
+    border-radius: 10px;
     padding: 40px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.03);
 }
@@ -24,14 +24,14 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 40px;
-    padding-bottom: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
     border-bottom: 1px solid #f1f5f9;
 }
 
 .header h1 {
     font-size: 28px;
-    font-weight: 800;
+    font-weight: 650;
     color: #1a1a1a;
 }
 
@@ -62,7 +62,7 @@
 .itemImage {
     width: 120px;
     height: 150px;
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -152,7 +152,7 @@
 
 .itemPrice {
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 600;
     color: #1a1a1a;
 }
 
@@ -168,7 +168,7 @@
 
 .summary {
     background: #ffffff;
-    border-radius: 20px;
+    border-radius: 8px;
     padding: 40px;
     height: fit-content;
     box-shadow: 0 10px 30px rgba(0,0,0,0.03);
@@ -178,7 +178,7 @@
 
 .summary h2 {
     font-size: 20px;
-    font-weight: 800;
+    font-weight: 650;
     margin-bottom: 30px;
 }
 
@@ -195,7 +195,7 @@
     padding-top: 20px;
     border-top: 1px dashed #e2e8f0;
     color: #1a1a1a;
-    font-weight: 800;
+    font-weight: 650;
     font-size: 18px;
 }
 
@@ -276,11 +276,17 @@
     .container {
         grid-template-columns: 1fr;
     }
+    .header h1 {
+        font-size: 20px;
+    }
+    .header span {
+        font-size: 14px;
+    }
 }
 
 @media (max-width: 640px) {
     .cartList, .summary {
-        padding: 20px;
+        padding: 12px;
     }
 
     .itemImage {

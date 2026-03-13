@@ -1,20 +1,40 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import styles from './AdminPageTemplate.module.css'
 import AdminTable from '../../components/ui/AdminTable/AdminTable'
 import StatusBadge from '../../components/ui/StatusBadge/StatusBadge'
+import axiosClient from '../../api/axiosClient'
+import { toast } from 'react-toastify'
 
 function AdminOrders() {
   const [filter, setFilter] = useState('All');
-  
-  // Mock Data
-  const [orders, setOrders] = useState([
-    { id: '#ORD-001', customer: 'John Doe', items: '2x T-Shirt, 1x Jeans', total: '₹2,599', date: '2023-10-25', status: 'Pending' },
-    { id: '#ORD-002', customer: 'Jane Smith', items: '1x Sneakers', total: '₹3,499', date: '2023-10-24', status: 'Shipped' },
-    { id: '#ORD-003', customer: 'Alice Johnson', items: '3x Socks', total: '₹599', date: '2023-10-23', status: 'Delivered' },
-    { id: '#ORD-004', customer: 'Bob Brown', items: '1x Jacket', total: '₹4,150', date: '2023-10-22', status: 'Pending' },
-    { id: '#ORD-005', customer: 'Charlie Davis', items: '1x Cap', total: '₹499', date: '2023-10-21', status: 'Cancelled' },
-    { id: '#ORD-006', customer: 'Eve White', items: '2x T-Shirt', total: '₹1,598', date: '2023-10-20', status: 'Shipped' },
-  ]);
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchOrders = async () => {
+      try {
+        const res = await axiosClient.get('/orders/all');
+        setOrders(res.data);
+      } catch (error) {
+        console.error("Error fetching admin orders:", error);
+        toast.error("Failed to load orders");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchOrders();
+  }, []);
+
+  const handleStatusChange = async (orderId, newStatus) => {
+    try {
+      const res = await axiosClient.put(`/orders/${orderId}/status`, { status: newStatus });
+      toast.success(`Order ${res.data.id} marked as ${newStatus}`);
+      setOrders(prev => prev.map(o => o._id === orderId ? res.data : o));
+    } catch (error) {
+      console.error("Error updating order status", error);
+      toast.error(error.response?.data?.message || "Failed to update status");
+    }
+  };
 
   const filteredOrders = filter === 'All' ? orders : orders.filter(order => order.status === filter);
 
@@ -68,19 +88,22 @@ function AdminOrders() {
                         },
                         {
                             header: 'Customer',
-                            accessor: 'customer'
+                            accessor: 'customerName'
                         },
                         {
                             header: 'Items Summary',
-                            render: (row) => (
-                                <span style={{ maxWidth: '200px', display: 'inline-block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', verticalAlign: 'bottom' }}>
-                                    {row.items}
+                            render: (row) => {
+                                const summary = row.items.map(i => `${i.quantity}x ${i.title}`).join(', ');
+                                return (
+                                <span style={{ maxWidth: '200px', display: 'inline-block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', verticalAlign: 'bottom' }} title={summary}>
+                                    {summary}
                                 </span>
-                            )
+                                )
+                            }
                         },
                         {
                             header: 'Total',
-                            accessor: 'total'
+                            render: (row) => `₹${row.total}`
                         },
                         {
                             header: 'Date',
@@ -92,7 +115,7 @@ function AdminOrders() {
                         },
                         {
                             header: 'Actions',
-                            render: () => (
+                            render: (row) => (
                                 <select
                                     style={{
                                         padding: '6px',
@@ -102,10 +125,11 @@ function AdminOrders() {
                                         outline: 'none',
                                         cursor: 'pointer'
                                     }}
-                                    defaultValue=""
+                                    value={row.status}
+                                    onChange={(e) => handleStatusChange(row._id, e.target.value)}
                                 >
-                                    <option value="" disabled>Update Status</option>
                                     <option value="Pending">Pending</option>
+                                    <option value="Processing">Processing</option>
                                     <option value="Shipped">Shipped</option>
                                     <option value="Delivered">Delivered</option>
                                     <option value="Cancelled">Cancelled</option>
