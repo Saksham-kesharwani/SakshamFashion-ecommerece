@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './ProductHomepageCard.module.css';
 import { useCart } from '../../Context/CartContext';
@@ -19,16 +19,36 @@ const CartIcon = () => (
 
 const ProductHomepageCard = ({ product, images, title, price }) => {
     const { cart, addToCart } = useCart();
-    const mainImage = images && images.length > 0 ? images[0] : '';
-    const hoverImage = images && images.length > 1 ? images[1] : mainImage;
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [isHovered, setIsHovered] = useState(false);
+
+    useEffect(() => {
+        let interval;
+        if (isHovered && images && images.length > 1) {
+            interval = setInterval(() => {
+                setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
+            }, 900); // Cycle every 1 second
+        } else {
+            setCurrentImageIndex(0);
+        }
+
+        return () => {
+            if (interval) clearInterval(interval);
+        };
+    }, [isHovered, images]);
 
     const handleAddToCart = () => {
+        const currentImage = images && images.length > 0 ? images[0] : '';
         addToCart(product || { images, title, price }, "M", 1);
         console.log(cart);
     };
 
     return (
-        <div className={styles.card}>
+        <div 
+            className={styles.card}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+        >
             {/* Product Image */}
             <Link
                 to={`/product/${product?._id}`}
@@ -36,19 +56,31 @@ const ProductHomepageCard = ({ product, images, title, price }) => {
                 style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
             >
                 <div className={styles.imageContainer}>
-                    <img
-                        src={mainImage}
-                        alt={title}
-                        className={`${styles.productImage} ${styles.mainImage}`}
-                    />
-                    {hoverImage && hoverImage !== mainImage && (
-                        <img
-                            src={hoverImage}
-                            alt={`${title} hover`}
-                            className={`${styles.productImage} ${styles.hoverImage}`}
-                        />
+                    {images && images.length > 0 ? (
+                        images.map((img, index) => (
+                            <img
+                                key={index}
+                                src={img}
+                                alt={`${title} ${index + 1}`}
+                                className={`${styles.productImage} ${index === currentImageIndex ? styles.activeImage : styles.inactiveImage}`}
+                            />
+                        ))
+                    ) : (
+                        <div className={styles.placeholderImage}>No Image</div>
                     )}
                     <div className={styles.badge}>Trending</div>
+                    
+                    {/* Image indicators */}
+                    {images && images.length > 1 && isHovered && (
+                        <div className={styles.indicators}>
+                            {images.map((_, index) => (
+                                <div 
+                                    key={index}
+                                    className={`${styles.indicator} ${index === currentImageIndex ? styles.activeIndicator : ''}`}
+                                />
+                            ))}
+                        </div>
+                    )}
                 </div>
             </Link>
 

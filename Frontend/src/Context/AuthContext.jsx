@@ -1,6 +1,7 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import Cookies from 'js-cookie';
 import axiosClient from '../api/axiosClient';
+import { toast } from 'react-toastify';
 
 const AuthContext = createContext();
 
@@ -42,6 +43,7 @@ export const AuthProvider = ({ children }) => {
 
     const logout = () => {
         Cookies.remove('token');
+        toast.success("Logout Successfull");
         setUser(null);
     };
 

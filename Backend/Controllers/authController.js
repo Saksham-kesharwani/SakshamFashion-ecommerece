@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
 const Customer = require('../Models/customerModel');
 const OtpUser = require('../Models/otpModel');
 
@@ -200,10 +201,80 @@ const updateProfile = async (req, res) => {
     }
 };
 
+// @desc Update user password
+const updatePassword = async (req, res) => {
+    try {
+        const { currentPassword, newPassword } = req.body;
+
+        const user = await Customer.findById(req.user.id).select('+password');
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        // Only check current password if it exists (for users who registered via OTP and haven't set a password yet)
+        if (user.password) {
+            const isMatch = await bcrypt.compare(currentPassword, user.password);
+            if (!isMatch) return res.status(400).json({ message: 'Incorrect current password' });
+        }
+
+        const salt = await bcrypt.genSalt(10);
+        user.password = await bcrypt.hash(newPassword, salt);
+        await user.save();
+        res.json({ message: 'Password updated successfully' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Error updating password' });
+    }
+};
+
+// @desc Add new address
+const addAddress = async (req, res) => {
+    try {
+        const { type, address, isDefault } = req.body;
+        const user = await Customer.findById(req.user.id);
+        if (isDefault) user.addresses.forEach(a => a.isDefault = false);
+        user.addresses.push({ type, address, isDefault });
+        await user.save();
+        res.json(user.addresses);
+    } catch (err) {
+        res.status(500).json({ message: 'Error adding address' });
+    }
+};
+
+// @desc Delete address
+const deleteAddress = async (req, res) => {
+    try {
+        const user = await Customer.findById(req.user.id);
+        user.addresses = user.addresses.filter(a => a._id.toString() !== req.params.id);
+        await user.save();
+        res.json(user.addresses);
+    } catch (err) {
+        res.status(500).json({ message: 'Error deleting address' });
+    }
+};
+
+// @desc Set default address
+const setDefaultAddress = async (req, res) => {
+    try {
+        const user = await Customer.findById(req.user.id);
+        user.addresses.forEach(a => {
+            a.isDefault = a._id.toString() === req.params.id;
+        });
+        await user.save();
+        res.json(user.addresses);
+    } catch (err) {
+        res.status(500).json({ message: 'Error setting default address' });
+    }
+};
+
 module.exports = {
     requestOtp,
     verifyOtpLogin,
     registerUser,
     getUserDetails,
-    updateProfile
+    updateProfile,
+    updatePassword,
+    addAddress,
+    deleteAddress,
+    setDefaultAddress
 };

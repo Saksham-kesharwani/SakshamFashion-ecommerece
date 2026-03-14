@@ -9,7 +9,6 @@ import Contact from '../pages/Customer/Contact'
 import Cart from '../pages/Customer/Cart'
 import UserAuth from '../pages/Customer/UserAuth'
 import UserAccount from '../pages/Customer/UserAccount'
-import UserOrders from '../pages/Customer/UserOrders'
 import ShippingPolicy from '../pages/Customer/ShippingPolicy'
 import ReturnExchange from '../pages/Customer/ReturnExchange'
 import RefundPolicy from '../pages/Customer/RefundPolicy'
@@ -19,6 +18,7 @@ import PrivacyPolicy from '../pages/Customer/PrivacyPolicy'
 import FAQs from '../pages/Customer/FAQs'
 import ProductDetails from '../pages/Customer/ProductDetails'
 import { CartProvider } from '../Context/CartContext'
+import Checkout from '../pages/Customer/Checkout'
 
 
 export const customerRoutes = (
@@ -41,7 +41,10 @@ export const customerRoutes = (
     {/* Protected customer routes */}
     <Route element={<ProtectedRoute />}>
       <Route path="/account" element={<UserAccount />} />
-      <Route path="/orders" element={<UserOrders />} />
+      <Route path="/orders" element={<UserAccount />} />
+      <Route path="/security" element={<UserAccount />} />
+      <Route path="/addresses" element={<UserAccount />} />
+      <Route path="/checkout" element={<Checkout />} />
     </Route>
   </Route>
 )

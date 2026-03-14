@@ -11,6 +11,7 @@ function NavBar() {
     const { user } = useAuth();
     const { cart, cartCount } = useCart();
     const [search, setSearch] = useState('')
+    const [selectedCategory, setSelectedCategory] = useState('')
     const [menuOpen, setMenuOpen] = useState(false)
     const navigate = useNavigate()
 
@@ -19,8 +20,13 @@ function NavBar() {
 
     const handleSearch = (e) => {
         e.preventDefault()
-        if (search.trim()) {
-            navigate(`/products?search=${encodeURIComponent(search)}`)
+        let query = `/products?`
+        const params = []
+        if (search.trim()) params.push(`search=${encodeURIComponent(search)}`)
+        if (selectedCategory) params.push(`category=${encodeURIComponent(selectedCategory)}`)
+        
+        if (params.length > 0) {
+            navigate(query + params.join('&'))
             setMenuOpen(false)
         }
     }
@@ -60,18 +66,26 @@ function NavBar() {
                 <Link className={styles.logo} to={"/"}>Saksham Fashion</Link>
 
                 <form className={styles.inputField} onSubmit={handleSearch}>
-                    <select className={styles.catg}>
+                    <select 
+                        className={styles.catg} 
+                        value={selectedCategory} 
+                        onChange={(e) => setSelectedCategory(e.target.value)}
+                    >
                         <option value="">All Categories</option>
-                        <option value="shirts">Shirts</option>
-                        <option value="tshirts">T-Shirts</option>
-                        <option value="jeans">Jeans</option>
-                        <option value="jackets">Jackets</option>
+                        <option value="T-Shirt">T-Shirts</option>
+                        <option value="Shirt">Shirts</option>
+                        <option value="Formal Shirt">Formal Shirts</option>
+                        <option value="Jeans">Jeans</option>
+                        <option value="Pants">Pants</option>
+                        <option value="Jacket">Jackets</option>
+                        <option value="Sweater">Sweaters</option>
+                        <option value="Ethnic">Ethnic Wear</option>
                     </select>
-                    <div className={styles.searchIcon}><CiSearch /></div>
+                    <div className={styles.searchIcon} onClick={handleSearch} style={{cursor: 'pointer'}}><CiSearch /></div>
                     <input
                         className={styles.search}
                         type="text"
-                        placeholder="Search product or brand..."
+                        placeholder="Search for product or category..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />

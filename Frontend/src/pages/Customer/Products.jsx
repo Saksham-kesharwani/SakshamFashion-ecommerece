@@ -40,8 +40,8 @@ function Products() {
         let filtered = products;
 
         // Filter by category
-        const cat = activeCategory !== 'all' ? activeCategory : categoryFromUrl;
-        if (cat && cat !== 'all') {
+        const cat = activeCategory !== 'all' ? activeCategory : (categoryFromUrl !== 'all' ? categoryFromUrl : null);
+        if (cat) {
             filtered = filtered.filter(p => p.category?.toLowerCase() === cat.toLowerCase());
         }
 
@@ -49,7 +49,8 @@ function Products() {
         if (searchFromUrl) {
             filtered = filtered.filter(p => 
                 p.title?.toLowerCase().includes(searchFromUrl.toLowerCase()) ||
-                p.description?.toLowerCase().includes(searchFromUrl.toLowerCase())
+                p.description?.toLowerCase().includes(searchFromUrl.toLowerCase()) ||
+                p.category?.toLowerCase().includes(searchFromUrl.toLowerCase())
             );
         }
 
@@ -68,7 +69,7 @@ function Products() {
                     {categories.map(cat => (
                         <li 
                             key={cat} 
-                            className={`${styles.categoryItem} ${activeCategory === cat ? styles.active : ''}`}
+                            className={`${styles.categoryItem} ${(activeCategory === cat || (activeCategory === 'all' && categoryFromUrl === cat)) ? styles.active : ''}`}
                             onClick={() => setActiveCategory(cat)}
                         >
                             {cat.charAt(0).toUpperCase() + cat.slice(1)}
@@ -80,7 +81,7 @@ function Products() {
             <div className={styles.mainContent}>
                 <div className={styles.header}>
                     <h2 className={styles.title}>
-                        {searchFromUrl ? `Search results for "${searchFromUrl}"` : 'Our Collection'}
+                        {searchFromUrl ? `Search results for "${searchFromUrl}"` : (categoryFromUrl !== 'all' ? `${categoryFromUrl} Collection` : 'Our Collection')}
                     </h2>
                     <span className={styles.count}>{filteredProducts.length} Products found</span>
                 </div>
@@ -90,6 +91,7 @@ function Products() {
                         {filteredProducts.map(product => (
                             <ProductHomepageCard 
                                 key={product._id}
+                                product={product}
                                 images={product.images}
                                 title={product.title}
                                 price={product.price}

@@ -17,44 +17,13 @@ function Cart() {
     const shipping = subtotal > 0 ? 99 : 0;
     const total = subtotal + shipping;
 
-    const handleCheckout = async () => {
+    const handleCheckout = () => {
         if (!user) {
             toast.info("Please login to proceed to checkout");
             navigate('/login');
             return;
         }
-        if (!user.address) {
-            toast.warn("Please add a delivery address in your profile before checking out");
-            navigate('/account');
-            return;
-        }
-
-        try {
-            setIsCheckingOut(true);
-            const orderData = {
-                items: cart.map(item => ({
-                    product: item._id,
-                    title: item.title,
-                    price: item.price,
-                    size: item.size,
-                    quantity: item.quantity,
-                    image: item.images && item.images.length > 0 ? item.images[0] : ''
-                })),
-                totalAmount: total,
-                shippingAddress: user.address,
-                paymentMethod: 'COD'
-            };
-
-            await axiosClient.post('/orders', orderData);
-            toast.success("Order placed successfully!");
-            await clearCart(); // Clear frontend state since backend is cleared
-            navigate('/orders');
-        } catch (error) {
-            console.error(error);
-            toast.error(error.response?.data?.message || "Failed to place order");
-        } finally {
-            setIsCheckingOut(false);
-        }
+        navigate('/checkout');
     };
 
     if (cartCount === 0) {

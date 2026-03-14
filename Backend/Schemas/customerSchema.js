@@ -20,6 +20,10 @@ const customerSchema = new Schema({
   address: {
     type: String,
     default: ""
+  },
+  password: {
+    type: String,
+    select: false
   }
 });
 

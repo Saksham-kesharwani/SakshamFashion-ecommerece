@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../Context/AuthContext';
 import axiosClient from '../../api/axiosClient';
 import styles from './UserAuth.module.css';
+import { toast } from 'react-toastify';
 
 function UserAuth() {
     // Component States
@@ -64,8 +65,10 @@ function UserAuth() {
             // The backend returns if the user exists
             setUserExists(res.data.exists);
             setStep(2); // Move to OTP entry
+            toast.success("OTP Sent Successfully");
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to send OTP. Please try again.');
+            toast.error("Failed to send OTP. Please try again.");
         } finally {
             setIsLoading(false);
         }
@@ -86,10 +89,12 @@ function UserAuth() {
             if (res.data.newUser) {
                 // Verified but user doesn't exist - move to registration
                 setStep(3);
+                toast.success("Looks like you are new here, Please Complete Registration");
             } else {
                 // Existing user - login
                 handleAuthentication(res.data.user, res.data.token);
                 navigate('/');
+                toast.success("Login Successfull");
             }
         } catch (err) {
             setError(err.response?.data?.message || 'Invalid OTP');
@@ -115,8 +120,10 @@ function UserAuth() {
             });
             handleAuthentication(res.data.user, res.data.token);
             navigate('/');
+            toast.success("Registration Successfull");
         } catch (err) {
             setError(err.response?.data?.message || 'Registration failed');
+            toast.error("Registration Failed");
         } finally {
             setIsLoading(false);
         }

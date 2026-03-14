@@ -11,7 +11,6 @@ function ProductDetails() {
     const navigate = useNavigate();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [selectedImage, setSelectedImage] = useState(0);
     const [selectedSize, setSelectedSize] = useState('');
     const { addToCart } = useCart();
 
@@ -20,9 +19,6 @@ function ProductDetails() {
             try {
                 const res = await axiosClient.get(`/products/${id}`);
                 setProduct(res.data);
-                if (res.data.images && res.data.images.length > 0) {
-                    setSelectedImage(0);
-                }
             } catch (error) {
                 console.error("Error fetching product:", error);
                 toast.error("Product not found");
@@ -72,18 +68,9 @@ function ProductDetails() {
                     <div className={styles.gallerySection}>
                         <div className={styles.ImageWrapper}>
                             {product.images && product.images.length > 0 ? (
-                                <>
-                                    <img src={product.images[selectedImage]} alt={product.title} className={styles.mainImage} />
-                                    <img src={product.images[selectedImage]} alt={product.title} className={styles.mainImage} />
-                                </>
-                            ) : (
-                                <div className={styles.noImage}>No Image Available</div>
-                            )}
-                            {product.images && product.images.length > 0 ? (
-                                <>
-                                    <img src={product.images[selectedImage]} alt={product.title} className={styles.mainImage} />
-                                    <img src={product.images[selectedImage]} alt={product.title} className={styles.mainImage} />
-                                </>
+                                product.images.map((image, index) => (
+                                    <img src={image} alt={product.title} className={styles.mainImage} key={index} />
+                                ))
                             ) : (
                                 <div className={styles.noImage}>No Image Available</div>
                             )}

@@ -33,22 +33,62 @@
     object-fit: cover;
 }
 
-.mainImage {
+.activeImage {
     opacity: 1;
     z-index: 1;
 }
 
-.hoverImage {
+.inactiveImage {
     opacity: 0;
-    z-index: 2;
+    z-index: 0;
 }
 
-.card:hover .mainImage {
-    opacity: 0;
+.productImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.1s ease-in-out;
 }
 
-.card:hover .hoverImage {
-    opacity: 1;
+/* Indicators */
+.indicators {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 3;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 4px 8px;
+    border-radius: 10px;
+}
+
+.indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.activeIndicator {
+    background: #ffffff;
+    width: 12px;
+    border-radius: 3px;
+}
+
+.placeholderImage {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    color: #999;
 }
 
 .badge {
@@ -234,14 +274,16 @@
         transform: none;
     }
 
-    .card:hover .mainImage {
+    .card:hover .activeImage {
         opacity: 1;
-        /* Keep main image visible */
     }
 
-    .card:hover .hoverImage {
+    .card:hover .inactiveImage {
         opacity: 0;
-        /* Keep hover image hidden */
+    }
+
+    .indicators {
+        display: none;
     }
 }
 
