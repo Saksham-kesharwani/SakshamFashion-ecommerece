@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import styles from './Categories.module.css'
-import Categ from './Categ'
-import axiosClient from '../../api/axiosClient'
+import Categ from '../Categ/Categ'
+import axiosClient from '../../../api/axiosClient'
 
 function Categories() {
     const [categories, setCategories] = useState([])

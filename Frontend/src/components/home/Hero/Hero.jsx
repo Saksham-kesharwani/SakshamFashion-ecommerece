@@ -9,7 +9,7 @@ const slides = [
         subtitle: "Discover curated fashion that speaks to your unique personality",
         image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=800&fit=crop",
         ctaText: "Explore Collection",
-        ctaLink: "/products"
+        ctaLink: "/"
     },
     {
         id: 2,
@@ -17,7 +17,7 @@ const slides = [
         subtitle: "Handcrafted garments made with the finest materials and attention to detail",
         image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=800&fit=crop",
         ctaText: "Shop Premium",
-        ctaLink: "/products"
+        ctaLink: "/"
     },
     {
         id: 3,
@@ -25,7 +25,7 @@ const slides = [
         subtitle: "Be the first to wear the latest trends and timeless classics",
         image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&h=800&fit=crop",
         ctaText: "View New Arrivals",
-        ctaLink: "/products"
+        ctaLink: "/"
     }
 ]
 

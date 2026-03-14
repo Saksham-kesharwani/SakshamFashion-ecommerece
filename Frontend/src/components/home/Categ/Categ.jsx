@@ -19,7 +19,7 @@ function Categ({ name }) {
     }
 
     return (
-        <Link to={`/products?category=${encodeURIComponent(name)}`} className={styles.categ}>
+        <Link to="/" className={styles.categ}>
             <div className={styles.image}>
                 {getIcon(name)}
             </div>
@@ -28,4 +28,4 @@ function Categ({ name }) {
     )
 }
 
-export default Categ
+export default Categ;

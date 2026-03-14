@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import styles from './StatsSection.module.css'
 import { FaBox, FaTags, FaWarehouse } from 'react-icons/fa'
-import axiosClient from '../../api/axiosClient'
-import StatCard from '../ui/StatCard/StatCard'
+import axiosClient from '../../../api/axiosClient'
+import StatCard from '../../ui/StatCard/StatCard'
 
 function StatsSection() {
     const [stats, setStats] = useState({
@@ -59,19 +59,19 @@ function StatsSection() {
             <div className={styles.container}>
                 <h2 className={styles.title}>Why Choose Saksham Fashion?</h2>
                 <div className={styles.statsGrid}>
-                    <StatCard 
+                    <StatCard
                         title="Products"
                         value={loading ? '...' : stats.totalProducts}
                         icon={<FaBox size={24} />}
                         colorScheme={{ bg: '#e0f2fe', color: '#0284c7' }}
                     />
-                    <StatCard 
+                    <StatCard
                         title="Categories"
                         value={loading ? '...' : stats.totalCategories}
                         icon={<FaTags size={24} />}
                         colorScheme={{ bg: '#dcfce7', color: '#16a34a' }}
                     />
-                    <StatCard 
+                    <StatCard
                         title="In Stock"
                         value={loading ? '...' : stats.totalStock}
                         icon={<FaWarehouse size={24} />}

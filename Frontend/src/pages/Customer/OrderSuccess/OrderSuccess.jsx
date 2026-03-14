@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { FaCheckCircle, FaShoppingBag, FaTruck } from 'react-icons/fa';
+import { FiCheckCircle, FiShoppingBag, FiTruck } from 'react-icons/fi';
 import styles from './OrderSuccess.module.css';
 
 const OrderSuccess = () => {
@@ -19,7 +19,7 @@ const OrderSuccess = () => {
     <div className={styles.successContainer}>
       <div className={styles.successCard}>
         <div className={styles.iconWrapper}>
-          <FaCheckCircle className={styles.successIcon} />
+          <FiCheckCircle className={styles.successIcon} />
         </div>
         
         <h1 className={styles.title}>Thank You For Your Purchase!</h1>
@@ -36,10 +36,10 @@ const OrderSuccess = () => {
 
         <div className={styles.actionButtons}>
           <Link to="/orders" className={styles.trackBtn}>
-            <FaTruck /> Track Your Order
+            <FiTruck /> Track Your Order
           </Link>
-          <Link to="/products" className={styles.shopBtn}>
-            <FaShoppingBag /> Continue Shopping
+          <Link to="/" className={styles.shopBtn}>
+            <FiShoppingBag /> Continue Shopping
           </Link>
         </div>
 

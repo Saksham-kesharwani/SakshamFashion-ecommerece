@@ -1,61 +1,93 @@
 .notFoundContainer {
-    min-height: 80vh;
+    min-height: calc(100vh - 100px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 32px;
-    background-color: #ffffff;
+    padding: 24px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .content {
     text-align: center;
-    max-width: 500px;
+    max-width: 600px;
     width: 100%;
-    animation: fadeIn 0.8s ease-out;
+    background: var(--admin-surface, white);
+    padding: 80px 48px;
+    border-radius: 12px;
+    border: 1px solid var(--admin-border, #e2e8f0);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    animation: fadeIn 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1); }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .errorLabel {
-    font-size: 128px;
+    font-size: 120px;
     font-weight: 900;
     color: #f1f5f9;
     line-height: 1;
     position: absolute;
+    top: 20px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 0;
     user-select: none;
+    opacity: 0.5;
 }
 
 .iconWrapper {
     position: relative;
     z-index: 1;
     margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
 }
 
 .warningIcon {
-    font-size: 64px;
-    color: #f59e0b;
+    font-size: 72px;
+    color: var(--admin-primary, #0066cc);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
 }
 
 .title {
     position: relative;
     z-index: 1;
-    font-size: 35.2px;
+    font-size: 32px;
     font-weight: 800;
-    color: #1e293b;
-    margin-bottom: 16px;
+    color: var(--admin-text-main, #1a1a1a);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+}
+
+.title::after {
+    content: "";
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #0066cc 0%, #0052a3 100%);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0px;
+    border-radius: 2px;
 }
 
 .message {
     position: relative;
     z-index: 1;
-    font-size: 17.6px;
-    color: #64748b;
+    font-size: 16px;
+    color: var(--admin-text-muted, #64748b);
     line-height: 1.6;
     margin-bottom: 40px;
 }
@@ -64,51 +96,58 @@
     display: flex;
     gap: 16px;
     justify-content: center;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
 }
 
 .backBtn, .homeBtn {
-    padding: 14.4px 28.8px;
-    border-radius: 12px;
+    padding: 12px 28px;
+    border-radius: 8px;
     font-weight: 600;
+    font-size: 15px;
     display: flex;
     align-items: center;
-    gap: 9.6px;
+    gap: 10px;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.2s;
+    text-decoration: none;
 }
 
 .backBtn {
-    background: #f1f5f9;
-    color: #1e293b;
-    border: none;
+    background: #f8fafc;
+    color: var(--admin-text-main, #0f172a);
+    border: 1px solid var(--admin-border, #e2e8f0);
 }
 
 .backBtn:hover {
-    background: #e2e8f0;
-    transform: translateX(-3px);
+    background: #f1f5f9;
+    border-color: var(--admin-primary, #0066cc);
+    color: var(--admin-primary, #0066cc);
+    transform: translateY(-1px);
 }
 
 .homeBtn {
-    background: #1e293b;
+    background: var(--admin-text-main, #0f172a);
     color: white;
-    text-decoration: none;
     border: none;
 }
 
 .homeBtn:hover {
-    background: #0f172a;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: var(--admin-primary, #0066cc);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
 }
 
 .suggestions {
-    color: #94a3b8;
-    font-size: 15.2px;
+    position: relative;
+    z-index: 1;
+    color: var(--admin-text-muted, #94a3b8);
+    font-size: 14px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--admin-border, #e2e8f0);
 }
 
 .suggestions a {
-    color: #1e293b;
+    color: var(--admin-primary, #0066cc);
     font-weight: 600;
     text-decoration: none;
 }
@@ -117,13 +156,17 @@
     text-decoration: underline;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
+    .content {
+        padding: 60px 24px;
+    }
+    
     .errorLabel {
-        font-size: 96px;
+        font-size: 80px;
     }
     
     .title {
-        font-size: 28.8px;
+        font-size: 24px;
     }
     
     .actionButtons {

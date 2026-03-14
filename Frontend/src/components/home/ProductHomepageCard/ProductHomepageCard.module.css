@@ -163,8 +163,8 @@
 
 .discount {
     font-size: 14px;
-    color: #ea580c;
-    font-weight: 600;
+    color: #16a34a;
+    font-weight: 00;
     line-height: 1;
     display: flex;
     align-items: center;
@@ -176,7 +176,7 @@
     color: #ffffff;
     border: none;
     padding: 8px 16px;
-    border-radius: 10px;
+    border-radius: 6px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -195,7 +195,7 @@
     border: none;
     width: 38px;
     height: 38px;
-    border-radius: 50%;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;

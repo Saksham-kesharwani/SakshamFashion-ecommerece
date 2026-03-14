@@ -3,7 +3,6 @@ import { Route } from 'react-router-dom'
 import Layout from '../Layouts/Layout'
 import ProtectedRoute from '../components/ui/ProtectedRoute'
 import Home from '../pages/Customer/Home/Home'
-import Products from '../pages/Customer/Products/Products'
 import About from '../pages/Customer/About/About'
 import Contact from '../pages/Customer/Contact/Contact'
 import Cart from '../pages/Customer/Cart/Cart'
@@ -26,7 +25,6 @@ import NotFound from '../pages/Customer/NotFound/NotFound'
 export const customerRoutes = (
   <Route element={<CartProvider><Layout /></CartProvider>}>
     <Route path="/" element={<Home />} />
-    <Route path="/products" element={<Products />} />
     <Route path="/product/:id" element={<ProductDetails />} />
     <Route path="/about" element={<About />} />
     <Route path="/contact" element={<Contact />} />

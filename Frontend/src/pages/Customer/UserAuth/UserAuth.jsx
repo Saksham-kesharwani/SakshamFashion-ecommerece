@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../../Context/AuthContext';
+import { useAuth } from '../../../hooks/useAuth';
 import axiosClient from '../../../api/axiosClient';
 import styles from './UserAuth.module.css';
 import { toast } from 'react-toastify';

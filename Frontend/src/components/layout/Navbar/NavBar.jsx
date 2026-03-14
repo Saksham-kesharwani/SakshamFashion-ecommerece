@@ -4,8 +4,8 @@ import styles from './Navbar.module.css'
 import { FaShoppingBag, FaBars, FaTimes } from 'react-icons/fa'
 import { IoNotifications } from 'react-icons/io5'
 import { CiSearch } from 'react-icons/ci'
-import { useAuth } from '../../Context/AuthContext'
-import { useCart } from '../../Context/CartContext'
+import { useAuth } from '../../../hooks/useAuth'
+import { useCart } from '../../../hooks/useCart'
 
 function NavBar() {
     const { user } = useAuth();
@@ -20,13 +20,10 @@ function NavBar() {
 
     const handleSearch = (e) => {
         e.preventDefault()
-        let query = `/products?`
-        const params = []
-        if (search.trim()) params.push(`search=${encodeURIComponent(search)}`)
-        if (selectedCategory) params.push(`category=${encodeURIComponent(selectedCategory)}`)
-        
-        if (params.length > 0) {
-            navigate(query + params.join('&'))
+        if (search.trim() || selectedCategory) {
+            // Since /products is removed, for now we just redirect to home
+            // In a real app, you might filter the home page sections
+            navigate('/')
             setMenuOpen(false)
         }
     }

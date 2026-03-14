@@ -3,11 +3,7 @@ import Cookies from 'js-cookie';
 import axiosClient from '../api/axiosClient';
 import { toast } from 'react-toastify';
 
-const AuthContext = createContext();
-
-export const useAuth = () => {
-    return useContext(AuthContext);
-};
+export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);

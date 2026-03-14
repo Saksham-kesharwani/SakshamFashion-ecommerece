@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styles from './UserAccount.module.css';
-import { useAuth } from '../../../Context/AuthContext';
+import { useAuth } from '../../../hooks/useAuth';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { 
     FiUser, 

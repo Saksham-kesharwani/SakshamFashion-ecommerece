@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styles from './ProductDetails.module.css';
 import axiosClient from '../../../api/axiosClient';
-import { useCart } from '../../../Context/CartContext';
+import { useCart } from '../../../hooks/useCart';
 import { toast } from 'react-toastify';
-import { FaShoppingCart, FaBolt, FaArrowLeft, FaCheck } from 'react-icons/fa';
+import { FiShoppingCart, FiZap, FiArrowLeft, FiCheck } from 'react-icons/fi';
 
 function ProductDetails() {
     const { id } = useParams();
@@ -22,7 +22,7 @@ function ProductDetails() {
             } catch (error) {
                 console.error("Error fetching product:", error);
                 toast.error("Product not found");
-                navigate('/products');
+                navigate('/');
             } finally {
                 setLoading(false);
             }
@@ -60,7 +60,7 @@ function ProductDetails() {
         <div className={styles.detailsPage}>
             <div className={styles.container}>
                 <button className={styles.backBtn} onClick={() => navigate(-1)}>
-                    <FaArrowLeft /> Back
+                    <FiArrowLeft /> Back
                 </button>
 
                 <div className={styles.productLayout}>
@@ -68,9 +68,7 @@ function ProductDetails() {
                     <div className={styles.gallerySection}>
                         <div className={styles.ImageWrapper}>
                             {product.images && product.images.length > 0 ? (
-                                product.images.map((image, index) => (
-                                    <img src={image} alt={product.title} className={styles.mainImage} key={index} />
-                                ))
+                                <img src={product.images[0]} alt={product.title} className={styles.mainImage} />
                             ) : (
                                 <div className={styles.noImage}>No Image Available</div>
                             )}
@@ -111,10 +109,10 @@ function ProductDetails() {
 
                         <div className={styles.actionButtons}>
                             <button className={styles.addToCartBtn} onClick={handleAddToCart}>
-                                <FaShoppingCart /> Add to Cart
+                                <FiShoppingCart /> Add to Cart
                             </button>
                             <button className={styles.buyNowBtn} onClick={handleBuyNow}>
-                                <FaBolt /> Buy Now
+                                <FiZap /> Buy Now
                             </button>
                         </div>
 
@@ -125,10 +123,10 @@ function ProductDetails() {
                             <p className={styles.description}>{product.description || "Premium quality apparel from Saksham Fashion. Designed for comfort and styled for the modern trend."}</p>
 
                             <ul className={styles.featuresList}>
-                                <li><FaCheck className={styles.checkIcon} /> 100% Original Products</li>
-                                <li><FaCheck className={styles.checkIcon} /> Pay on delivery might be available</li>
-                                <li><FaCheck className={styles.checkIcon} /> Easy 14 days returns and exchanges</li>
-                                <li><FaCheck className={styles.checkIcon} /> Try & Buy might be available</li>
+                                <li><FiCheck className={styles.checkIcon} /> 100% Original Products</li>
+                                <li><FiCheck className={styles.checkIcon} /> Pay on delivery might be available</li>
+                                <li><FiCheck className={styles.checkIcon} /> Easy 14 days returns and exchanges</li>
+                                <li><FiCheck className={styles.checkIcon} /> Try & Buy might be available</li>
                             </ul>
                         </div>
                     </div>

@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './Checkout.module.css';
-import { FaMapMarkerAlt, FaCreditCard, FaMoneyBillWave, FaMobileAlt, FaShoppingBag } from 'react-icons/fa';
-import { useCart } from '../../../Context/CartContext';
-import { useAuth } from '../../../Context/AuthContext';
+import { FiMapPin, FiCreditCard, FiSmartphone, FiDollarSign, FiShoppingBag } from 'react-icons/fi';
+import { useCart } from '../../../hooks/useCart';
+import { useAuth } from '../../../hooks/useAuth';
 import axiosClient from '../../../api/axiosClient';
 import { toast } from 'react-toastify';
 
@@ -78,7 +78,7 @@ function Checkout() {
                 <div className={styles.leftCol}>
                     <div className={styles.checkoutSection}>
                         <h2 className={styles.sectionTitle}>
-                            <FaMapMarkerAlt /> Delivery Address
+                            <FiMapPin /> Delivery Address
                         </h2>
                         
                         {!isEditingAddress ? (
@@ -116,8 +116,8 @@ function Checkout() {
                             </div>
                         )}
 
-                        <h2 className={styles.sectionTitle} style={{marginTop: '40px'}}>
-                            <FaCreditCard /> Payment Method
+                        <h2 className={styles.sectionTitle} style={{marginTop: '32px'}}>
+                            <FiCreditCard /> Payment Method
                         </h2>
                         
                         <div className={styles.paymentMethods}>
@@ -134,7 +134,7 @@ function Checkout() {
                                     <span className={styles.methodName}>Cash on Delivery (COD)</span>
                                     <span className={styles.methodDesc}>Pay when you receive your order</span>
                                 </div>
-                                <FaMoneyBillWave style={{marginLeft: 'auto', color: '#10b981'}} />
+                                <FiDollarSign style={{marginLeft: 'auto', color: '#10b981'}} />
                             </div>
 
                             <div 
@@ -150,7 +150,7 @@ function Checkout() {
                                     <span className={styles.methodName}>UPI / QR Code</span>
                                     <span className={styles.methodDesc}>Scanner or UPI ID (Mock)</span>
                                 </div>
-                                <FaMobileAlt style={{marginLeft: 'auto', color: '#6366f1'}} />
+                                <FiSmartphone style={{marginLeft: 'auto', color: '#6366f1'}} />
                             </div>
 
                             <div 
@@ -166,7 +166,7 @@ function Checkout() {
                                     <span className={styles.methodName}>Credit / Debit Card</span>
                                     <span className={styles.methodDesc}>All major cards accepted (Mock)</span>
                                 </div>
-                                <FaCreditCard style={{marginLeft: 'auto', color: '#f59e0b'}} />
+                                <FiCreditCard style={{marginLeft: 'auto', color: '#f59e0b'}} />
                             </div>
                         </div>
                     </div>

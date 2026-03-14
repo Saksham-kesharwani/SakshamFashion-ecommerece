@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import styles from './Cart.module.css';
-import { FaTrash, FaPlus, FaMinus, FaArrowLeft } from 'react-icons/fa';
-import { useCart } from '../../../Context/CartContext';
-import { useAuth } from '../../../Context/AuthContext';
+import { FiShoppingCart, FiTrash2, FiPlus, FiMinus, FiArrowLeft } from 'react-icons/fi';
+import { useCart } from '../../../hooks/useCart';
+import { useAuth } from '../../../hooks/useAuth';
 import axiosClient from '../../../api/axiosClient';
 import { toast } from 'react-toastify';
 
@@ -28,11 +28,15 @@ function Cart() {
 
     if (cartCount === 0) {
         return (
-            <div className={styles.emptyCart}>
-                <div className={styles.emptyIcon}>🛒</div>
-                <h2>Your cart is empty</h2>
-                <p>Looks like you haven't added anything to your cart yet.</p>
-                <Link to="/products" className={styles.shopBtn}>Continue Shopping</Link>
+            <div className={styles.cartPage}>
+                <div className={styles.emptyCart}>
+                    <div className={styles.emptyIcon}>
+                        <FiShoppingCart />
+                    </div>
+                    <h2>Your cart is empty</h2>
+                    <p>Looks like you haven't added anything to your cart yet. Let's find something special for you!</p>
+                    <Link to="/" className={styles.shopBtn}>Start Shopping</Link>
+                </div>
             </div>
         );
     }
@@ -56,16 +60,16 @@ function Cart() {
                                     <div className={styles.itemHeader}>
                                         <h3>{item.title}</h3>
                                         <button className={styles.removeBtn} onClick={() => removeFromCart(item._id, item.size)}>
-                                            <FaTrash />
+                                        <FiTrash2 />
                                         </button>
                                     </div>
                                     <p className={styles.itemMeta}>Category: {item.category} | Size: {item.size}</p>
                                     
                                     <div className={styles.itemControls}>
                                         <div className={styles.quantity}>
-                                            <button onClick={() => updateQuantity(item._id, item.size, item.quantity - 1)}><FaMinus /></button>
+                                            <button onClick={() => updateQuantity(item._id, item.size, item.quantity - 1)}><FiMinus /></button>
                                             <span>{item.quantity}</span>
-                                            <button onClick={() => updateQuantity(item._id, item.size, item.quantity + 1)}><FaPlus /></button>
+                                            <button onClick={() => updateQuantity(item._id, item.size, item.quantity + 1)}><FiPlus /></button>
                                         </div>
                                         <div className={styles.itemPrice}>
                                             ₹{item.price * item.quantity}
@@ -76,8 +80,8 @@ function Cart() {
                         ))}
                     </div>
 
-                    <Link to="/products" className={styles.backBtn}>
-                        <FaArrowLeft /> Keep Shopping
+                    <Link to="/" className={styles.backBtn}>
+                        <FiArrowLeft /> Keep Shopping
                     </Link>
                 </div>
 

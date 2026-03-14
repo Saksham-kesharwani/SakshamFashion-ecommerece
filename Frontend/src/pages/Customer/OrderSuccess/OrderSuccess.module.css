@@ -1,27 +1,27 @@
 .successContainer {
-    min-height: 80vh;
+    min-height: calc(100vh - 100px);
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 32px;
-    background-color: #f8fafc;
+    padding: 24px;
+    background-color: var(--admin-bg, #f8fafc);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .successCard {
-    background: white;
-    padding: 48px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    max-width: 600px;
-    width: 100%;
+    background: var(--admin-surface, white);
+    padding: 48px 32px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    border: 1px solid var(--admin-border, #e2e8f0);
+    max-width: 540px;
     text-align: center;
-    animation: slideUp 0.6s ease-out;
+    animation: slideUp 0.5s ease-out;
 }
 
 @keyframes slideUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
@@ -30,11 +30,11 @@
 }
 
 .iconWrapper {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 }
 
 .successIcon {
-    font-size: 80px;
+    font-size: 64px;
     color: #10b981;
     animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -49,39 +49,42 @@
 }
 
 .title {
-    font-size: 32px;
+    font-size: 24px;
     font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 16px;
+    color: var(--admin-text-main, #0f172a);
+    margin-bottom: 12px;
 }
 
 .subtitle {
-    font-size: 17.6px;
-    color: #64748b;
+    font-size: 15px;
+    color: var(--admin-text-muted, #64748b);
     line-height: 1.6;
     margin-bottom: 32px;
 }
 
 .orderIdBox {
-    background: #f1f5f9;
-    padding: 16px;
-    border-radius: 12px;
+    background: #f8fafc;
+    padding: 12px 20px;
+    border-radius: 8px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     margin-bottom: 40px;
+    border: 1px solid var(--admin-border, #e2e8f0);
 }
 
 .orderLabel {
-    color: #64748b;
+    white-space: nowrap;
+    color: var(--admin-text-muted, #64748b);
     font-weight: 500;
+    font-size: 14px;
 }
 
 .orderValue {
-    color: #1e293b;
-    font-weight: 700;
-    font-family: monospace;
-    font-size: 17.6px;
+    color: var(--admin-text-main, #0f172a);
+    font-weight: 600;
+    font-family: inherit;
+    font-size: 14px;
 }
 
 .actionButtons {
@@ -89,51 +92,56 @@
     flex-wrap: wrap;
     gap: 16px;
     justify-content: center;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 }
 
 .trackBtn, .shopBtn {
-    padding: 12.8px 28.8px;
-    border-radius: 10px;
+    padding: 12px 24px;
+    border-radius: 8px;
     font-weight: 600;
     text-decoration: none;
     display: flex;
     align-items: center;
-    gap: 9.6px;
-    transition: all 0.3s ease;
+    gap: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
 }
 
 .trackBtn {
-    background: #1e293b;
+    background: var(--admin-text-main, #0f172a);
     color: white;
+    border: none;
 }
 
 .trackBtn:hover {
-    background: #0f172a;
-    transform: translateY(-2px);
+    background: var(--admin-primary, #0066cc);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
 }
 
 .shopBtn {
     background: white;
-    color: #1e293b;
-    border: 2px solid #e2e8f0;
+    color: var(--admin-text-main, #0f172a);
+    border: 1px solid var(--admin-border, #e2e8f0);
 }
 
 .shopBtn:hover {
     background: #f8fafc;
-    border-color: #cbd5e1;
-    transform: translateY(-2px);
+    border-color: var(--admin-primary, #0066cc);
+    color: var(--admin-primary, #0066cc);
+    transform: translateY(-1px);
 }
 
 .supportInfo {
     margin-top: 32px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid var(--admin-border, #f1f5f9);
     padding-top: 24px;
-    color: #64748b;
+    color: var(--admin-text-muted, #64748b);
+    font-size: 14px;
 }
 
 .supportInfo a {
-    color: #1e293b;
+    color: var(--admin-primary, #0066cc);
     font-weight: 600;
     text-decoration: none;
 }
@@ -142,13 +150,17 @@
     text-decoration: underline;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
+    .successContainer {
+        padding: 16px;
+    }
+    
     .successCard {
-        padding: 32px 24px;
+        padding: 32px 20px;
     }
     
     .title {
-        font-size: 24px;
+        font-size: 20px;
     }
     
     .actionButtons {

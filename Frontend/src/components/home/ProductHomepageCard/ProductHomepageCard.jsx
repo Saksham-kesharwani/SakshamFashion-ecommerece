@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './ProductHomepageCard.module.css';
-import { useCart } from '../../Context/CartContext';
+import { useCart } from '../../../hooks/useCart';
 
 const CartIcon = () => (
     <svg
@@ -44,7 +44,7 @@ const ProductHomepageCard = ({ product, images, title, price }) => {
     };
 
     return (
-        <div 
+        <div
             className={styles.card}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -69,12 +69,12 @@ const ProductHomepageCard = ({ product, images, title, price }) => {
                         <div className={styles.placeholderImage}>No Image</div>
                     )}
                     <div className={styles.badge}>Trending</div>
-                    
+
                     {/* Image indicators */}
                     {images && images.length > 1 && isHovered && (
                         <div className={styles.indicators}>
                             {images.map((_, index) => (
-                                <div 
+                                <div
                                     key={index}
                                     className={`${styles.indicator} ${index === currentImageIndex ? styles.activeIndicator : ''}`}
                                 />
@@ -88,19 +88,19 @@ const ProductHomepageCard = ({ product, images, title, price }) => {
             <div className={styles.metaData}>
 
                 <div className={styles.priceRow}>
-                <div className={styles.titleInfo}>
-                    <Link
-                        to={`/product/${product?._id}`}
-                        style={{ textDecoration: 'none', color: 'inherit' }}
-                    >
-                        <h3 className={styles.title}>{title}</h3>
-                    </Link>
-                    <span className={styles.price}>
-                        ₹{price}
-                        <span className={styles.mrp}>₹1000</span>
-                        <span className={styles.discount}>(33% OFF)</span>
-                    </span>
-                </div>
+                    <div className={styles.titleInfo}>
+                        <Link
+                            to={`/product/${product?._id}`}
+                            style={{ textDecoration: 'none', color: 'inherit' }}
+                        >
+                            <h3 className={styles.title}>{title}</h3>
+                        </Link>
+                        <span className={styles.price}>
+                            ₹{price}
+                            <span className={styles.mrp}>₹1000</span>
+                            <span className={styles.discount}>(33% OFF)</span>
+                        </span>
+                    </div>
                     <div className={styles.actionButtons}>
                         <button
                             className={styles.cartIcon}
