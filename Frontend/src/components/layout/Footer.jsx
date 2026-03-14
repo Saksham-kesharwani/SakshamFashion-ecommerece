@@ -38,6 +38,7 @@ function Footer() {
                 </div>
                 <div className={styles.footerLinks}>
                     <span className={styles.footerLinkTitle}>Buy</span>
+                    <span><Link to="/track-order">Track Order</Link></span>
                     <span><Link to="/shipping-policy">Shipping Policy</Link></span>
                     <span><Link to="/return-exchange">Return &amp; Exchange</Link></span>
                     <span><Link to="/refund-policy">Refund Policy</Link></span>

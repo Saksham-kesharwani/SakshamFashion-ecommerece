@@ -1,0 +1,137 @@
+.notFoundContainer {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-color: #ffffff;
+}
+
+.content {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.errorLabel {
+    font-size: 8rem;
+    font-weight: 900;
+    color: #f1f5f9;
+    line-height: 1;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0;
+    user-select: none;
+}
+
+.iconWrapper {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1.5rem;
+}
+
+.warningIcon {
+    font-size: 4rem;
+    color: #f59e0b;
+}
+
+.title {
+    position: relative;
+    z-index: 1;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+.message {
+    position: relative;
+    z-index: 1;
+    font-size: 1.1rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+.actionButtons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+}
+
+.backBtn, .homeBtn {
+    padding: 0.9rem 1.8rem;
+    border-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.backBtn {
+    background: #f1f5f9;
+    color: #1e293b;
+    border: none;
+}
+
+.backBtn:hover {
+    background: #e2e8f0;
+    transform: translateX(-3px);
+}
+
+.homeBtn {
+    background: #1e293b;
+    color: white;
+    text-decoration: none;
+    border: none;
+}
+
+.homeBtn:hover {
+    background: #0f172a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.suggestions {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+.suggestions a {
+    color: #1e293b;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.suggestions a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .errorLabel {
+        font-size: 6rem;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .actionButtons {
+        flex-direction: column;
+    }
+    
+    .backBtn, .homeBtn {
+        width: 100%;
+        justify-content: center;
+    }
+}

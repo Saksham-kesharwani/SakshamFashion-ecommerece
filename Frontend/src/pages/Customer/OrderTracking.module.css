@@ -1,0 +1,247 @@
+.trackingContainer {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    min-height: 80vh;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+.card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+}
+
+.trackForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1.5rem;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.inputGroup label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.inputGroup input {
+    padding: 0.8rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.inputGroup input:focus {
+    outline: none;
+    border-color: #1e293b;
+    box-shadow: 0 0 0 4px rgba(30, 41, 59, 0.05);
+}
+
+.trackBtn {
+    padding: 0.8rem 2rem;
+    background: #1e293b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    height: 48px;
+}
+
+.trackBtn:hover:not(:disabled) {
+    background: #000;
+    transform: translateY(-2px);
+}
+
+.trackBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.errorMessage {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 1rem;
+    border-radius: 10px;
+    font-weight: 500;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.resultSection {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px dashed #f1f5f9;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.statusHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.statusMain {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.statusMain h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.statusMain p {
+    color: #64748b;
+    font-size: 0.9rem;
+    font-family: monospace;
+}
+
+.statusBadge {
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.statusIconDelivered { font-size: 2.5rem; color: #10b981; }
+.statusIconShipped { font-size: 2.5rem; color: #6366f1; }
+.statusIconProcessing { font-size: 2.5rem; color: #f59e0b; }
+.statusIconDefault { font-size: 2.5rem; color: #94a3b8; }
+
+.trackingTimeline {
+    margin-bottom: 3rem;
+}
+
+.timelineItem {
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 2rem;
+}
+
+.timelineItem::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 20px;
+    width: 2px;
+    height: 100%;
+    background: #e2e8f0;
+}
+
+.timelineItem:last-child::before {
+    display: none;
+}
+
+.timelinePoint {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #e2e8f0;
+    z-index: 1;
+}
+
+.timelineItem.completed .timelinePoint {
+    background: #10b981;
+    border-color: #10b981;
+}
+
+.timelineItem.completed::before {
+    background: #10b981;
+}
+
+.timelineContent h4 {
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.2rem;
+}
+
+.timelineContent p {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.orderBrief {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.briefItem {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.briefItem svg {
+    color: #64748b;
+    margin-top: 0.2rem;
+}
+
+.briefItem h5 {
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.briefItem p {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .trackForm {
+        grid-template-columns: 1fr;
+    }
+    
+    .statusHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}

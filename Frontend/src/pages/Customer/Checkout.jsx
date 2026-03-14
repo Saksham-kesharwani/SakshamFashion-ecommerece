@@ -60,10 +60,10 @@ function Checkout() {
                 paymentMethod: paymentMethod
             };
 
-            await axiosClient.post('/orders', orderData);
+            const response = await axiosClient.post('/orders', orderData);
             toast.success("Order placed successfully!");
             await clearCart();
-            navigate('/orders');
+            navigate('/order-success', { state: { orderId: response.data._id } });
         } catch (error) {
             console.error(error);
             toast.error(error.response?.data?.message || "Failed to place order");

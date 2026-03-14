@@ -19,6 +19,9 @@ import FAQs from '../pages/Customer/FAQs'
 import ProductDetails from '../pages/Customer/ProductDetails'
 import { CartProvider } from '../Context/CartContext'
 import Checkout from '../pages/Customer/Checkout'
+import OrderSuccess from '../pages/Customer/OrderSuccess'
+import OrderTracking from '../pages/Customer/OrderTracking'
+import NotFound from '../pages/Customer/NotFound'
 
 
 export const customerRoutes = (
@@ -45,6 +48,12 @@ export const customerRoutes = (
       <Route path="/security" element={<UserAccount />} />
       <Route path="/addresses" element={<UserAccount />} />
       <Route path="/checkout" element={<Checkout />} />
+      <Route path="/order-success" element={<OrderSuccess />} />
     </Route>
+
+    <Route path="/track-order" element={<OrderTracking />} />
+    
+    {/* 404 Route - must be last */}
+    <Route path="*" element={<NotFound />} />
   </Route>
 )
