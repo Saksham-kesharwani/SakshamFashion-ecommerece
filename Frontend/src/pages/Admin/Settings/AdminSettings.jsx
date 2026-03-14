@@ -1,6 +1,6 @@
 import React from 'react'
 import styles from './AdminSettings.module.css'
-import templateStyles from './AdminPageTemplate.module.css'
+import templateStyles from '../AdminPageTemplate.module.css'
 
 function AdminSettings() {
     const handleSave = (e) => {

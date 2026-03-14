@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../Context/AuthContext';
-import axiosClient from '../../api/axiosClient';
+import { useAuth } from '../../../Context/AuthContext';
+import axiosClient from '../../../api/axiosClient';
 import styles from './UserAuth.module.css';
 import { toast } from 'react-toastify';
 
@@ -19,6 +19,7 @@ function UserAuth() {
 
     // Flow State
     const [usePassword, setUsePassword] = useState(false);
+    const [isResetFlow, setIsResetFlow] = useState(false);
 
     // Auth metadata
     const [userExists, setUserExists] = useState(false);
@@ -54,6 +55,8 @@ function UserAuth() {
         setError('');
         setUserExists(false);
         setIsOtpRequested(false);
+        setIsResetFlow(false);
+        setPassword('');
     };
 
     // Step Submissions
@@ -70,7 +73,7 @@ function UserAuth() {
             // Updated call: only check if user exists, don't request OTP yet
             const res = await axiosClient.post('/auth/check-phone', { phone });
             setUserExists(res.data.exists);
-            
+
             if (res.data.exists) {
                 setUsePassword(true);
             } else {
@@ -110,12 +113,19 @@ function UserAuth() {
         setError('');
 
         try {
-            const res = await axiosClient.post('/auth/verify-otp-login', { phone, otp });
-            
+            const res = await axiosClient.post('/auth/verify-otp-login', {
+                phone,
+                otp,
+                isReset: isResetFlow
+            });
+
             if (res.data.newUser) {
                 // Verified but user doesn't exist - move to registration
                 setStep(3);
                 toast.success("Looks like you are new here, Please Complete Registration");
+            } else if (isResetFlow) {
+                // Verified for reset flow - move to reset password step
+                setStep(4);
             } else {
                 // Existing user - login
                 handleAuthentication(res.data.user, res.data.token);
@@ -124,6 +134,28 @@ function UserAuth() {
             }
         } catch (err) {
             setError(err.response?.data?.message || 'Invalid OTP');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const submitResetPassword = async (e) => {
+        e.preventDefault();
+        if (!password) return setError('Please enter a new password');
+        if (password.length < 6) return setError('Password must be at least 6 characters');
+
+        setIsLoading(true);
+        setError('');
+
+        try {
+            await axiosClient.post('/auth/reset-password', { phone, otp, newPassword: password });
+            toast.success("Password reset successful. Please login now.");
+            setStep(1);
+            setUsePassword(true);
+            setOtp('');
+            setIsResetFlow(false);
+        } catch (err) {
+            setError(err.response?.data?.message || 'Failed to reset password');
         } finally {
             setIsLoading(false);
         }
@@ -207,7 +239,7 @@ function UserAuth() {
     const renderStep2 = () => (
         <form className={styles.form} onSubmit={isOtpRequested ? submitOtp : (e) => e.preventDefault()} noValidate>
             <p className={styles.infoText}>
-                {isOtpRequested 
+                {isOtpRequested
                     ? `Enter the 6-digit OTP sent to +91 ${phone}`
                     : `We need to verify your phone number +91 ${phone}`}
                 <button type="button" onClick={resetFlow} className={styles.editBtn}>Edit</button>
@@ -279,10 +311,38 @@ function UserAuth() {
             </button>
 
             <div className={styles.resendText}>
+                <button type="button" onClick={() => { setIsResetFlow(true); setUsePassword(false); handleSendOtp(); }} className={styles.textBtn} disabled={isLoading}>
+                    Forgot password?
+                </button>
+            </div>
+
+            <div className={styles.resendText}>
                 <button type="button" onClick={() => { setUsePassword(false); handleSendOtp(); }} className={styles.textBtn} disabled={isLoading}>
                     {isLoading ? 'Requesting...' : 'Login with OTP'}
                 </button>
             </div>
+        </form>
+    );
+
+    const renderStep4 = () => (
+        <form className={styles.form} onSubmit={submitResetPassword} noValidate>
+            <p className={styles.infoText}>OTP Verified! Please enter your new password below.</p>
+
+            <div className={styles.inputGroup}>
+                <input
+                    type="password"
+                    placeholder="New Password"
+                    value={password}
+                    onChange={(e) => { setPassword(e.target.value); setError(''); }}
+                    className={`${styles.phoneInput} ${styles.fullWidthInput}`}
+                    autoFocus
+                />
+            </div>
+            {error && <div className={styles.errorMessage}>{error}</div>}
+
+            <button type="submit" className={styles.submitBtn} disabled={isLoading}>
+                {isLoading ? 'Resetting...' : 'Reset Password & Login'}
+            </button>
         </form>
     );
 
@@ -336,12 +396,14 @@ function UserAuth() {
                             {step === 1 && "Please enter your mobile number to continue"}
                             {step === 2 && (usePassword ? "Enter your password to continue" : "Verification Required")}
                             {step === 3 && "Complete your setup"}
+                            {step === 4 && "Reset Password"}
                         </p>
                     </div>
 
                     {step === 1 && renderStep1()}
                     {step === 2 && (usePassword ? renderPasswordLogin() : renderStep2())}
                     {step === 3 && renderStep3()}
+                    {step === 4 && renderStep4()}
 
                     {step === 1 && (
                         <div className={styles.helpText}>

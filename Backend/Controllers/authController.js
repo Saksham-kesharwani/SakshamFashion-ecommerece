@@ -12,14 +12,14 @@ const generateOTP = () => {
 const requestOtp = async (req, res) => {
     try {
         const { phone } = req.body;
-        
+
         if (!phone || phone.length < 10) {
             return res.status(400).json({ message: 'Valid phone number is required' });
         }
 
         // Check if user exists
         const existingUser = await Customer.findOne({ phone });
-        
+
         // Generate OTP
         const otp = generateOTP();
 
@@ -81,7 +81,14 @@ const verifyOtpLogin = async (req, res) => {
             });
         }
 
-        // Existing user - OTP valid, delete the record
+        // If it's a reset flow, do NOT delete OTP record yet as it's needed for reset password step
+        if (req.body.isReset) {
+            return res.json({
+                message: 'OTP verified. Proceed to reset password.'
+            });
+        }
+
+        // Existing user login - OTP valid, delete the record
         await OtpUser.deleteOne({ _id: otpRecord._id });
 
         // Generate JWT
@@ -140,7 +147,7 @@ const registerUser = async (req, res) => {
         }
 
         const savedUser = await newCustomer.save();
-        
+
         // Clean up OTP
         await OtpUser.deleteOne({ _id: otpRecord._id });
 
@@ -218,12 +225,48 @@ const loginWithPassword = async (req, res) => {
     }
 };
 
+const resetPasswordWithOtp = async (req, res) => {
+    try {
+        const { phone, otp, newPassword } = req.body;
+
+        if (!phone || !otp || !newPassword) {
+            return res.status(400).json({ message: 'Phone, OTP and New Password are required' });
+        }
+
+        // Verify OTP
+        const otpRecord = await OtpUser.findOne({ phone, otp });
+        if (!otpRecord) {
+            return res.status(400).json({ message: 'Invalid or expired OTP' });
+        }
+
+        // Find customer
+        const user = await Customer.findOne({ phone });
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        // Hash new password
+        const salt = await bcrypt.genSalt(10);
+        user.password = await bcrypt.hash(newPassword, salt);
+        await user.save();
+
+        // Delete OTP record
+        await OtpUser.deleteOne({ _id: otpRecord._id });
+
+        res.json({ message: 'Password reset successful. Please login with your new password.' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error during password reset' });
+    }
+};
+
+
 
 // @desc Verify token and return user details (used by AuthContext)
 const getUserDetails = async (req, res) => {
     try {
         const user = await Customer.findById(req.user.id);
-        
+
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
@@ -238,7 +281,7 @@ const getUserDetails = async (req, res) => {
 const updateProfile = async (req, res) => {
     try {
         const { name, email, phone, address } = req.body;
-        
+
         let user = await Customer.findById(req.user.id);
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
@@ -340,6 +383,7 @@ module.exports = {
     checkPhone,
     verifyOtpLogin,
     loginWithPassword,
+    resetPasswordWithOtp,
     registerUser,
     getUserDetails,
     updateProfile,

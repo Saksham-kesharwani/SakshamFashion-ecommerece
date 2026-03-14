@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import styles from './AdminPageTemplate.module.css'
-import AdminTable from '../../components/ui/AdminTable/AdminTable'
-import StatusBadge from '../../components/ui/StatusBadge/StatusBadge'
+import styles from '../AdminPageTemplate.module.css'
+import AdminTable from '../../../components/ui/AdminTable/AdminTable'
+import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge'
 
 function AdminCustomers() {
   const [searchTerm, setSearchTerm] = useState('');

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react'
-import styles from './AdminPageTemplate.module.css'
-import AdminTable from '../../components/ui/AdminTable/AdminTable'
-import StatusBadge from '../../components/ui/StatusBadge/StatusBadge'
-import axiosClient from '../../api/axiosClient'
+import styles from '../AdminPageTemplate.module.css'
+import AdminTable from '../../../components/ui/AdminTable/AdminTable'
+import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge'
+import axiosClient from '../../../api/axiosClient'
 import { toast } from 'react-toastify'
 
 function AdminOrders() {

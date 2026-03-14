@@ -13,7 +13,6 @@ const authMiddleware = (req, res, next) => {
     // Verify token
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secretkey');
-        console.log(decoded);
         req.user = decoded.user;
         next();
     } catch (err) {

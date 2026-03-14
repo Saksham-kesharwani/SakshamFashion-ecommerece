@@ -5,9 +5,11 @@ const {
     checkPhone,
     verifyOtpLogin,
     loginWithPassword,
+    resetPasswordWithOtp,
     registerUser,
     getUserDetails,
-    updateProfile
+    updateProfile,
+    updatePassword
 } = require('../Controllers/authController');
 
 // @route POST api/auth/request-otp
@@ -22,6 +24,9 @@ router.post('/verify-otp-login', verifyOtpLogin);
 // @route POST api/auth/login-password
 router.post('/login-password', loginWithPassword);
 
+// @route POST api/auth/reset-password
+router.post('/reset-password', resetPasswordWithOtp);
+
 // @route POST api/auth/register
 router.post('/register', registerUser);
 
@@ -32,5 +37,8 @@ router.get('/user', authMiddleware, getUserDetails);
 
 // @route PUT api/auth/profile
 router.put('/profile', authMiddleware, updateProfile);
+
+// @route PUT api/auth/update-password
+router.put('/update-password', authMiddleware, updatePassword);
 
 module.exports = router;

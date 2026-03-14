@@ -1,10 +1,10 @@
 import React from 'react'
 import styles from './AdminDashboard.module.css'
-import tableStyles from './AdminPageTemplate.module.css' 
+import tableStyles from '../AdminPageTemplate.module.css' 
 import { FiDollarSign, FiPackage, FiTag, FiUsers } from 'react-icons/fi'
-import StatCard from '../../components/ui/StatCard/StatCard'
-import AdminTable from '../../components/ui/AdminTable/AdminTable'
-import StatusBadge from '../../components/ui/StatusBadge/StatusBadge'
+import StatCard from '../../../components/ui/StatCard/StatCard'
+import AdminTable from '../../../components/ui/AdminTable/AdminTable'
+import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge'
 
 function AdminDashboard() {
   const recentOrders = [

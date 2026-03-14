@@ -1,9 +1,9 @@
 import React from 'react'
 import styles from './AdminAnalytics.module.css'
-import templateStyles from './AdminPageTemplate.module.css'
+import templateStyles from '../AdminPageTemplate.module.css'
 import { FiTrendingUp, FiShoppingBag, FiUsers, FiDollarSign } from 'react-icons/fi'
-import StatCard from '../../components/ui/StatCard/StatCard'
-import AdminTable from '../../components/ui/AdminTable/AdminTable'
+import StatCard from '../../../components/ui/StatCard/StatCard'
+import AdminTable from '../../../components/ui/AdminTable/AdminTable'
 
 function AdminAnalytics() {
     const topProducts = [

@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import styles from './UserAccount.module.css';
-import { useAuth } from '../../Context/AuthContext';
+import { useAuth } from '../../../Context/AuthContext';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FaUser, FaPhone, FaMapMarkerAlt, FaSignOutAlt, FaShieldAlt, FaMapMarkedAlt, FaBoxOpen } from 'react-icons/fa';
-import axiosClient from '../../api/axiosClient';
+import axiosClient from '../../../api/axiosClient';
 import { toast } from 'react-toastify';
-import StatusBadge from '../../components/ui/StatusBadge/StatusBadge';
+import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge';
 
 function UserAccount() {
     const { user, setUser, logout } = useAuth();
@@ -22,6 +22,8 @@ function UserAccount() {
 
     const [activeTab, setActiveTab] = useState(getTabFromPath(location.pathname));
     const [isEditing, setIsEditing] = useState(false);
+    const [orders, setOrders] = useState([]);
+    const [ordersLoading, setOrdersLoading] = useState(false);
 
     // Update tab if URL changes (e.g. back button)
     useEffect(() => {
@@ -50,6 +52,10 @@ function UserAccount() {
         newPassword: '',
         confirmPassword: ''
     });
+    const [isResetFlow, setIsResetFlow] = useState(false);
+    const [otp, setOtp] = useState('');
+    const [isOtpRequested, setIsOtpRequested] = useState(false);
+    const [securityLoading, setSecurityLoading] = useState(false);
 
     // Addresses state (mock)
     const [addresses, setAddresses] = useState([
@@ -58,8 +64,7 @@ function UserAccount() {
     ]);
 
     // Orders state
-    const [orders, setOrders] = useState([]);
-    const [ordersLoading, setOrdersLoading] = useState(false);
+
 
     useEffect(() => {
         if (activeTab === 'orders') {
@@ -92,13 +97,99 @@ function UserAccount() {
         }
     };
 
-    const handleUpdatePassword = (e) => {
+    const handleUpdatePassword = async (e) => {
         e.preventDefault();
+
+        if (!securityData.currentPassword || !securityData.newPassword) {
+            toast.error("Please fill in all fields");
+            return;
+        }
+
         if (securityData.newPassword !== securityData.confirmPassword) {
             toast.error("New passwords do not match!");
             return;
         }
-        toast.info("Password update feature coming soon!");
+
+        setSecurityLoading(true);
+        try {
+            await axiosClient.put('/auth/update-password', {
+                currentPassword: securityData.currentPassword,
+                newPassword: securityData.newPassword
+            });
+            toast.success("Password updated successfully!");
+            setSecurityData({
+                currentPassword: '',
+                newPassword: '',
+                confirmPassword: ''
+            });
+        } catch (error) {
+            toast.error(error.response?.data?.message || "Failed to update password");
+            console.error(error);
+        } finally {
+            setSecurityLoading(false);
+        }
+    };
+
+    const handleSendResetOtp = async () => {
+        setSecurityLoading(true);
+        try {
+            await axiosClient.post('/auth/request-otp', { phone: user.phone });
+            setIsOtpRequested(true);
+            toast.success("OTP sent to your verified phone number.");
+        } catch (error) {
+            toast.error(error.response?.data?.message || "Failed to send OTP");
+        } finally {
+            setSecurityLoading(false);
+        }
+    };
+
+    const handleVerifyResetOtp = async (e) => {
+        e.preventDefault();
+        if (otp.length !== 6) return toast.error("Enter valid 6-digit OTP");
+
+        setSecurityLoading(true);
+        try {
+            await axiosClient.post('/auth/verify-otp-login', {
+                phone: user.phone,
+                otp,
+                isReset: true
+            });
+            toast.success("OTP Verified Successfully!");
+            // Move to new password step by keeping flow active but showing password fields
+            // We'll use a derived state in render for this
+        } catch (error) {
+            toast.error(error.response?.data?.message || "Invalid OTP");
+        } finally {
+            setSecurityLoading(false);
+        }
+    };
+
+    const handleResetPasswordWithOtp = async (e) => {
+        e.preventDefault();
+        if (!securityData.newPassword || !securityData.confirmPassword) {
+            return toast.error("Enter new password");
+        }
+        if (securityData.newPassword !== securityData.confirmPassword) {
+            return toast.error("Passwords do not match!");
+        }
+
+        setSecurityLoading(true);
+        try {
+            await axiosClient.post('/auth/reset-password', {
+                phone: user.phone,
+                otp,
+                newPassword: securityData.newPassword
+            });
+            toast.success("Password reset successful!");
+            setIsResetFlow(false);
+            setIsOtpRequested(false);
+            setOtp('');
+            setSecurityData({ currentPassword: '', newPassword: '', confirmPassword: '' });
+        } catch (error) {
+            toast.error(error.response?.data?.message || "Reset failed");
+        } finally {
+            setSecurityLoading(false);
+        }
     };
 
     const renderProfile = () => (
@@ -195,7 +286,6 @@ function UserAccount() {
             )}
         </div>
     );
-
     const renderSecurity = () => (
         <div className={styles.securityContent}>
             <div className={styles.tabHeader}>
@@ -204,39 +294,104 @@ function UserAccount() {
             </div>
 
             <div className={styles.card}>
-                <form className={styles.securityForm} onSubmit={handleUpdatePassword}>
-                    <h3>Change Password</h3>
-                    <div className={styles.infoGrid}>
-                        <div className={styles.infoGroup}>
-                            <label>Current Password</label>
-                            <input
-                                type="password"
-                                placeholder="Enter current password"
-                                value={securityData.currentPassword}
-                                onChange={(e) => setSecurityData({ ...securityData, currentPassword: e.target.value })}
-                            />
+                {!isResetFlow ? (
+                    <form className={styles.securityForm} onSubmit={handleUpdatePassword}>
+                        <h3>Change Password</h3>
+                        <div className={styles.infoGrid}>
+                            <div className={styles.infoGroup}>
+                                <label>Current Password</label>
+                                <input
+                                    type="password"
+                                    placeholder="Enter current password"
+                                    value={securityData.currentPassword}
+                                    onChange={(e) => setSecurityData({ ...securityData, currentPassword: e.target.value })}
+                                />
+                            </div>
+                            <div className={styles.infoGroup}>
+                                <label>New Password</label>
+                                <input
+                                    type="password"
+                                    placeholder="Enter new password"
+                                    value={securityData.newPassword}
+                                    onChange={(e) => setSecurityData({ ...securityData, newPassword: e.target.value })}
+                                />
+                            </div>
+                            <div className={styles.infoGroup}>
+                                <label>Confirm New Password</label>
+                                <input
+                                    type="password"
+                                    placeholder="Confirm new password"
+                                    value={securityData.confirmPassword}
+                                    onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
+                                />
+                            </div>
                         </div>
-                        <div className={styles.infoGroup}>
-                            <label>New Password</label>
-                            <input
-                                type="password"
-                                placeholder="Enter new password"
-                                value={securityData.newPassword}
-                                onChange={(e) => setSecurityData({ ...securityData, newPassword: e.target.value })}
-                            />
+                        <div className={styles.formActions}>
+                            <button type="submit" className={styles.saveBtn} disabled={securityLoading}>
+                                {securityLoading ? "Updating..." : "Update Password"}
+                            </button>
+                            <button
+                                type="button"
+                                className={styles.textBtn}
+                                onClick={() => setIsResetFlow(true)}
+                                disabled={securityLoading}
+                            >
+                                Forgot Password? Reset via OTP
+                            </button>
                         </div>
-                        <div className={styles.infoGroup}>
-                            <label>Confirm New Password</label>
-                            <input
-                                type="password"
-                                placeholder="Re-type new password"
-                                value={securityData.confirmPassword}
-                                onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
-                            />
-                        </div>
+                    </form>
+                ) : !isOtpRequested ? (
+                    <div className={styles.resetInit}>
+                        <h3>Reset Password via OTP</h3>
+                        <p>We will send an OTP to your registered phone: <strong>{user.phone}</strong></p>
+                        <button className={styles.saveBtn} onClick={handleSendResetOtp} disabled={securityLoading}>
+                            {securityLoading ? "Sending..." : "Send OTP"}
+                        </button>
+                        <button className={styles.cancelBtn} onClick={() => setIsResetFlow(false)}>Cancel</button>
                     </div>
-                    <button type="submit" className={styles.saveBtn} style={{ marginTop: '20px' }}>Update Password</button>
-                </form>
+                ) : (
+                    <form className={styles.securityForm} onSubmit={otp.length === 6 && securityData.newPassword ? handleResetPasswordWithOtp : handleVerifyResetOtp}>
+                        <h3>{otp.length === 6 ? "Set New Password" : "Verify OTP"}</h3>
+                        <div className={styles.infoGrid}>
+                            <div className={styles.infoGroup}>
+                                <label>Enter OTP</label>
+                                <input
+                                    type="text"
+                                    placeholder="6-digit OTP"
+                                    maxLength="6"
+                                    value={otp}
+                                    onChange={(e) => setOtp(e.target.value)}
+                                />
+                            </div>
+                            <div className={styles.infoGroup}>
+                                <label>New Password</label>
+                                <input
+                                    type="password"
+                                    placeholder="Enter new password"
+                                    value={securityData.newPassword}
+                                    onChange={(e) => setSecurityData({ ...securityData, newPassword: e.target.value })}
+                                />
+                            </div>
+                            <div className={styles.infoGroup}>
+                                <label>Confirm New Password</label>
+                                <input
+                                    type="password"
+                                    placeholder="Confirm new password"
+                                    value={securityData.confirmPassword}
+                                    onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
+                                />
+                            </div>
+                        </div>
+                        <div className={styles.formActions}>
+                            <button type="submit" className={styles.saveBtn} disabled={securityLoading}>
+                                {securityLoading ? "Processing..." : "Reset Password"}
+                            </button>
+                            <button type="button" className={styles.cancelBtn} onClick={() => { setIsResetFlow(false); setIsOtpRequested(false); setOtp(''); setSecurityData({ currentPassword: '', newPassword: '', confirmPassword: '' }); }}>
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                )}
             </div>
 
             <div className={styles.card} style={{ marginTop: '30px' }}>

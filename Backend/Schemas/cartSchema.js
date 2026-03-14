@@ -4,7 +4,7 @@ const { Schema } = mongoose;
 const cartSchema = new Schema({
     user: {
         type: Schema.Types.ObjectId,
-        ref: 'User',
+        ref: 'Customer',
         required: true
     },
     items: [

@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import styles from './AdminCategories.module.css'
-import templateStyles from './AdminPageTemplate.module.css'
-import AdminTable from '../../components/ui/AdminTable/AdminTable'
-import StatusBadge from '../../components/ui/StatusBadge/StatusBadge'
-import Pagination from '../../components/ui/Pagination/Pagination'
+import templateStyles from '../AdminPageTemplate.module.css'
+import AdminTable from '../../../components/ui/AdminTable/AdminTable'
+import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge'
+import Pagination from '../../../components/ui/Pagination/Pagination'
 
 function AdminCategories() {
     // Mock data for categories

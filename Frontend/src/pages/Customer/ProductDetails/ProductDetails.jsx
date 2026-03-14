@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styles from './ProductDetails.module.css';
-import axiosClient from '../../api/axiosClient';
-import { useCart } from '../../Context/CartContext';
+import axiosClient from '../../../api/axiosClient';
+import { useCart } from '../../../Context/CartContext';
 import { toast } from 'react-toastify';
 import { FaShoppingCart, FaBolt, FaArrowLeft, FaCheck } from 'react-icons/fa';
 

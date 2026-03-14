@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import styles from './Cart.module.css';
 import { FaTrash, FaPlus, FaMinus, FaArrowLeft } from 'react-icons/fa';
-import { useCart } from '../../Context/CartContext';
-import { useAuth } from '../../Context/AuthContext';
-import axiosClient from '../../api/axiosClient';
+import { useCart } from '../../../Context/CartContext';
+import { useAuth } from '../../../Context/AuthContext';
+import axiosClient from '../../../api/axiosClient';
 import { toast } from 'react-toastify';
 
 function Cart() {

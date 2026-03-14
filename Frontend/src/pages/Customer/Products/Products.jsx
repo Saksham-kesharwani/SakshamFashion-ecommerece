@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import styles from './Products.module.css';
-import axiosClient from '../../api/axiosClient';
-import ProductHomepageCard from '../../components/home/ProductHomepageCard';
+import axiosClient from '../../../api/axiosClient';
+import ProductHomepageCard from '../../../components/home/ProductHomepageCard';
 
 function Products() {
     const [products, setProducts] = useState([]);

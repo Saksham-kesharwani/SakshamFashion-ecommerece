@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './Checkout.module.css';
 import { FaMapMarkerAlt, FaCreditCard, FaMoneyBillWave, FaMobileAlt, FaShoppingBag } from 'react-icons/fa';
-import { useCart } from '../../Context/CartContext';
-import { useAuth } from '../../Context/AuthContext';
-import axiosClient from '../../api/axiosClient';
+import { useCart } from '../../../Context/CartContext';
+import { useAuth } from '../../../Context/AuthContext';
+import axiosClient from '../../../api/axiosClient';
 import { toast } from 'react-toastify';
 
 function Checkout() {

@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react'
 import styles from './AdminProducts.module.css'
-import axiosClient from '../../api/axiosClient'
-import ProductForm from '../Admin/productForm'
-import AdminTable from '../../components/ui/AdminTable/AdminTable'
-import StatusBadge from '../../components/ui/StatusBadge/StatusBadge'
-import Pagination from '../../components/ui/Pagination/Pagination'
+import axiosClient from '../../../api/axiosClient'
+import ProductForm from '../ProductForm/productForm'
+import AdminTable from '../../../components/ui/AdminTable/AdminTable'
+import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge'
+import Pagination from '../../../components/ui/Pagination/Pagination'
 
 function AdminProducts() {
     const [data, setData] = useState([]);
@@ -148,55 +148,55 @@ function AdminProducts() {
                 selectedRows={selectedProducts}
                 onRowSelect={setSelectedProducts}
                 columns={[
-                    { 
-                        header: 'Sr No.', 
-                        render: (_, idx) => indexOfFirstItem + idx + 1 
+                    {
+                        header: 'Sr No.',
+                        render: (_, idx) => indexOfFirstItem + idx + 1
                     },
-                    { 
-                        header: 'Images', 
+                    {
+                        header: 'Images',
                         render: (row) => (
                             <img className={styles.productImage} src={row.images[0]} alt={row.title} />
-                        ) 
+                        )
                     },
-                    { 
-                        header: 'Product Name', 
+                    {
+                        header: 'Product Name',
                         className: styles.productName,
-                        accessor: 'title' 
+                        accessor: 'title'
                     },
-                    { 
-                        header: 'Category', 
-                        render: (row) => row.category || 'N/A' 
+                    {
+                        header: 'Category',
+                        render: (row) => row.category || 'N/A'
                     },
-                    { 
-                        header: 'Price', 
-                        render: (row) => `₹${row.price}` 
+                    {
+                        header: 'Price',
+                        render: (row) => `₹${row.price}`
                     },
-                    { 
-                        header: 'Stock', 
-                        render: (row) => row.stock || 0 
+                    {
+                        header: 'Stock',
+                        render: (row) => row.stock || 0
                     },
-                    { 
-                        header: 'Status', 
+                    {
+                        header: 'Status',
                         render: (row) => (
-                            <StatusBadge 
-                                status={row.stock > 0 ? 'In Stock' : 'Out of Stock'} 
-                                type={row.stock > 0 ? 'success' : 'danger'} 
+                            <StatusBadge
+                                status={row.stock > 0 ? 'In Stock' : 'Out of Stock'}
+                                type={row.stock > 0 ? 'success' : 'danger'}
                             />
                         )
                     },
-                    { 
-                        header: 'Actions', 
+                    {
+                        header: 'Actions',
                         render: (row) => (
                             <div className={styles.actions}>
                                 <button className={styles.editBtn} onClick={() => handleEdit(row._id)}>Edit</button>
                                 <button className={styles.deleteBtn} onClick={() => handleDelete(row._id)}>Delete</button>
                             </div>
-                        ) 
+                        )
                     }
                 ]}
             />
 
-            <Pagination 
+            <Pagination
                 currentPage={currentPage}
                 totalItems={filteredData.length}
                 itemsPerPage={itemsPerPage}

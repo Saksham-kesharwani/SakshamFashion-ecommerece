@@ -511,6 +511,46 @@
     color: var(--text-main);
 }
 
+.formActions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 24px;
+}
+
+.textBtn {
+    background: transparent;
+    border: none;
+    color: var(--secondary-color);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.textBtn:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.resetInit {
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.resetInit h3 {
+    margin: 0;
+}
+
+.resetInit p {
+    color: var(--text-muted);
+}
+
 .checkboxGroup {
     display: flex;
     flex-direction: column;

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FaSearch, FaTruck, FaBoxOpen, FaCheckCircle, FaClock, FaMapMarkerAlt } from 'react-icons/fa';
-import axiosClient from '../../api/axiosClient';
+import axiosClient from '../../../api/axiosClient';
 import styles from './OrderTracking.module.css';
 
 const OrderTracking = () => {
@@ -29,7 +29,7 @@ const OrderTracking = () => {
     } catch (err) {
       console.error(err);
       setError('Order not found. Please check your details and try again.');
-      
+
       // Mock data for demonstration if API fails (optional, but good for UI design)
       /*
       setOrderData({
@@ -66,9 +66,9 @@ const OrderTracking = () => {
         <form onSubmit={handleTrack} className={styles.trackForm}>
           <div className={styles.inputGroup}>
             <label>Order ID</label>
-            <input 
-              type="text" 
-              placeholder="e.g. 65f123abc..." 
+            <input
+              type="text"
+              placeholder="e.g. 65f123abc..."
               value={orderId}
               onChange={(e) => setOrderId(e.target.value)}
               required
@@ -76,9 +76,9 @@ const OrderTracking = () => {
           </div>
           <div className={styles.inputGroup}>
             <label>Email Address</label>
-            <input 
-              type="email" 
-              placeholder="email@example.com" 
+            <input
+              type="email"
+              placeholder="email@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
