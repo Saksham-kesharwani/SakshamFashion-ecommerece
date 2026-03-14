@@ -15,7 +15,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 2rem;
+    font-size: 32px;
     color: white;
     font-weight: 600;
     font-family: sans-serif;
@@ -47,13 +47,13 @@
 }
 
 .logoPart1 {
-    font-size: 1.75rem;
+    font-size: 28px;
     font-weight: 700;
     color: #fff;
 }
 
 .logoPart2 {
-    font-size: 0.85rem;
+    font-size: 13.6px;
     color: #A2A6AD;
     margin-top: 4px;
     display: block;
@@ -61,7 +61,7 @@
 
 .footerAddress {
     color: #A2A6AD;
-    font-size: 0.9rem;
+    font-size: 14.4px;
     line-height: 1.6;
     margin-top: -6px;
 }
@@ -74,9 +74,9 @@
 
 .footerContact a svg {
     color: #797D82;
-    font-size: 1.3rem;
-    width: 1.3rem;
-    height: 1.3rem;
+    font-size: 20.8px;
+    width: 20.8px;
+    height: 20.8px;
 }
 
 .footerContact a:hover svg {
@@ -93,7 +93,7 @@
 }
 
 .footerLinkTitle {
-    font-size: 1rem;
+    font-size: 16px;
     font-weight: 700;
     color: #A2A6AD;
     letter-spacing: 0.5px;
@@ -108,7 +108,7 @@
 .footerLinks span a {
     text-decoration: none;
     color: #D1D5DB;
-    font-size: 0.9rem;
+    font-size: 14.4px;
     transition: color 0.2s;
 }
 
@@ -120,7 +120,7 @@
 .footerCopyright {
     text-align: center;
     color: #A2A6AD;
-    font-size: 0.85rem;
+    font-size: 13.6px;
     padding: 16px 0;
     border-top: 1px solid #39414A;
 }
@@ -129,7 +129,7 @@
 @media (max-width: 768px) {
     .footerImage {
         height: 160px;
-        font-size: 1.4rem;
+        font-size: 22.4px;
     }
 
     .footerDown {
@@ -152,7 +152,7 @@
 @media (max-width: 480px) {
     .footerImage {
         height: 130px;
-        font-size: 1.15rem;
+        font-size: 18.4px;
     }
 
     .footerDown {
@@ -166,6 +166,6 @@
     }
 
     .logoPart1 {
-        font-size: 1.4rem;
+        font-size: 22.4px;
     }
 }

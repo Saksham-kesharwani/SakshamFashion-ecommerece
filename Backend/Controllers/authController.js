@@ -46,6 +46,20 @@ const requestOtp = async (req, res) => {
     }
 };
 
+// @desc Check if a phone number exists in the system
+const checkPhone = async (req, res) => {
+    try {
+        const { phone } = req.body;
+        if (!phone) return res.status(400).json({ message: 'Phone number is required' });
+
+        const user = await Customer.findOne({ phone });
+        res.json({ exists: !!user });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error' });
+    }
+};
+
 // @desc Verify OTP for an existing user and return a JWT
 const verifyOtpLogin = async (req, res) => {
     try {
@@ -120,6 +134,11 @@ const registerUser = async (req, res) => {
             phone
         });
 
+        if (req.body.password) {
+            const salt = await bcrypt.genSalt(10);
+            newCustomer.password = await bcrypt.hash(req.body.password, salt);
+        }
+
         const savedUser = await newCustomer.save();
         
         // Clean up OTP
@@ -150,6 +169,55 @@ const registerUser = async (req, res) => {
         res.status(500).json({ message: 'Server error' });
     }
 };
+
+// @desc Login with Phone and Password
+const loginWithPassword = async (req, res) => {
+    try {
+        const { phone, password } = req.body;
+
+        if (!phone || !password) {
+            return res.status(400).json({ message: 'Phone and Password are required' });
+        }
+
+        const user = await Customer.findOne({ phone }).select('+password');
+        if (!user) {
+            return res.status(400).json({ message: 'Invalid credentials' });
+        }
+
+        if (!user.password) {
+            return res.status(400).json({ message: 'Password not set for this account. Please login with OTP.' });
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch) {
+            return res.status(400).json({ message: 'Invalid credentials' });
+        }
+
+        // Generate JWT
+        const payload = { user: { id: user.id } };
+        jwt.sign(
+            payload,
+            process.env.JWT_SECRET || 'secretkey',
+            { expiresIn: '7d' },
+            (err, token) => {
+                if (err) throw err;
+                res.json({
+                    token,
+                    user: {
+                        id: user.id,
+                        name: user.name,
+                        email: user.email,
+                        phone: user.phone
+                    }
+                });
+            }
+        );
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error' });
+    }
+};
+
 
 // @desc Verify token and return user details (used by AuthContext)
 const getUserDetails = async (req, res) => {
@@ -269,7 +337,9 @@ const setDefaultAddress = async (req, res) => {
 
 module.exports = {
     requestOtp,
+    checkPhone,
     verifyOtpLogin,
+    loginWithPassword,
     registerUser,
     getUserDetails,
     updateProfile,

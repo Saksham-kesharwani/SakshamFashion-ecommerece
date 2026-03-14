@@ -3,13 +3,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
+    padding: 32px;
     background-color: #f8fafc;
 }
 
 .successCard {
     background: white;
-    padding: 3rem;
+    padding: 48px;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     max-width: 600px;
@@ -30,11 +30,11 @@
 }
 
 .iconWrapper {
-    margin-bottom: 2rem;
+    margin-bottom: 32px;
 }
 
 .successIcon {
-    font-size: 5rem;
+    font-size: 80px;
     color: #10b981;
     animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -49,27 +49,27 @@
 }
 
 .title {
-    font-size: 2rem;
+    font-size: 32px;
     font-weight: 700;
     color: #1e293b;
-    margin-bottom: 1rem;
+    margin-bottom: 16px;
 }
 
 .subtitle {
-    font-size: 1.1rem;
+    font-size: 17.6px;
     color: #64748b;
     line-height: 1.6;
-    margin-bottom: 2rem;
+    margin-bottom: 32px;
 }
 
 .orderIdBox {
     background: #f1f5f9;
-    padding: 1rem;
+    padding: 16px;
     border-radius: 12px;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 2.5rem;
+    gap: 8px;
+    margin-bottom: 40px;
 }
 
 .orderLabel {
@@ -81,25 +81,25 @@
     color: #1e293b;
     font-weight: 700;
     font-family: monospace;
-    font-size: 1.1rem;
+    font-size: 17.6px;
 }
 
 .actionButtons {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 16px;
     justify-content: center;
-    margin-bottom: 2rem;
+    margin-bottom: 32px;
 }
 
 .trackBtn, .shopBtn {
-    padding: 0.8rem 1.8rem;
+    padding: 12.8px 28.8px;
     border-radius: 10px;
     font-weight: 600;
     text-decoration: none;
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 9.6px;
     transition: all 0.3s ease;
 }
 
@@ -126,9 +126,9 @@
 }
 
 .supportInfo {
-    margin-top: 2rem;
+    margin-top: 32px;
     border-top: 1px solid #f1f5f9;
-    padding-top: 1.5rem;
+    padding-top: 24px;
     color: #64748b;
 }
 
@@ -144,11 +144,11 @@
 
 @media (max-width: 480px) {
     .successCard {
-        padding: 2rem 1.5rem;
+        padding: 32px 24px;
     }
     
     .title {
-        font-size: 1.5rem;
+        font-size: 24px;
     }
     
     .actionButtons {
@@ -156,7 +156,6 @@
     }
     
     .trackBtn, .shopBtn {
-        width: 100%;
         justify-content: center;
     }
 }

@@ -10,7 +10,7 @@ function Products() {
     const [loading, setLoading] = useState(true);
     const [categories, setCategories] = useState([]);
     const [activeCategory, setActiveCategory] = useState('all');
-    
+
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
     const searchFromUrl = queryParams.get('search') || '';
@@ -22,11 +22,11 @@ function Products() {
                 setLoading(true);
                 const response = await axiosClient.get('/products');
                 setProducts(response.data);
-                
+
                 // Extract unique categories
                 const uniqueCategories = ['all', ...new Set(response.data.map(p => p.category).filter(Boolean))];
                 setCategories(uniqueCategories);
-                
+
                 setLoading(false);
             } catch (error) {
                 console.error('Error fetching products:', error);
@@ -47,7 +47,7 @@ function Products() {
 
         // Filter by search
         if (searchFromUrl) {
-            filtered = filtered.filter(p => 
+            filtered = filtered.filter(p =>
                 p.title?.toLowerCase().includes(searchFromUrl.toLowerCase()) ||
                 p.description?.toLowerCase().includes(searchFromUrl.toLowerCase()) ||
                 p.category?.toLowerCase().includes(searchFromUrl.toLowerCase())
@@ -67,8 +67,8 @@ function Products() {
                 <h3 className={styles.filterTitle}>Categories</h3>
                 <ul className={styles.categoryList}>
                     {categories.map(cat => (
-                        <li 
-                            key={cat} 
+                        <li
+                            key={cat}
                             className={`${styles.categoryItem} ${(activeCategory === cat || (activeCategory === 'all' && categoryFromUrl === cat)) ? styles.active : ''}`}
                             onClick={() => setActiveCategory(cat)}
                         >
@@ -77,7 +77,7 @@ function Products() {
                     ))}
                 </ul>
             </div>
-            
+
             <div className={styles.mainContent}>
                 <div className={styles.header}>
                     <h2 className={styles.title}>
@@ -89,7 +89,7 @@ function Products() {
                 {filteredProducts.length > 0 ? (
                     <div className={styles.productGrid}>
                         {filteredProducts.map(product => (
-                            <ProductHomepageCard 
+                            <ProductHomepageCard
                                 key={product._id}
                                 product={product}
                                 images={product.images}
@@ -102,7 +102,7 @@ function Products() {
                     <div className={styles.noResults}>
                         <h3>No products found</h3>
                         <p>Try adjusting your search or filters.</p>
-                        <button className={styles.resetBtn} onClick={() => {setActiveCategory('all');}}>Reset Filters</button>
+                        <button className={styles.resetBtn} onClick={() => { setActiveCategory('all'); }}>Reset Filters</button>
                     </div>
                 )}
             </div>
