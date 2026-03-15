@@ -11,13 +11,12 @@
 }
 
 .productSlider {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    padding: 12px calc((100% - min(1360px, 100%)) / 2);
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
+    margin: 0 auto;
+    max-width: 1360px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 24px 8px;
 }
 
 .productSlider::-webkit-scrollbar {
@@ -28,7 +27,6 @@
     font-size: 28px;
     font-weight: 700;
     color: #1a1a1a;
-    margin-bottom: 24px;
     position: relative;
     padding-bottom: 12px;
 }
@@ -106,6 +104,22 @@
     }
 }
 
+@media (max-width: 1200px) {
+    .productSlider {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        padding: 16px 6px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .productSlider {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: 12px 4px;
+    }
+}
+
 @media (max-width: 768px) {
     .heading {
         font-size: 24px;
@@ -114,8 +128,10 @@
     }
 
     .productSlider {
-        padding: 6px 0px 10px;
-        gap: 0px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1px;
+        padding: 1px;
+        background: #e2e8f0; /* Use as hairline gap */
     }
 
     .bottomControls {
@@ -137,8 +153,10 @@
     }
 
     .productSlider {
-        padding: 4px 0px 8px;
+        grid-template-columns: repeat(2, 1fr);
         gap: 0px;
+        padding: 0px;
+        background: transparent;
     }
 
     .viewAllBtnBottom {

@@ -1,12 +1,10 @@
 .heroSection {
     width: 100%;
-    background: #f0f2f5;
     overflow: hidden;
 }
 
 .slides {
     padding: 20px max(12px, calc((100vw - 1360px) / 2));
-    background: #f0f2f5;
     display: flex;
     justify-content: left;
     align-items: center;

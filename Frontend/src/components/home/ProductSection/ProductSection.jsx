@@ -36,10 +36,6 @@ const ProductSection = ({
                             />
                         ))}
                     </div>
-
-                    <div className={styles.bottomControls}>
-                        {/* View All removed as /products route is deleted */}
-                    </div>
                 </>
             )}
         </div>
