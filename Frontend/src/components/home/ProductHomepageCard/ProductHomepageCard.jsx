@@ -2,12 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './ProductHomepageCard.module.css';
 import { useCart } from '../../../hooks/useCart';
-import { FiShoppingCart, FiZap } from 'react-icons/fi';
+import { useNavigate } from 'react-router-dom';
+import { FiShoppingCart, FiZap, FiX } from 'react-icons/fi';
 
 const ProductHomepageCard = ({ product, images, title, price }) => {
     const [isHovered, setIsHovered] = useState(false); // Move state up for clarity if needed, but keeping it here is fine.
     const { cart, addToCart } = useCart();
+    const navigate = useNavigate();
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [showSizeSelector, setShowSizeSelector] = useState(false);
+    const [pendingAction, setPendingAction] = useState(null); // 'cart' or 'buy'
+    const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
 
     useEffect(() => {
         let interval;
@@ -24,10 +29,23 @@ const ProductHomepageCard = ({ product, images, title, price }) => {
         };
     }, [isHovered, images]);
 
-    const handleAddToCart = () => {
-        const currentImage = images && images.length > 0 ? images[0] : '';
-        addToCart(product || { images, title, price }, "M", 1);
-        console.log(cart);
+    const handleActionClick = (e, action) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setPendingAction(action);
+        setShowSizeSelector(true);
+    };
+
+    const handleSizeSelect = (size) => {
+        const item = product || { _id: product?._id, images, title, price };
+        addToCart(item, size, 1);
+
+        if (pendingAction === 'buy') {
+            navigate('/cart');
+        }
+
+        setShowSizeSelector(false);
+        setPendingAction(null);
     };
 
     return (
@@ -76,25 +94,53 @@ const ProductHomepageCard = ({ product, images, title, price }) => {
                         <button
                             className={styles.cartBtn}
                             title="Add to Cart"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                handleAddToCart();
-                            }}
+                            onClick={(e) => handleActionClick(e, 'cart')}
                         >
                             <FiShoppingCart />
                         </button>
-                        <button 
+                        <button
                             className={styles.buyNowBtn}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                // Add buy now logic
-                            }}
+                            onClick={(e) => handleActionClick(e, 'buy')}
                         >
                             <FiZap /> Buy Now
                         </button>
                     </div>
+
+                    {/* Size Selector Overlay */}
+                    {showSizeSelector && (
+                        <div className={styles.sizeOverlay} onClick={(e) => {
+                            e.preventDefault();
+                            setShowSizeSelector(false);
+                        }}>
+                            <div className={styles.sizeSelector} onClick={(e) => e.stopPropagation()}>
+                                <button
+                                    className={styles.closeBtn}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        setShowSizeSelector(false)
+                                    }}
+                                >
+                                    <FiX />
+                                </button>
+                                <h4>Select Size</h4>
+                                <div className={styles.sizeOptions}>
+                                    {sizes.map(size => (
+                                        <button
+                                            key={size}
+                                            className={styles.sizeBtn}
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                e.stopPropagation();
+                                                handleSizeSelect(size)
+                                            }}
+                                        >
+                                            {size}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </Link>
 
