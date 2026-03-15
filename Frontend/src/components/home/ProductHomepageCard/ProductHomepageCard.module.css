@@ -237,6 +237,101 @@
    RESPONSIVE BREAKPOINTS
    ============================================ */
 
+
+/* Size Selector Overlay */
+.sizeOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.sizeSelector {
+    background: white;
+    width: 90%;
+    max-width: 250px;
+    padding: 20px 15px;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.sizeSelector h4 {
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--admin-text-main, #0f172a);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sizeOptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.sizeBtn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--admin-border, #e2e8f0);
+    background: white;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--admin-text-main, #0f172a);
+}
+
+.sizeBtn:hover {
+    border-color: var(--admin-text-main, #0f172a);
+    background: #f8fafc;
+}
+
+.closeBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.closeBtn:hover {
+    color: var(--admin-text-main, #0f172a);
+}
+
 /* Tablet */
 @media (max-width: 1024px) {
     .card {
@@ -259,7 +354,7 @@
         border: none;
         height: 100%;
     }
-    
+
     .card:hover {
         transform: none;
         box-shadow: none;
