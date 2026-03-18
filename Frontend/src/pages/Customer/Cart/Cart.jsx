@@ -53,12 +53,12 @@ function Cart() {
                     <div className={styles.items}>
                         {cart.map(item => (
                             <div key={item._id} className={styles.cartItem}>
-                                <div className={styles.itemImage}>
+                                <div className={styles.itemImage} onClick={() => navigate(`/product/${item._id}`)} style={{ cursor: 'pointer' }}>
                                     <img src={item.images[0]} alt={item.title} />
                                 </div>
                                 <div className={styles.itemInfo}>
                                     <div className={styles.itemHeader}>
-                                        <h3>{item.title}</h3>
+                                        <h3 onClick={() => navigate(`/product/${item._id}`)} style={{ cursor: 'pointer' }}>{item.title}</h3>
                                         <button className={styles.removeBtn} onClick={() => removeFromCart(item._id, item.size)}>
                                         <FiTrash2 />
                                         </button>
