@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styles from './ProductDetails.module.css';
 import axiosClient from '../../../api/axiosClient';
@@ -12,13 +12,49 @@ function ProductDetails() {
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [selectedSize, setSelectedSize] = useState('');
+    const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+    const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
+    const [showSizePrompt, setShowSizePrompt] = useState(false);
+    const sizeSectionRef = useRef(null);
+    const imageWrapperRef = useRef(null);
     const { addToCart } = useCart();
+
+    const handleMouseMove = (e) => {
+        const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+        const x = ((e.clientX - left) / width) * 100;
+        const y = ((e.clientY - top) / height) * 100;
+        setZoomPosition({ x, y });
+    };
+
+    const handleMouseLeave = () => {
+        setZoomPosition({ x: 50, y: 50 });
+    };
+
+    const handleImageScroll = (e) => {
+        const scrollLeft = e.currentTarget.scrollLeft;
+        const width = e.currentTarget.offsetWidth;
+        const index = Math.round(scrollLeft / width);
+        if (index !== selectedImageIndex && index >= 0 && product?.images && index < product.images.length) {
+            setSelectedImageIndex(index);
+        }
+    };
+
+    const scrollToImage = (index) => {
+        setSelectedImageIndex(index);
+        if (imageWrapperRef.current) {
+            imageWrapperRef.current.scrollTo({
+                left: index * imageWrapperRef.current.offsetWidth,
+                behavior: 'smooth'
+            });
+        }
+    };
 
     useEffect(() => {
         const fetchProduct = async () => {
             try {
                 const res = await axiosClient.get(`/products/${id}`);
                 setProduct(res.data);
+                setSelectedImageIndex(0); // Reset index when product changes
             } catch (error) {
                 console.error("Error fetching product:", error);
                 toast.error("Product not found");
@@ -31,19 +67,26 @@ function ProductDetails() {
         fetchProduct();
     }, [id, navigate]);
 
+    const scrollToSizeSection = () => {
+        setShowSizePrompt(true);
+        sizeSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
     const handleAddToCart = () => {
         if (!selectedSize) {
-            toast.warn("Please select a size before adding to cart");
+            scrollToSizeSection();
             return;
         }
+        setShowSizePrompt(false);
         addToCart(product, selectedSize, 1);
     };
 
     const handleBuyNow = () => {
         if (!selectedSize) {
-            toast.warn("Please select a size before proceeding");
+            scrollToSizeSection();
             return;
         }
+        setShowSizePrompt(false);
         addToCart(product, selectedSize, 1);
         navigate('/cart');
     };
@@ -66,12 +109,49 @@ function ProductDetails() {
                 <div className={styles.productLayout}>
                     {/* Image Gallery */}
                     <div className={styles.gallerySection}>
-                        <div className={styles.ImageWrapper}>
+                        <div className={styles.thumbnailsContainer}>
+                            {product.images && product.images.map((img, index) => (
+                                <div
+                                    key={index}
+                                    className={`${styles.thumbnailWrapper} ${selectedImageIndex === index ? styles.activeThumbnail : ''}`}
+                                    onClick={() => scrollToImage(index)}
+                                >
+                                    <img src={img} alt={`${product.title} ${index + 1}`} className={styles.thumbnailImage} />
+                                </div>
+                            ))}
+                        </div>
+                        <div
+                            className={styles.ImageWrapper}
+                            ref={imageWrapperRef}
+                            onMouseMove={handleMouseMove}
+                            onMouseLeave={handleMouseLeave}
+                            onScroll={handleImageScroll}
+                        >
                             {product.images && product.images.length > 0 ? (
-                                <img src={product.images[0]} alt={product.title} className={styles.mainImage} />
+                                product.images.map((img, index) => (
+                                    <div key={index} className={styles.slide}>
+                                        <img
+                                            src={img}
+                                            alt={`${product.title} ${index + 1}`}
+                                            className={styles.mainImage}
+                                            style={{ transformOrigin: `${zoomPosition.x}% ${zoomPosition.y}%` }}
+                                        />
+                                    </div>
+                                ))
                             ) : (
                                 <div className={styles.noImage}>No Image Available</div>
                             )}
+                        </div>
+
+                        {/* Pagination Dots */}
+                        <div className={styles.paginationDots}>
+                            {product.images && product.images.map((_, index) => (
+                                <div
+                                    key={index}
+                                    className={`${styles.dot} ${selectedImageIndex === index ? styles.activeDot : ''}`}
+                                    onClick={() => scrollToImage(index)}
+                                />
+                            ))}
                         </div>
                     </div>
 
@@ -88,7 +168,7 @@ function ProductDetails() {
 
                         <div className={styles.divider}></div>
 
-                        <div className={styles.sizeSection}>
+                        <div className={`${styles.sizeSection} ${showSizePrompt && !selectedSize ? styles.sizeHighlight : ''}`} ref={sizeSectionRef}>
                             <div className={styles.sizeHeader}>
                                 <h3>Select Size</h3>
                                 <button className={styles.sizeGuideBtn}>Size Guide</button>
@@ -98,13 +178,13 @@ function ProductDetails() {
                                     <button
                                         key={size}
                                         className={`${styles.sizeBtn} ${selectedSize === size ? styles.selectedSize : ''}`}
-                                        onClick={() => setSelectedSize(size)}
+                                        onClick={() => { setSelectedSize(size); setShowSizePrompt(false); }}
                                     >
                                         {size}
                                     </button>
                                 ))}
                             </div>
-                            {!selectedSize && <p className={styles.sizeError}>Please select a size</p>}
+                            {showSizePrompt && !selectedSize && <p className={styles.sizeError}>⬆ Please select a size to continue</p>}
                         </div>
 
                         <div className={styles.actionButtons}>

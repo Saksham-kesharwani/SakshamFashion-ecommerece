@@ -154,9 +154,10 @@
 
     .productSlider {
         grid-template-columns: repeat(2, 1fr);
-        gap: 0px;
+        gap: 1px ;
         padding: 0px;
-        background: transparent;
+        background: #ddd;
+        border: 1px solid #ddd;
     }
 
     .viewAllBtnBottom {
