@@ -5,7 +5,7 @@
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 1360px;
     margin: 0 auto;
 }
 
@@ -122,6 +122,13 @@
     display: flex;
     align-items: center;
     gap: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.item:hover {
+    background-color: #f8fafc;
 }
 
 .itemImage {
@@ -152,6 +159,12 @@
 .itemMeta {
     font-size: 13px;
     color: var(--admin-text-muted);
+}
+
+.unitPriceDisplay {
+    font-size: 12px;
+    color: var(--admin-text-muted);
+    margin-top: 4px;
 }
 
 .itemPrice {
@@ -212,6 +225,16 @@
     color: white;
 }
 
+.timelineStep.cancelled .timelinePoint {
+    background-color: #ef4444;
+    border-color: #ef4444;
+}
+
+.timelineStep.cancelled .stepIcon {
+    background-color: #ef4444;
+    color: white;
+}
+
 .stepContent h4 {
     font-size: 15px;
     font-weight: 600;
@@ -235,6 +258,16 @@
     justify-content: space-between;
     margin-bottom: 12px;
     font-size: 14px;
+    color: var(--admin-text-muted);
+}
+
+.savingsHighlight {
+    color: #10b981;
+    font-weight: 600;
+    background: #ecfdf5;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 4px 0 12px;
 }
 
 .summaryRow span:first-child {

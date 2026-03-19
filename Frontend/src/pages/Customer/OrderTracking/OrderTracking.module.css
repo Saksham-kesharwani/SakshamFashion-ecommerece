@@ -207,6 +207,48 @@
     font-size: 14.4px;
 }
 
+.itemPreviewList {
+    margin-bottom: 32px;
+}
+
+.itemPreviewList h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 16px;
+}
+
+.itemBrief {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.itemBrief img {
+    width: 48px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.itemTitle {
+    font-weight: 600;
+    font-size: 14.4px;
+    color: #1e293b;
+    margin: 0;
+}
+
+.itemMeta {
+    font-size: 12.8px;
+    color: #64748b;
+    margin: 4px 0 0;
+}
+
 .orderBrief {
     background: #f8fafc;
     padding: 24px;

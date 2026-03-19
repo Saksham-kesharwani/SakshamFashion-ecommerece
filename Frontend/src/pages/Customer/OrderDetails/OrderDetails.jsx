@@ -99,13 +99,19 @@ const OrderDetails = () => {
                             </div>
                             <div className={styles.itemList}>
                                 {order.items.map((item, index) => (
-                                    <div key={index} className={styles.item}>
+                                    <div 
+                                        key={index} 
+                                        className={styles.item}
+                                        onClick={() => item.productId && navigate(`/product/${item.productId}`)}
+                                        style={{ cursor: item.productId ? 'pointer' : 'default' }}
+                                    >
                                         <div className={styles.itemImage}>
                                             <img src={item.image} alt={item.title} />
                                         </div>
                                         <div className={styles.itemInfo}>
                                             <h4>{item.title}</h4>
                                             <p className={styles.itemMeta}>Size: {item.size} | Qty: {item.quantity}</p>
+                                            <p className={styles.unitPriceDisplay}>Unit Price: ₹{item.price?.toLocaleString()}</p>
                                         </div>
                                         <div className={styles.itemPrice}>
                                             ₹{(item.price * item.quantity).toLocaleString()}
@@ -125,34 +131,46 @@ const OrderDetails = () => {
                             </div>
                             <div className={styles.timeline}>
                                 <div className={`${styles.timelineStep} ${styles.completed}`}>
-                                    <div className={styles.stepIcon}><FiCheckCircle /></div>
-                                    <div className={styles.stepContent}>
-                                        <h4>Order Placed</h4>
-                                        <p>{order.date}</p>
+                                        <div className={styles.stepIcon}><FiCheckCircle /></div>
+                                        <div className={styles.stepContent}>
+                                            <h4>Order Placed</h4>
+                                            <p>{order.date}</p>
+                                        </div>
                                     </div>
+                                    {order.status === 'Cancelled' ? (
+                                        <div className={`${styles.timelineStep} ${styles.cancelled}`}>
+                                            <div className={styles.stepIcon}><FiAlertCircle /></div>
+                                            <div className={styles.stepContent}>
+                                                <h4>Cancelled</h4>
+                                                <p>This order has been cancelled.</p>
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <>
+                                            <div className={`${styles.timelineStep} ${['Processing', 'Shipped', 'Delivered'].includes(order.status) ? styles.completed : ''}`}>
+                                                <div className={styles.stepIcon}><FiClock /></div>
+                                                <div className={styles.stepContent}>
+                                                    <h4>Processing</h4>
+                                                    <p>Packed and ready for dispatch</p>
+                                                </div>
+                                            </div>
+                                            <div className={`${styles.timelineStep} ${['Shipped', 'Delivered'].includes(order.status) ? styles.completed : ''}`}>
+                                                <div className={styles.stepIcon}><FiTruck /></div>
+                                                <div className={styles.stepContent}>
+                                                    <h4>Shipped</h4>
+                                                    <p>On the way to your location</p>
+                                                </div>
+                                            </div>
+                                            <div className={`${styles.timelineStep} ${order.status === 'Delivered' ? styles.completed : ''}`}>
+                                                <div className={styles.stepIcon}><FiCheckCircle /></div>
+                                                <div className={styles.stepContent}>
+                                                    <h4>Delivered</h4>
+                                                    <p>Package received successfully</p>
+                                                </div>
+                                            </div>
+                                        </>
+                                    )}
                                 </div>
-                                <div className={`${styles.timelineStep} ${['Processing', 'Shipped', 'Delivered'].includes(order.status) ? styles.completed : ''}`}>
-                                    <div className={styles.stepIcon}><FiClock /></div>
-                                    <div className={styles.stepContent}>
-                                        <h4>Processing</h4>
-                                        <p>Packed and ready for dispatch</p>
-                                    </div>
-                                </div>
-                                <div className={`${styles.timelineStep} ${['Shipped', 'Delivered'].includes(order.status) ? styles.completed : ''}`}>
-                                    <div className={styles.stepIcon}><FiTruck /></div>
-                                    <div className={styles.stepContent}>
-                                        <h4>Shipped</h4>
-                                        <p>On the way to your location</p>
-                                    </div>
-                                </div>
-                                <div className={`${styles.timelineStep} ${order.status === 'Delivered' ? styles.completed : ''}`}>
-                                    <div className={styles.stepIcon}><FiCheckCircle /></div>
-                                    <div className={styles.stepContent}>
-                                        <h4>Delivered</h4>
-                                        <p>Package received successfully</p>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
 
@@ -194,9 +212,15 @@ const OrderDetails = () => {
                                     <span>Items Subtotal</span>
                                     <span>₹{subtotal.toLocaleString()}</span>
                                 </div>
+                                {order.items.reduce((acc, item) => acc + ((item.originalPrice || item.price) - item.price) * item.quantity, 0) > 0 && (
+                                    <div className={`${styles.summaryRow} ${styles.savingsHighlight}`}>
+                                        <span>Total Savings</span>
+                                        <span>- ₹{order.items.reduce((acc, item) => acc + ((item.originalPrice || item.price) - item.price) * item.quantity, 0).toLocaleString()}</span>
+                                    </div>
+                                )}
                                 <div className={styles.summaryRow}>
                                     <span>Shipping Fee</span>
-                                    <span>₹{shipping}</span>
+                                    <span>₹{(total - subtotal).toLocaleString()}</span>
                                 </div>
                                 <div className={`${styles.summaryRow} ${styles.total}`}>
                                     <span>Total Amount</span>

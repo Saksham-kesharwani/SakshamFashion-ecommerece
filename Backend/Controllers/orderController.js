@@ -11,11 +11,13 @@ const formatOrder = (order) => {
         total: order.totalAmount,
         status: order.status,
         items: order.items.map(item => ({
-            title: item.title,
+            productId: item.product?._id || item.product,
+            title: item.title || 'Product',
             quantity: item.quantity,
             price: item.price,
+            originalPrice: item.originalPrice || item.price,
             size: item.size,
-            image: item.image
+            image: item.image || ''
         })),
         shippingAddress: order.shippingAddress,
         paymentMethod: order.paymentMethod

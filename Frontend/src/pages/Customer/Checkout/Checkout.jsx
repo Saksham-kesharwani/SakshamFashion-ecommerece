@@ -54,6 +54,7 @@ function Checkout() {
                     product: item._id,
                     title: item.title,
                     price: item.price,
+                    originalPrice: item.originalPrice || item.price,
                     size: item.size,
                     quantity: item.quantity,
                     image: item.images && item.images.length > 0 ? item.images[0] : ''

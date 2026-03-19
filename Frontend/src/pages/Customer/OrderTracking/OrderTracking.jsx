@@ -127,6 +127,19 @@ const OrderTracking = () => {
               </div>
             </div>
 
+            <div className={styles.itemPreviewList}>
+              <h4>Items in this Order</h4>
+              {orderData.items.map((item, index) => (
+                <div key={index} className={styles.itemBrief}>
+                  <img src={item.image} alt={item.title} />
+                  <div className={styles.itemDetails}>
+                    <p className={styles.itemTitle}>{item.title}</p>
+                    <p className={styles.itemMeta}>Qty: {item.quantity} | Size: {item.size}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
             <div className={styles.orderBrief}>
               <div className={styles.briefItem}>
                 <FaMapMarkerAlt />

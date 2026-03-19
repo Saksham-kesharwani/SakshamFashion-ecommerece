@@ -15,7 +15,7 @@ function AdminOrders() {
       try {
         const res = await axiosClient.get('/orders/all');
         setOrders(res.data);
-      } catch (error) {
+      } catch (error) { 
         console.error("Error fetching admin orders:", error);
         toast.error("Failed to load orders");
       } finally {

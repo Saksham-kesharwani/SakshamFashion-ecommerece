@@ -8,15 +8,15 @@ router.post('/', authMiddleware, createOrder);
 
 // @route GET api/orders/myorders
 router.get('/myorders', authMiddleware, getUserOrders);
- 
-// @route GET api/orders/:id
-router.get('/:id', authMiddleware, getOrderById);
- 
-// @route GET api/orders/track
-router.get('/track', trackOrder);
 
 // @route GET api/orders/all
 router.get('/all', authMiddleware, getAllOrders);
+
+// @route GET api/orders/track
+router.get('/track', trackOrder);
+
+// @route GET api/orders/:id
+router.get('/:id', authMiddleware, getOrderById);
 
 // @route PUT api/orders/:id/status
 router.put('/:id/status', authMiddleware, updateOrderStatus);
