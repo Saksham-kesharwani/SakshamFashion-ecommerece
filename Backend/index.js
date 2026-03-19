@@ -30,11 +30,13 @@ const productRoutes = require("./Routes/productRoutes");
 const cartRoutes = require("./Routes/cartRoutes");
 const statsRoutes = require("./Routes/statsRoutes");
 const orderRoutes = require("./Routes/orderRoutes");
+const notificationRoutes = require("./Routes/notificationRoutes");
 
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/notifications", notificationRoutes);
 app.use("/stats", statsRoutes);
 
 // Health route

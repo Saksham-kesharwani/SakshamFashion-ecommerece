@@ -6,13 +6,17 @@ import { IoNotifications } from 'react-icons/io5'
 import { CiSearch } from 'react-icons/ci'
 import { useAuth } from '../../../hooks/useAuth'
 import { useCart } from '../../../hooks/useCart'
+import { useNotifications } from '../../../Context/NotificationContext'
+import NotificationDropdown from '../../Notification/NotificationDropdown'
 
 function NavBar() {
     const { user } = useAuth();
     const { cart, cartCount } = useCart();
+    const { unreadCount, markAllRead } = useNotifications();
     const [search, setSearch] = useState('')
     const [selectedCategory, setSelectedCategory] = useState('')
     const [menuOpen, setMenuOpen] = useState(false)
+    const [showNotifications, setShowNotifications] = useState(false)
     const navigate = useNavigate()
 
     // calculate total amount in cart
@@ -63,9 +67,9 @@ function NavBar() {
                 <Link className={styles.logo} to={"/"}>Saksham Fashion</Link>
 
                 <form className={styles.inputField} onSubmit={handleSearch}>
-                    <select 
-                        className={styles.catg} 
-                        value={selectedCategory} 
+                    <select
+                        className={styles.catg}
+                        value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
                     >
                         <option value="">All Categories</option>
@@ -78,7 +82,7 @@ function NavBar() {
                         <option value="Sweater">Sweaters</option>
                         <option value="Ethnic">Ethnic Wear</option>
                     </select>
-                    <div className={styles.searchIcon} onClick={handleSearch} style={{cursor: 'pointer'}}><CiSearch /></div>
+                    <div className={styles.searchIcon} onClick={handleSearch} style={{ cursor: 'pointer' }}><CiSearch /></div>
                     <input
                         className={styles.search}
                         type="text"
@@ -100,7 +104,23 @@ function NavBar() {
                             <span className={styles.cartTotal}>₹{cartTotal.toLocaleString('en-IN')}</span>
                         )}
                     </Link>
-                    <button className={styles.notification} aria-label="Notifications"><IoNotifications /></button>
+                    
+                    <div style={{ position: 'relative' }}>
+                        <button 
+                            className={styles.notification} 
+                            aria-label="Notifications"
+                            onClick={() => {
+                                setShowNotifications(!showNotifications);
+                                setMenuOpen(false);
+                            }}
+                        >
+                            <IoNotifications />
+                            {unreadCount > 0 && <span className={styles.badge}>{unreadCount}</span>}
+                        </button>
+                        {showNotifications && (
+                            <NotificationDropdown onClose={() => setShowNotifications(false)} />
+                        )}
+                    </div>
                 </div>
             </div>
 

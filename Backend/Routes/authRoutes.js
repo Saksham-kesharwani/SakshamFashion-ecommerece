@@ -9,7 +9,11 @@ const {
     registerUser,
     getUserDetails,
     updateProfile,
-    updatePassword
+    updatePassword,
+    addAddress,
+    editAddress,
+    deleteAddress,
+    setDefaultAddress
 } = require('../Controllers/authController');
 
 // @route POST api/auth/request-otp
@@ -41,4 +45,11 @@ router.put('/profile', authMiddleware, updateProfile);
 // @route PUT api/auth/update-password
 router.put('/update-password', authMiddleware, updatePassword);
 
+// Address routes
+router.post('/address', authMiddleware, addAddress);
+router.put('/address/:id', authMiddleware, editAddress);
+router.delete('/address/:id', authMiddleware, deleteAddress);
+router.put('/address/:id/default', authMiddleware, setDefaultAddress);
+
 module.exports = router;
+

@@ -473,6 +473,193 @@
     margin: 0;
 }
 
+/* Address Cards */
+.addressCard {
+    background: var(--admin-surface, white);
+    border: 1px solid var(--admin-border, #e2e8f0);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.addressCard:hover {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.addressCard.defaultCard {
+    border-color: var(--admin-primary, #0066cc);
+    background: linear-gradient(135deg, rgba(0, 102, 204, 0.03), rgba(0, 102, 204, 0.06));
+}
+
+.addressCardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.addressType {
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--admin-text-muted, #64748b);
+    letter-spacing: 0.5px;
+}
+
+.defaultBadge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--admin-primary, #0066cc);
+    background: rgba(0, 102, 204, 0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.addressBody p {
+    font-size: 14px;
+    margin: 0 0 4px;
+    line-height: 1.6;
+    color: var(--admin-text-main, #0f172a);
+}
+
+.addressMeta {
+    font-size: 13px;
+    color: var(--admin-text-muted, #64748b);
+    margin-top: 8px;
+}
+
+.addressActions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--admin-border, #e2e8f0);
+}
+
+.addressActions button {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    border: 1px solid var(--admin-border, #e2e8f0);
+    color: var(--admin-text-main, #0f172a);
+}
+
+.addressActions button:hover {
+    background: var(--admin-bg, #f8fafc);
+}
+
+.deleteBtn {
+    color: #ef4444 !important;
+    border-color: #fecaca !important;
+}
+
+.deleteBtn:hover {
+    background: #fef2f2 !important;
+}
+
+.setDefaultBtn {
+    color: var(--admin-primary, #0066cc) !important;
+    border-color: rgba(0, 102, 204, 0.3) !important;
+}
+
+.setDefaultBtn:hover {
+    background: rgba(0, 102, 204, 0.05) !important;
+}
+
+/* Address Form Modal */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.addressFormModal {
+    background: var(--admin-surface, white);
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+.addressFormModal h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 24px;
+    color: var(--admin-text-main, #0f172a);
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.formGroup.fullWidth {
+    grid-column: 1 / -1;
+}
+
+.formGroup label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--admin-text-muted, #64748b);
+}
+
+.formGroup input,
+.formGroup select {
+    padding: 10px 12px;
+    border: 1px solid var(--admin-border, #e2e8f0);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s;
+    background: white;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+    outline: none;
+    border-color: var(--admin-primary, #0066cc);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--admin-border, #e2e8f0);
+}
+
+.addressGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
 /* Responsive */
 @media (max-width: 992px) {
     .container {
@@ -502,5 +689,14 @@
     .viewBtn, .trackBtn {
         flex: 1;
         text-align: center;
+    }
+    .addressGrid {
+        grid-template-columns: 1fr;
+    }
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+    .addressFormModal {
+        padding: 24px 16px;
     }
 }

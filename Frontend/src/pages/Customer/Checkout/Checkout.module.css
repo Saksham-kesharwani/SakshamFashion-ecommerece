@@ -84,6 +84,118 @@
     border-color: var(--admin-primary, #0066cc);
 }
 
+/* Saved Addresses */
+.savedAddressList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.savedAddressCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--admin-border, #e2e8f0);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.savedAddressCard:hover {
+    border-color: var(--admin-primary, #0066cc);
+    background: rgba(0, 102, 204, 0.02);
+}
+
+.savedAddressCard.selectedAddress {
+    border-color: var(--admin-primary, #0066cc);
+    background: linear-gradient(135deg, rgba(0, 102, 204, 0.03), rgba(0, 102, 204, 0.06));
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.radioCircle {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--admin-border, #e2e8f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    transition: all 0.2s;
+}
+
+.selectedAddress .radioCircle {
+    border-color: var(--admin-primary, #0066cc);
+    background: var(--admin-primary, #0066cc);
+    color: white;
+}
+
+.savedAddrInfo {
+    flex: 1;
+}
+
+.savedAddrTop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.savedAddrType {
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--admin-text-muted, #64748b);
+}
+
+.savedAddrDefault {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--admin-primary, #0066cc);
+    background: rgba(0, 102, 204, 0.1);
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.savedAddrText {
+    font-size: 13px;
+    color: var(--admin-text-main, #0f172a);
+    margin: 0 0 2px;
+    line-height: 1.5;
+}
+
+.savedAddrMeta {
+    font-size: 12px;
+    color: var(--admin-text-muted, #64748b);
+    margin: 4px 0 0;
+}
+
+.useNewAddrBtn {
+    background: none;
+    border: 1px dashed var(--admin-border, #e2e8f0);
+    color: var(--admin-primary, #0066cc);
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    transition: all 0.2s;
+}
+
+.useNewAddrBtn:hover {
+    background: rgba(0, 102, 204, 0.03);
+    border-color: var(--admin-primary, #0066cc);
+}
+
 .paymentMethods {
     display: flex;
     flex-direction: column;
@@ -259,5 +371,19 @@
     
     .checkoutPage {
         padding: 10px 0;
+        padding-bottom: 80px;
+    }
+
+    .placeOrderBtn {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        border-radius: 0;
+        margin: 0;
+        padding: 16px;
+        font-size: 16px;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
     }
 }

@@ -341,14 +341,46 @@ const updatePassword = async (req, res) => {
 // @desc Add new address
 const addAddress = async (req, res) => {
     try {
-        const { type, address, isDefault } = req.body;
+        const { type, address, city, state, zip, country, phone, email, isDefault } = req.body;
+        if (!address || !city || !state || !zip || !phone) {
+            return res.status(400).json({ message: 'Address, city, state, zip, and phone are required' });
+        }
         const user = await Customer.findById(req.user.id);
         if (isDefault) user.addresses.forEach(a => a.isDefault = false);
-        user.addresses.push({ type, address, isDefault });
+        user.addresses.push({ type: type || 'Home', address, city, state, zip, country: country || 'India', phone, email, isDefault: isDefault || user.addresses.length === 0 });
         await user.save();
         res.json(user.addresses);
     } catch (err) {
+        console.error(err);
         res.status(500).json({ message: 'Error adding address' });
+    }
+};
+
+// @desc Edit existing address
+const editAddress = async (req, res) => {
+    try {
+        const user = await Customer.findById(req.user.id);
+        const addr = user.addresses.id(req.params.id);
+        if (!addr) return res.status(404).json({ message: 'Address not found' });
+
+        const { type, address, city, state, zip, country, phone, email, isDefault } = req.body;
+        if (isDefault) user.addresses.forEach(a => a.isDefault = false);
+
+        addr.type = type || addr.type;
+        addr.address = address || addr.address;
+        addr.city = city || addr.city;
+        addr.state = state || addr.state;
+        addr.zip = zip || addr.zip;
+        addr.country = country || addr.country;
+        addr.phone = phone || addr.phone;
+        addr.email = email !== undefined ? email : addr.email;
+        addr.isDefault = isDefault !== undefined ? isDefault : addr.isDefault;
+
+        await user.save();
+        res.json(user.addresses);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Error editing address' });
     }
 };
 
@@ -389,6 +421,7 @@ module.exports = {
     updateProfile,
     updatePassword,
     addAddress,
+    editAddress,
     deleteAddress,
     setDefaultAddress
 };

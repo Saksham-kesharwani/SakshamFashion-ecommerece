@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './Checkout.module.css';
-import { FiMapPin, FiCreditCard, FiSmartphone, FiDollarSign, FiShoppingBag } from 'react-icons/fi';
+import { FiMapPin, FiCreditCard, FiSmartphone, FiDollarSign, FiShoppingBag, FiCheck, FiEdit2 } from 'react-icons/fi';
 import { useCart } from '../../../hooks/useCart';
 import { useAuth } from '../../../hooks/useAuth';
 import axiosClient from '../../../api/axiosClient';
@@ -14,8 +14,13 @@ function Checkout() {
     
     const [isProcessing, setIsProcessing] = useState(false);
     const [paymentMethod, setPaymentMethod] = useState('COD');
-    const [address, setAddress] = useState(user?.address || '');
-    const [isEditingAddress, setIsEditingAddress] = useState(!user?.address);
+
+    const savedAddresses = user?.addresses || [];
+    const defaultAddr = savedAddresses.find(a => a.isDefault) || savedAddresses[0];
+    
+    const [selectedAddressId, setSelectedAddressId] = useState(defaultAddr?._id || null);
+    const [useNewAddress, setUseNewAddress] = useState(savedAddresses.length === 0);
+    const [newAddress, setNewAddress] = useState(user?.address || '');
 
     const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
     const shipping = subtotal > 0 ? 99 : 0;
@@ -27,24 +32,22 @@ function Checkout() {
         }
     }, [cartCount, navigate]);
 
+    const getShippingAddressString = () => {
+        if (useNewAddress) return newAddress.trim();
+        const addr = savedAddresses.find(a => a._id === selectedAddressId);
+        if (!addr) return '';
+        return `${addr.address}, ${addr.city}, ${addr.state} - ${addr.zip}, ${addr.country}. Phone: ${addr.phone}`;
+    };
+
     const handlePlaceOrder = async () => {
-        if (!address.trim()) {
+        const shippingAddress = getShippingAddressString();
+        if (!shippingAddress) {
             toast.error("Please provide a delivery address");
             return;
         }
 
         try {
             setIsProcessing(true);
-            
-            // If address was changed and it's different from user's saved address, update profile too
-            if (address !== user.address) {
-                try {
-                    const res = await axiosClient.put('/auth/profile', { ...user, address });
-                    setUser(res.data);
-                } catch (err) {
-                    console.warn("Failed to update permanent address, but proceeding with order");
-                }
-            }
 
             const orderData = {
                 items: cart.map(item => ({
@@ -56,7 +59,7 @@ function Checkout() {
                     image: item.images && item.images.length > 0 ? item.images[0] : ''
                 })),
                 totalAmount: total,
-                shippingAddress: address,
+                shippingAddress,
                 paymentMethod: paymentMethod
             };
 
@@ -81,15 +84,33 @@ function Checkout() {
                             <FiMapPin /> Delivery Address
                         </h2>
                         
-                        {!isEditingAddress ? (
-                            <div className={styles.addressCard}>
-                                <h3>Shipping to {user?.name}</h3>
-                                <p>{address}</p>
+                        {savedAddresses.length > 0 && !useNewAddress ? (
+                            <div className={styles.savedAddressList}>
+                                {savedAddresses.map(addr => (
+                                    <div 
+                                        key={addr._id} 
+                                        className={`${styles.savedAddressCard} ${selectedAddressId === addr._id ? styles.selectedAddress : ''}`}
+                                        onClick={() => setSelectedAddressId(addr._id)}
+                                    >
+                                        <div className={styles.radioCircle}>
+                                            {selectedAddressId === addr._id && <FiCheck size={14} />}
+                                        </div>
+                                        <div className={styles.savedAddrInfo}>
+                                            <div className={styles.savedAddrTop}>
+                                                <span className={styles.savedAddrType}>{addr.type || 'Home'}</span>
+                                                {addr.isDefault && <span className={styles.savedAddrDefault}>Default</span>}
+                                            </div>
+                                            <p className={styles.savedAddrText}>{addr.address}</p>
+                                            <p className={styles.savedAddrText}>{addr.city}, {addr.state} - {addr.zip}</p>
+                                            <p className={styles.savedAddrMeta}>📞 {addr.phone}</p>
+                                        </div>
+                                    </div>
+                                ))}
                                 <button 
-                                    className={styles.editBtn} 
-                                    onClick={() => setIsEditingAddress(true)}
+                                    className={styles.useNewAddrBtn} 
+                                    onClick={() => setUseNewAddress(true)}
                                 >
-                                    Change
+                                    <FiEdit2 size={14} /> Use a different address
                                 </button>
                             </div>
                         ) : (
@@ -97,20 +118,19 @@ function Checkout() {
                                 <textarea 
                                     className={styles.addressInput}
                                     placeholder="Enter your full address (House No, Street, Landmark, City, State, Pincode)"
-                                    value={address}
-                                    onChange={(e) => setAddress(e.target.value)}
+                                    value={newAddress}
+                                    onChange={(e) => setNewAddress(e.target.value)}
                                     rows="4"
                                 />
-                                {user?.address && (
+                                {savedAddresses.length > 0 && (
                                     <button 
-                                        className={styles.editBtn} 
-                                        style={{position: 'static', marginBottom: '10px'}}
+                                        className={styles.useNewAddrBtn} 
                                         onClick={() => {
-                                            setAddress(user.address);
-                                            setIsEditingAddress(false);
+                                            setUseNewAddress(false);
+                                            setSelectedAddressId(defaultAddr?._id || savedAddresses[0]?._id);
                                         }}
                                     >
-                                        Cancel
+                                        <FiMapPin size={14} /> Use a saved address
                                     </button>
                                 )}
                             </div>

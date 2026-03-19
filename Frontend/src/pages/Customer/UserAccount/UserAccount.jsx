@@ -10,7 +10,12 @@ import {
     FiShield, 
     FiShoppingBag,
     FiPackage,
-    FiChevronRight
+    FiChevronRight,
+    FiPlus,
+    FiEdit2,
+    FiTrash2,
+    FiStar,
+    FiX
 } from 'react-icons/fi';
 import axiosClient from '../../../api/axiosClient';
 import { toast } from 'react-toastify';
@@ -64,10 +69,12 @@ function UserAccount() {
     const [isOtpVerified, setIsOtpVerified] = useState(false); // New state
     const [securityLoading, setSecurityLoading] = useState(false);
 
-    const [addresses] = useState([
-        { id: 1, type: 'Home', address: '123, Fashion Street, Sector 12, Mumbai, 400001', isDefault: true },
-        { id: 2, type: 'Office', address: 'Tech Park, Building B, Pune, 411001', isDefault: false }
-    ]);
+    // Address form state
+    const emptyAddressForm = { type: 'Home', address: '', city: '', state: '', zip: '', country: 'India', phone: user?.phone?.toString() || '', email: user?.email || '', isDefault: false };
+    const [showAddressForm, setShowAddressForm] = useState(false);
+    const [editingAddressId, setEditingAddressId] = useState(null);
+    const [addressForm, setAddressForm] = useState(emptyAddressForm);
+    const [addressLoading, setAddressLoading] = useState(false);
 
     const fetchOrders = async () => {
         setOrdersLoading(true);
@@ -370,29 +377,170 @@ function UserAccount() {
         </div>
     );
 
-    const renderAddresses = () => (
-        <div className={styles.content}>
-            <div className={styles.cardHeader}>
-                <h2>Saved Addresses</h2>
-                <button className={styles.saveBtn}>+ Add New</button>
-            </div>
-            <div className={styles.infoGrid}>
-                {addresses.map(addr => (
-                    <div key={addr.id} className={styles.card} style={{ padding: '24px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
-                            <span style={{ fontWeight: 600, fontSize: '13px', textTransform: 'uppercase', color: 'var(--admin-text-muted)' }}>{addr.type}</span>
-                            {addr.isDefault && <span style={{ color: 'var(--admin-primary)', fontSize: '12px', fontWeight: 600 }}>Default</span>}
+    const openAddAddress = () => {
+        setEditingAddressId(null);
+        setAddressForm({ ...emptyAddressForm });
+        setShowAddressForm(true);
+    };
+
+    const openEditAddress = (addr) => {
+        setEditingAddressId(addr._id);
+        setAddressForm({
+            type: addr.type || 'Home',
+            address: addr.address || '',
+            city: addr.city || '',
+            state: addr.state || '',
+            zip: addr.zip || '',
+            country: addr.country || 'India',
+            phone: addr.phone || '',
+            email: addr.email || '',
+            isDefault: addr.isDefault || false
+        });
+        setShowAddressForm(true);
+    };
+
+    const handleAddressSubmit = async (e) => {
+        e.preventDefault();
+        setAddressLoading(true);
+        try {
+            let res;
+            if (editingAddressId) {
+                res = await axiosClient.put(`/auth/address/${editingAddressId}`, addressForm);
+            } else {
+                res = await axiosClient.post('/auth/address', addressForm);
+            }
+            setUser({ ...user, addresses: res.data });
+            setShowAddressForm(false);
+            toast.success(editingAddressId ? 'Address updated!' : 'Address added!');
+        } catch (error) {
+            toast.error(error.response?.data?.message || 'Failed to save address');
+        } finally {
+            setAddressLoading(false);
+        }
+    };
+
+    const handleDeleteAddress = async (id) => {
+        if (!window.confirm('Delete this address?')) return;
+        try {
+            const res = await axiosClient.delete(`/auth/address/${id}`);
+            setUser({ ...user, addresses: res.data });
+            toast.success('Address deleted');
+        } catch (error) {
+            toast.error('Failed to delete address');
+        }
+    };
+
+    const handleSetDefault = async (id) => {
+        try {
+            const res = await axiosClient.put(`/auth/address/${id}/default`);
+            setUser({ ...user, addresses: res.data });
+            toast.success('Default address updated');
+        } catch (error) {
+            toast.error('Failed to set default');
+        }
+    };
+
+    const renderAddressForm = () => (
+        <div className={styles.modalOverlay} onClick={() => setShowAddressForm(false)}>
+            <div className={styles.addressFormModal} onClick={e => e.stopPropagation()}>
+                <h3>{editingAddressId ? 'Edit Address' : 'Add New Address'}</h3>
+                <form onSubmit={handleAddressSubmit}>
+                    <div className={styles.formGrid}>
+                        <div className={styles.formGroup}>
+                            <label>Address Type</label>
+                            <select value={addressForm.type} onChange={e => setAddressForm({ ...addressForm, type: e.target.value })}>
+                                <option value="Home">Home</option>
+                                <option value="Office">Office</option>
+                                <option value="Other">Other</option>
+                            </select>
                         </div>
-                        <p style={{ fontSize: '14px', margin: '0 0 16px', lineHeight: 1.5 }}>{addr.address}</p>
-                        <div style={{ display: 'flex', gap: '12px' }}>
-                            <button className={styles.editBtn} style={{ padding: '4px 12px' }}>Edit</button>
-                            {!addr.isDefault && <button className={styles.editBtn} style={{ padding: '4px 12px', color: '#ef4444' }}>Delete</button>}
+                        <div className={styles.formGroup}>
+                            <label>Phone</label>
+                            <input type="text" placeholder="Phone number" value={addressForm.phone} onChange={e => setAddressForm({ ...addressForm, phone: e.target.value })} required />
+                        </div>
+                        <div className={`${styles.formGroup} ${styles.fullWidth}`}>
+                            <label>Street Address</label>
+                            <input type="text" placeholder="House No, Street, Landmark" value={addressForm.address} onChange={e => setAddressForm({ ...addressForm, address: e.target.value })} required />
+                        </div>
+                        <div className={styles.formGroup}>
+                            <label>City</label>
+                            <input type="text" placeholder="City" value={addressForm.city} onChange={e => setAddressForm({ ...addressForm, city: e.target.value })} required />
+                        </div>
+                        <div className={styles.formGroup}>
+                            <label>State</label>
+                            <input type="text" placeholder="State" value={addressForm.state} onChange={e => setAddressForm({ ...addressForm, state: e.target.value })} required />
+                        </div>
+                        <div className={styles.formGroup}>
+                            <label>PIN Code</label>
+                            <input type="text" placeholder="Pincode" value={addressForm.zip} onChange={e => setAddressForm({ ...addressForm, zip: e.target.value })} required />
+                        </div>
+                        <div className={styles.formGroup}>
+                            <label>Country</label>
+                            <input type="text" placeholder="Country" value={addressForm.country} onChange={e => setAddressForm({ ...addressForm, country: e.target.value })} />
+                        </div>
+                        <div className={`${styles.formGroup} ${styles.fullWidth}`}>
+                            <label>Email (optional)</label>
+                            <input type="email" placeholder="Email" value={addressForm.email} onChange={e => setAddressForm({ ...addressForm, email: e.target.value })} />
                         </div>
                     </div>
-                ))}
+                    <div className={styles.formActions}>
+                        <button type="button" className={styles.cancelBtn} onClick={() => setShowAddressForm(false)}>Cancel</button>
+                        <button type="submit" className={styles.saveBtn} disabled={addressLoading}>
+                            {addressLoading ? 'Saving...' : (editingAddressId ? 'Update Address' : 'Save Address')}
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     );
+
+    const renderAddresses = () => {
+        const addresses = user?.addresses || [];
+        return (
+            <div className={styles.content}>
+                <div className={styles.cardHeader}>
+                    <h2>Saved Addresses</h2>
+                    <button className={styles.saveBtn} onClick={openAddAddress}><FiPlus style={{ marginRight: 6 }} /> Add New</button>
+                </div>
+                {addresses.length > 0 ? (
+                    <div className={styles.addressGrid}>
+                        {addresses.map(addr => (
+                            <div key={addr._id} className={`${styles.addressCard} ${addr.isDefault ? styles.defaultCard : ''}`}>
+                                <div className={styles.addressCardHeader}>
+                                    <span className={styles.addressType}>{addr.type || 'Home'}</span>
+                                    {addr.isDefault && <span className={styles.defaultBadge}>Default</span>}
+                                </div>
+                                <div className={styles.addressBody}>
+                                    <p>{addr.address}</p>
+                                    <p>{addr.city}, {addr.state} - {addr.zip}</p>
+                                    <p>{addr.country}</p>
+                                    <div className={styles.addressMeta}>
+                                        📞 {addr.phone}{addr.email ? ` • ${addr.email}` : ''}
+                                    </div>
+                                </div>
+                                <div className={styles.addressActions}>
+                                    <button onClick={() => openEditAddress(addr)}><FiEdit2 size={13} /> Edit</button>
+                                    {!addr.isDefault && (
+                                        <>
+                                            <button className={styles.setDefaultBtn} onClick={() => handleSetDefault(addr._id)}><FiStar size={13} /> Set Default</button>
+                                            <button className={styles.deleteBtn} onClick={() => handleDeleteAddress(addr._id)}><FiTrash2 size={13} /> Delete</button>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div className={`${styles.card} ${styles.emptyState}`}>
+                        <FiMapPin size={48} color="var(--admin-text-muted)" />
+                        <h3>No saved addresses</h3>
+                        <p>Add an address to speed up your checkout process.</p>
+                    </div>
+                )}
+                {showAddressForm && renderAddressForm()}
+            </div>
+        );
+    };
 
     return (
         <div className={styles.accountPage}>

@@ -24,7 +24,20 @@ const customerSchema = new Schema({
   password: {
     type: String,
     select: false
-  }
+  },
+  addresses: [
+    {
+      type: { type: String, default: 'Home' },
+      address: { type: String, required: true },
+      city: { type: String, required: true },
+      state: { type: String, required: true },
+      zip: { type: String, required: true },
+      country: { type: String, default: 'India' },
+      phone: { type: String, required: true },
+      email: { type: String },
+      isDefault: { type: Boolean, default: false }
+    }
+  ]
 });
 
 module.exports = customerSchema;

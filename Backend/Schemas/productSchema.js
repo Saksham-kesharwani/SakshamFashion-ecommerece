@@ -11,10 +11,21 @@ const productSchema = new Schema({
         type: String,
         required: true
     },
-    price: {
+    discountedPrice: {
         type: Number,
         required: true,
         min: 0
+    },
+    originalPrice: {
+        type: Number,
+        required: true,
+        min: 0
+    },
+    discountPercent: {
+        type: Number,
+        required: true,
+        min: 0,
+        max: 100
     },
     category: {
         type: String,

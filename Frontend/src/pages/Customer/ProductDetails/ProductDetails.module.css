@@ -277,7 +277,7 @@
     color: var(--admin-primary, #0066cc);
 }
 
-.selectedSize {
+.selectedSize, .selectedSize:hover {
     background: var(--admin-text-main, #0f172a);
     color: white;
     border-color: var(--admin-text-main, #0f172a);

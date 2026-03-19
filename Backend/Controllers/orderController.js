@@ -1,5 +1,6 @@
 const Order = require("../Models/orderModel");
 const Cart = require("../Models/cartModel");
+const { createNotification } = require("./notificationController");
 
 // Helper to format a single order for the frontend
 const formatOrder = (order) => {
@@ -40,11 +41,19 @@ const createOrder = async (req, res) => {
 
         const createdOrder = await order.save();
 
-        // After successful order creation, clear the user's cart
         await Cart.findOneAndUpdate(
             { user: req.user.id },
             { $set: { items: [] } }
         );
+
+        // Notify user about order placement
+        await createNotification({
+            userId: req.user.id,
+            title: 'Order Placed Successfully',
+            message: `Your order ${formatOrder(createdOrder).id} has been placed and is being processed.`,
+            type: 'success',
+            link: `/orders`
+        });
 
         res.status(201).json(formatOrder(createdOrder));
     } catch (error) {
@@ -103,6 +112,22 @@ const updateOrderStatus = async (req, res) => {
         if (!updatedOrder) {
             return res.status(404).json({ message: "Order not found" });
         }
+
+        // Notify user about status change
+        const statusMessages = {
+            'Processing': 'Your order is being processed and will be shipped soon.',
+            'Shipped': 'Your order has been shipped! It will reach you shortly.',
+            'Delivered': 'Your order has been delivered. Enjoy your purchase!',
+            'Cancelled': 'Your order has been cancelled.'
+        };
+
+        await createNotification({
+            userId: updatedOrder.user._id,
+            title: `Order ${status}`,
+            message: statusMessages[status] || `Your order ${formatOrder(updatedOrder).id} status is now ${status}.`,
+            type: status === 'Cancelled' ? 'error' : status === 'Delivered' ? 'success' : 'info',
+            link: `/orders`
+        });
 
         res.json({
             ...formatOrder(updatedOrder),

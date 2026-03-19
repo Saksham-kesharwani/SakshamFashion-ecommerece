@@ -14,11 +14,19 @@ const orderSchema = new Schema({
                 ref: 'Product',
                 required: true
             },
-            title: { type: String, required: true },
-            price: { type: Number, required: true },
-            size: { type: String, required: true },
-            quantity: { type: Number, required: true, default: 1 },
-            image: { type: String }
+            price: { 
+                type: Number, 
+                required: true 
+            },
+            size: { 
+                type: String, 
+                required: true 
+            },
+            quantity: { 
+                type: Number, 
+                required: true, 
+                default: 1 
+            }
         }
     ],
     totalAmount: {
