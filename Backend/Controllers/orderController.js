@@ -62,6 +62,52 @@ const createOrder = async (req, res) => {
     }
 };
 
+// @desc Track order by ID and Email (Public)
+const trackOrder = async (req, res) => {
+    try {
+        const { orderId, email } = req.query;
+
+        if (!orderId || !email) {
+            return res.status(400).json({ message: "Order ID and Email are required" });
+        }
+
+        const order = await Order.findById(orderId).populate('user', 'email');
+
+        if (!order) {
+            return res.status(404).json({ message: "Order not found" });
+        }
+
+        // Verify email match
+        if (order.user.email.toLowerCase() !== email.toLowerCase()) {
+            return res.status(403).json({ message: "Invalid order details" });
+        }
+
+        res.json(formatOrder(order));
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Error tracking order" });
+    }
+};
+
+// @desc Get order by ID (Private)
+const getOrderById = async (req, res) => {
+    try {
+        const order = await Order.findOne({ 
+            _id: req.params.id, 
+            user: req.user.id 
+        });
+
+        if (!order) {
+            return res.status(404).json({ message: "Order not found" });
+        }
+
+        res.json(formatOrder(order));
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Error fetching order detail" });
+    }
+};
+
 // @desc Get logged in user's orders
 const getUserOrders = async (req, res) => {
     try {
@@ -142,6 +188,8 @@ const updateOrderStatus = async (req, res) => {
 module.exports = {
     createOrder,
     getUserOrders,
+    getOrderById,
+    trackOrder,
     getAllOrders,
     updateOrderStatus
 };

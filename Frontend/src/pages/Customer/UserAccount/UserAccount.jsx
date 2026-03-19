@@ -54,8 +54,7 @@ function UserAccount() {
     const [profile, setProfile] = useState({
         name: user?.name || 'Customer Name',
         phone: user?.phone || '+91 00000 00000',
-        email: user?.email || 'customer@example.com',
-        address: user?.address || ''
+        email: user?.email || 'customer@example.com'
     });
 
     const [securityData, setSecurityData] = useState({
@@ -209,12 +208,25 @@ function UserAccount() {
                     <p className={styles.disabledInfo}>{profile.phone} (Verified)</p>
                 </div>
                 <div className={styles.infoGroup}>
-                    <label><FiMapPin /> Default Address</label>
-                    {isEditing ? (
-                        <textarea value={profile.address} onChange={(e) => setProfile({ ...profile, address: e.target.value })} />
-                    ) : (
-                        <p>{profile.address || 'No address set'}</p>
-                    )}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                        <label style={{ margin: 0 }}><FiMapPin /> Default Address</label>
+                        {!isEditing && (
+                            <button 
+                                className={styles.linkBtn} 
+                                onClick={() => handleTabChange('addresses')}
+                                style={{ fontSize: '12px', color: 'var(--admin-primary)', border: 'none', background: 'none', cursor: 'pointer', padding: 0 }}
+                            >
+                                Manage Addresses
+                            </button>
+                        )}
+                    </div>
+                    <p className={styles.addressSummary}>
+                        {user?.addresses?.find(a => a.isDefault)?.address 
+                            ? `${user.addresses.find(a => a.isDefault).address}, ${user.addresses.find(a => a.isDefault).city}, ${user.addresses.find(a => a.isDefault).state} - ${user.addresses.find(a => a.isDefault).zip}` 
+                            : (user?.addresses?.[0] 
+                            ? `${user.addresses[0].address}, ${user.addresses[0].city}, ${user.addresses[0].state} - ${user.addresses[0].zip}`
+                            : 'No saved addresses yet')}
+                    </p>
                 </div>
             </div>
         </div>
@@ -268,8 +280,18 @@ function UserAccount() {
                                 <span className={styles.orderTotal}>₹{order.total}</span>
                             </div>
                             <div className={styles.orderActions}>
-                                <button className={styles.viewBtn}>View Details</button>
-                                <button className={styles.trackBtn}>Track Order</button>
+                                <button 
+                                    className={styles.viewBtn}
+                                    onClick={() => navigate(`/order/${order._id}`)}
+                                >
+                                    View Details
+                                </button>
+                                <button 
+                                    className={styles.trackBtn}
+                                    onClick={() => navigate(`/track-order/${order._id}`)}
+                                >
+                                    Track Order
+                                </button>
                             </div>
                         </div>
                     </div>

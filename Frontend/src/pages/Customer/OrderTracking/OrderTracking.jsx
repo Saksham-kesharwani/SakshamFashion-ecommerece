@@ -1,18 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import { FaSearch, FaTruck, FaBoxOpen, FaCheckCircle, FaClock, FaMapMarkerAlt } from 'react-icons/fa';
+import { useAuth } from '../../../hooks/useAuth';
 import axiosClient from '../../../api/axiosClient';
 import styles from './OrderTracking.module.css';
 
 const OrderTracking = () => {
-  const [orderId, setOrderId] = useState('');
-  const [email, setEmail] = useState('');
+  const { id } = useParams();
+  const { user } = useAuth();
+  const [orderId, setOrderId] = useState(id || '');
+  const [email, setEmail] = useState(user?.email || '');
   const [loading, setLoading] = useState(false);
   const [orderData, setOrderData] = useState(null);
   const [error, setError] = useState('');
 
-  const handleTrack = async (e) => {
-    e.preventDefault();
-    if (!orderId || !email) {
+  useEffect(() => {
+    if (id && (user?.email || email)) {
+      handleTrack(null, id, user?.email || email);
+    }
+  }, [id, user]);
+
+  const handleTrack = async (e, oid, uemail) => {
+    if (e) e.preventDefault();
+    const searchId = oid || orderId;
+    const searchEmail = uemail || email;
+
+    if (!searchId || !searchEmail) {
       setError('Please enter both Order ID and Email');
       return;
     }
@@ -22,25 +35,11 @@ const OrderTracking = () => {
     setOrderData(null);
 
     try {
-      // Assuming there's an endpoint for tracking or we search in user's orders
-      // For now, let's try a generic order fetch if it exists, or mock it
-      const response = await axiosClient.get(`/orders/track?orderId=${orderId}&email=${email}`);
+      const response = await axiosClient.get(`/orders/track?orderId=${searchId}&email=${searchEmail}`);
       setOrderData(response.data);
     } catch (err) {
       console.error(err);
-      setError('Order not found. Please check your details and try again.');
-
-      // Mock data for demonstration if API fails (optional, but good for UI design)
-      /*
-      setOrderData({
-        _id: orderId,
-        status: 'Processing',
-        createdAt: new Date().toISOString(),
-        items: [{ title: 'Premium Kurta', quantity: 1, price: 1299 }],
-        totalAmount: 1398,
-        shippingAddress: '123, Fashion Street, Sagar, MP'
-      });
-      */
+      setError('Order not found or tracking details not available. Please check your details.');
     } finally {
       setLoading(false);
     }

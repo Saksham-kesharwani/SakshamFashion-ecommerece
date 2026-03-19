@@ -57,20 +57,26 @@ export const CartProvider = ({ children }) => {
     }, [user]);
 
     const addToCart = async (product, size, quantity = 1) => {
+        // Normalize product for cart consistency (ensure 'price' exists)
+        const cartItem = {
+            ...product,
+            price: product.discountedPrice || product.price || product.originalPrice
+        };
+
         // Optimistic update for UI responsiveness
         setCart(prev => {
             const existingItem = prev.find(item =>
-                (item._id === product._id) && item.size === size
+                (item._id === cartItem._id) && item.size === size
             );
 
             if (existingItem) {
                 return prev.map(item =>
-                    (item._id === product._id) && item.size === size
+                    (item._id === cartItem._id) && item.size === size
                         ? { ...item, quantity: item.quantity + quantity }
                         : item
                 );
             } else {
-                return [...prev, { ...product, size, quantity }];
+                return [...prev, { ...cartItem, size, quantity }];
             }
         });
 

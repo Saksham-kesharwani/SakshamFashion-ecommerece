@@ -168,14 +168,22 @@ const bottomSizes = ["28", "30", "32", "34", "36", "38"];
 // ── Generate products ─────────────────────────────────────────────
 function generateProducts(collectionMap) {
     const products = [];
-    let id = 0;
+    
+    // Helper to generate price and discount
+    const getPricing = (minPrice, maxPrice) => {
+        const originalPrice = minPrice + Math.floor(Math.random() * (maxPrice - minPrice));
+        const discountPercent = 10 + Math.floor(Math.random() * 40); // 10% to 50%
+        const discountedPrice = Math.round(originalPrice * (1 - (discountPercent / 100)));
+        return { originalPrice, discountPercent, discountedPrice };
+    };
 
     // ─── T-Shirts (50 products) ───
     for (let i = 0; i < 50; i++) {
+        const pricing = getPricing(499, 1500);
         products.push({
             title: tshirtNames[i % tshirtNames.length],
             description: `Premium quality ${tshirtNames[i % tshirtNames.length].toLowerCase()} crafted for everyday comfort. Made with soft, breathable fabric that keeps you cool all day. Perfect for casual outings and relaxed weekends.`,
-            price: 799 + Math.floor(Math.random() * 1200),
+            ...pricing,
             category: "T-Shirt",
             material: tshirtMaterials[i % tshirtMaterials.length],
             sizes: topSizes,
@@ -188,10 +196,11 @@ function generateProducts(collectionMap) {
 
     // ─── Shirts (50 products) ───
     for (let i = 0; i < 50; i++) {
+        const pricing = getPricing(1200, 3500);
         products.push({
             title: shirtNames[i % shirtNames.length],
             description: `Stylish ${shirtNames[i % shirtNames.length].toLowerCase()} designed for the modern man. Features a tailored cut with premium stitching and quality buttons. Suitable for both office and smart-casual occasions.`,
-            price: 1499 + Math.floor(Math.random() * 2000),
+            ...pricing,
             category: "Shirt",
             material: shirtMaterials[i % shirtMaterials.length],
             sizes: topSizes,
@@ -204,10 +213,11 @@ function generateProducts(collectionMap) {
 
     // ─── Pants (50 products) ───
     for (let i = 0; i < 50; i++) {
+        const pricing = getPricing(1000, 4000);
         products.push({
             title: pantNames[i % pantNames.length],
             description: `${pantNames[i % pantNames.length]} built for all-day comfort and style. Features a modern fit with stretch fabric for unrestricted movement. Machine washable and designed to hold shape wash after wash.`,
-            price: 1299 + Math.floor(Math.random() * 2500),
+            ...pricing,
             category: "Pant",
             material: pantMaterials[i % pantMaterials.length],
             sizes: bottomSizes,
@@ -220,10 +230,11 @@ function generateProducts(collectionMap) {
 
     // ─── Trousers (50 products) ───
     for (let i = 0; i < 50; i++) {
+        const pricing = getPricing(1999, 6000);
         products.push({
             title: trouserNames[i % trouserNames.length],
             description: `Elegant ${trouserNames[i % trouserNames.length].toLowerCase()} for the discerning gentleman. Tailored for a refined silhouette with a comfortable waistband. Ideal for office, meetings, and formal events.`,
-            price: 1999 + Math.floor(Math.random() * 3000),
+            ...pricing,
             category: "Trouser",
             material: trouserMaterials[i % trouserMaterials.length],
             sizes: bottomSizes,

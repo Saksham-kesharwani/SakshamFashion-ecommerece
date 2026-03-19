@@ -32,7 +32,9 @@ const ProductSection = ({
                                 product={elem}
                                 images={elem.images}
                                 title={elem.title}
-                                price={elem.price}
+                                discountedPrice={elem.discountedPrice}
+                                originalPrice={elem.originalPrice}
+                                discountPercent={elem.discountPercent}
                             />
                         ))}
                     </div>

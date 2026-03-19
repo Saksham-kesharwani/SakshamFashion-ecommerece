@@ -5,7 +5,7 @@ import { useCart } from '../../../hooks/useCart';
 import { useNavigate } from 'react-router-dom';
 import { FiShoppingCart, FiZap, FiX } from 'react-icons/fi';
 
-const ProductHomepageCard = ({ product, images, title, price }) => {
+const ProductHomepageCard = ({ product, images, title, discountedPrice, originalPrice, discountPercent }) => {
     const [isHovered, setIsHovered] = useState(false); // Move state up for clarity if needed, but keeping it here is fine.
     const { cart, addToCart } = useCart();
     const navigate = useNavigate();
@@ -37,7 +37,7 @@ const ProductHomepageCard = ({ product, images, title, price }) => {
     };
 
     const handleSizeSelect = (size) => {
-        const item = product || { _id: product?._id, images, title, price };
+        const item = product || { _id: product?._id, images, title, discountedPrice, originalPrice, discountPercent };
         addToCart(item, size, 1);
 
         if (pendingAction === 'buy') {
@@ -154,9 +154,9 @@ const ProductHomepageCard = ({ product, images, title, price }) => {
                         <h3 className={styles.title}>{title}</h3>
                     </Link>
                     <span className={styles.price}>
-                        ₹{price}
-                        <span className={styles.mrp}>₹1000</span>
-                        <span className={styles.discount}>(33% OFF)</span>
+                        ₹{discountedPrice}
+                        {originalPrice && <span className={styles.mrp}>₹{originalPrice}</span>}
+                        {discountPercent && <span className={styles.discount}>({discountPercent}% OFF)</span>}
                     </span>
                 </div>
             </div>

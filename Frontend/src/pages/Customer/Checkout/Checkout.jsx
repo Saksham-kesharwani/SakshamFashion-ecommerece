@@ -202,7 +202,10 @@ function Checkout() {
                                     <div className={styles.itemDetails}>
                                         <h4>{item.title}</h4>
                                         <p className={styles.itemMeta}>Size: {item.size} | Qty: {item.quantity}</p>
-                                        <p className={styles.itemPrice}>₹{item.price * item.quantity}</p>
+                                        <div className={styles.itemPricing}>
+                                            <span className={styles.unitPrice}>₹{item.price?.toLocaleString()}</span>
+                                            <span className={styles.itemTotal}>₹{(item.price * item.quantity).toLocaleString()}</span>
+                                        </div>
                                     </div>
                                 </div>
                             ))}
@@ -210,15 +213,15 @@ function Checkout() {
 
                         <div className={styles.summaryRow}>
                             <span>Subtotal</span>
-                            <span>₹{subtotal}</span>
+                            <span>₹{subtotal.toLocaleString()}</span>
                         </div>
                         <div className={styles.summaryRow}>
                             <span>Shipping</span>
-                            <span>₹{shipping}</span>
+                            <span>₹{shipping.toLocaleString()}</span>
                         </div>
                         <div className={`${styles.summaryRow} ${styles.total}`}>
                             <span>Total Amount</span>
-                            <span>₹{total}</span>
+                            <span>₹{total.toLocaleString()}</span>
                         </div>
 
                         <button 
@@ -226,7 +229,7 @@ function Checkout() {
                             onClick={handlePlaceOrder}
                             disabled={isProcessing}
                         >
-                            {isProcessing ? 'Processing Order...' : `Place Order (₹${total})`}
+                            {isProcessing ? 'Processing Order...' : `Place Order (₹${total.toLocaleString()})`}
                         </button>
                         
                         <p style={{fontSize: '11px', color: '#999', marginTop: '15px', textAlign: 'center'}}>

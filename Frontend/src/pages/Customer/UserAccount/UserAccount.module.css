@@ -10,7 +10,7 @@
     margin: 0 auto;
     display: grid;
     grid-template-columns: 280px 1fr;
-    gap: 12px;
+    gap: 24px;
     padding: 0 8px;
 }
 
@@ -129,9 +129,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
     border-bottom: 1px solid var(--admin-border, #e2e8f0);
-    padding-bottom: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .cardHeader h2 {
@@ -190,12 +190,26 @@
 }
 
 .infoGroup label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--admin-text-muted, #64748b);
     display: flex;
     align-items: center;
     gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--admin-text-muted, #64748b);
+    margin-bottom: 8px;
+}
+
+.addressSummary {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--admin-text-main, #0f172a);
+    margin: 0;
+    max-width: 450px;
+}
+
+.linkBtn:hover {
+    text-decoration: underline !important;
+    color: var(--admin-primary-dark, #0052a3) !important;
 }
 
 .infoGroup p {

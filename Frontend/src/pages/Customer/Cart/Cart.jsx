@@ -14,6 +14,8 @@ function Cart() {
     const [isCheckingOut, setIsCheckingOut] = useState(false);
 
     const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+    const totalOriginal = cart.reduce((acc, item) => acc + ((item.originalPrice || item.price) * item.quantity), 0);
+    const totalSavings = totalOriginal - subtotal;
     const shipping = subtotal > 0 ? 99 : 0;
     const total = subtotal + shipping;
 
@@ -71,8 +73,19 @@ function Cart() {
                                             <span>{item.quantity}</span>
                                             <button onClick={() => updateQuantity(item._id, item.size, item.quantity + 1)}><FiPlus /></button>
                                         </div>
-                                        <div className={styles.itemPrice}>
-                                            ₹{item.price * item.quantity}
+                                        <div className={styles.itemPricing}>
+                                            <div className={styles.priceInfo}>
+                                                <span className={styles.currentPrice}>₹{item.price?.toLocaleString()}</span>
+                                                {item.originalPrice && item.originalPrice > item.price && (
+                                                    <span className={styles.originalPrice}>₹{item.originalPrice.toLocaleString()}</span>
+                                                )}
+                                                {item.discountPercent > 0 && (
+                                                    <span className={styles.discountBadge}>{item.discountPercent}% OFF</span>
+                                                )}
+                                            </div>
+                                            <div className={styles.itemTotal}>
+                                                ₹{(item.price * item.quantity).toLocaleString()}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -89,11 +102,11 @@ function Cart() {
                     <h2>Order Summary</h2>
                     <div className={styles.summaryRow}>
                         <span>Subtotal</span>
-                        <span>₹{subtotal}</span>
+                        <span>₹{subtotal.toLocaleString()}</span>
                     </div>
                     <div className={styles.summaryRow}>
                         <span>Shipping</span>
-                        <span>₹{shipping}</span>
+                        <span>₹{shipping.toLocaleString()}</span>
                     </div>
                     <div className={styles.summaryRow}>
                         <span>Tax (Calculated at checkout)</span>
@@ -101,8 +114,14 @@ function Cart() {
                     </div>
                     <div className={`${styles.summaryRow} ${styles.total}`}>
                         <span>Total</span>
-                        <span>₹{total}</span>
+                        <span>₹{total.toLocaleString()}</span>
                     </div>
+                    {totalSavings > 0 && (
+                        <div className={`${styles.summaryRow} ${styles.savings}`}>
+                            <span>Total Savings</span>
+                            <span> ₹{totalSavings.toLocaleString()}</span>
+                        </div>
+                    )}
 
                     <button className={styles.checkoutBtn} onClick={handleCheckout} disabled={isCheckingOut}>
                         {isCheckingOut ? 'Processing...' : 'Proceed to Checkout'}

@@ -160,9 +160,9 @@ function ProductDetails() {
                         <div className={styles.badge}>{product.category}</div>
                         <h1 className={styles.title}>{product.title}</h1>
                         <div className={styles.priceRow}>
-                            <span className={styles.price}>₹{product.price}</span>
-                            <span className={styles.mrp}>₹{Math.round(product.price * 1.5)}</span>
-                            <span className={styles.discount}>(33% OFF)</span>
+                            <span className={styles.price}>₹{product.discountedPrice}</span>
+                            {product.originalPrice && <span className={styles.mrp}>₹{product.originalPrice}</span>}
+                            {product.discountPercent && <span className={styles.discount}>({product.discountPercent}% OFF)</span>}
                         </div>
                         <p className={styles.taxInfo}>inclusive of all taxes</p>
 
