@@ -168,8 +168,16 @@ function AdminProducts() {
                         render: (row) => row.category || 'N/A'
                     },
                     {
-                        header: 'Price',
-                        render: (row) => `₹${row.price}`
+                        header: 'Orig. Price',
+                        render: (row) => `₹${row.originalPrice || 0}`
+                    },
+                    {
+                        header: 'Discount',
+                        render: (row) => `${row.discountPercent || 0}%`
+                    },
+                    {
+                        header: 'Disc. Price',
+                        render: (row) => `₹${row.discountedPrice || 0}`
                     },
                     {
                         header: 'Stock',

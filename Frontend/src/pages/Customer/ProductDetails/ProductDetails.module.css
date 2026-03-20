@@ -69,8 +69,6 @@
     flex-direction: column;
     gap: 12px;
     height: 550px;
-    /* Match main image height */
-    overflow-y: auto;
     scrollbar-width: none;
     /* Hide scrollbar for Firefox */
 }

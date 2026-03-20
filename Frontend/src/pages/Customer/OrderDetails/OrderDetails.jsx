@@ -64,10 +64,20 @@ const OrderDetails = () => {
         );
     }
 
+    const getStatusIcon = (status) => {
+        const s = status.toLowerCase();
+        if (s.includes('order') || s.includes('place')) return <FiCheckCircle />;
+        if (s.includes('process') || s.includes('pack')) return <FiClock />;
+        if (s.includes('ship') || s.includes('transit') || s.includes('warehouse')) return <FiTruck />;
+        if (s.includes('deliver')) return <FiCheckCircle />;
+        if (s.includes('cancel')) return <FiAlertCircle />;
+        return <FiPackage />;
+    };
+
     const subtotal = order.items.reduce((acc, item) => acc + (item.price * item.quantity), 0);
     const shipping = 99; // Standard shipping
     const total = order.total || order.totalAmount;
-
+    
     return (
         <div className={styles.orderDetailsPage}>
             <div className={styles.container}>
@@ -130,47 +140,72 @@ const OrderDetails = () => {
                                 </Link>
                             </div>
                             <div className={styles.timeline}>
-                                <div className={`${styles.timelineStep} ${styles.completed}`}>
-                                        <div className={styles.stepIcon}><FiCheckCircle /></div>
-                                        <div className={styles.stepContent}>
-                                            <h4>Order Placed</h4>
-                                            <p>{order.date}</p>
-                                        </div>
-                                    </div>
-                                    {order.status === 'Cancelled' ? (
-                                        <div className={`${styles.timelineStep} ${styles.cancelled}`}>
-                                            <div className={styles.stepIcon}><FiAlertCircle /></div>
+                                {order.statusUpdates && order.statusUpdates.length > 0 ? (
+                                    order.statusUpdates.map((update, idx) => (
+                                        <div key={idx} className={`${styles.timelineStep} ${styles.completed}`}>
+                                            <div className={styles.stepIcon}>
+                                                {getStatusIcon(update.status)}
+                                            </div>
                                             <div className={styles.stepContent}>
-                                                <h4>Cancelled</h4>
-                                                <p>This order has been cancelled.</p>
+                                                <div className={styles.stepHeader}>
+                                                    <h4>{update.status}</h4>
+                                                    <span className={styles.stepTime}>
+                                                        {new Date(update.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                    </span>
+                                                </div>
+                                                <p>{update.message}</p>
+                                                <span className={styles.stepDate}>
+                                                    {new Date(update.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                                </span>
                                             </div>
                                         </div>
-                                    ) : (
-                                        <>
-                                            <div className={`${styles.timelineStep} ${['Processing', 'Shipped', 'Delivered'].includes(order.status) ? styles.completed : ''}`}>
-                                                <div className={styles.stepIcon}><FiClock /></div>
+                                    ))
+                                ) : (
+                                    // Fallback for old orders without statusUpdates
+                                    <>
+                                        <div className={`${styles.timelineStep} ${styles.completed}`}>
+                                            <div className={styles.stepIcon}><FiCheckCircle /></div>
+                                            <div className={styles.stepContent}>
+                                                <h4>Order Placed</h4>
+                                                <p>{order.date}</p>
+                                            </div>
+                                        </div>
+                                        {order.status === 'Cancelled' ? (
+                                            <div className={`${styles.timelineStep} ${styles.cancelled}`}>
+                                                <div className={styles.stepIcon}><FiAlertCircle /></div>
                                                 <div className={styles.stepContent}>
-                                                    <h4>Processing</h4>
-                                                    <p>Packed and ready for dispatch</p>
+                                                    <h4>Cancelled</h4>
+                                                    <p>This order has been cancelled.</p>
                                                 </div>
                                             </div>
-                                            <div className={`${styles.timelineStep} ${['Shipped', 'Delivered'].includes(order.status) ? styles.completed : ''}`}>
-                                                <div className={styles.stepIcon}><FiTruck /></div>
-                                                <div className={styles.stepContent}>
-                                                    <h4>Shipped</h4>
-                                                    <p>On the way to your location</p>
+                                        ) : (
+                                            <>
+                                                <div className={`${styles.timelineStep} ${['Processing', 'Shipped', 'Delivered'].includes(order.status) ? styles.completed : ''}`}>
+                                                    <div className={styles.stepIcon}><FiClock /></div>
+                                                    <div className={styles.stepContent}>
+                                                        <h4>Processing</h4>
+                                                        <p>Packed and ready for dispatch</p>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div className={`${styles.timelineStep} ${order.status === 'Delivered' ? styles.completed : ''}`}>
-                                                <div className={styles.stepIcon}><FiCheckCircle /></div>
-                                                <div className={styles.stepContent}>
-                                                    <h4>Delivered</h4>
-                                                    <p>Package received successfully</p>
+                                                <div className={`${styles.timelineStep} ${['Shipped', 'Delivered'].includes(order.status) ? styles.completed : ''}`}>
+                                                    <div className={styles.stepIcon}><FiTruck /></div>
+                                                    <div className={styles.stepContent}>
+                                                        <h4>Shipped</h4>
+                                                        <p>On the way to your location</p>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </>
-                                    )}
-                                </div>
+                                                <div className={`${styles.timelineStep} ${order.status === 'Delivered' ? styles.completed : ''}`}>
+                                                    <div className={styles.stepIcon}><FiCheckCircle /></div>
+                                                    <div className={styles.stepContent}>
+                                                        <h4>Delivered</h4>
+                                                        <p>Package received successfully</p>
+                                                    </div>
+                                                </div>
+                                            </>
+                                        )}
+                                    </>
+                                )}
+                            </div>
                         </div>
                     </div>
 

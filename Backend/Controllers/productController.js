@@ -3,7 +3,18 @@ const Product = require("../Models/productModel");
 // @desc Get all products
 const getAllProducts = async (req, res) => {
     try {
-        const products = await Product.find({}).lean();
+        const { q, category } = req.query;
+        let filter = {};
+
+        if (q) {
+            filter.title = { $regex: q, $options: 'i' };
+        }
+
+        if (category && category !== 'all') {
+            filter.category = category;
+        }
+
+        const products = await Product.find(filter).lean();
         return res.json(products);
     } catch (err) {
         console.error("Error fetching data on /:", err);
@@ -72,10 +83,32 @@ const deleteProduct = async (req, res) => {
     }
 };
 
+// @desc Get product search suggestions
+const getProductSuggestions = async (req, res) => {
+    try {
+        const { q } = req.query;
+        if (!q) return res.json([]);
+
+        // Search for titles matching the query (starting with or containing)
+        const suggestions = await Product.find({
+            title: { $regex: q, $options: 'i' }
+        })
+        .select('title category _id')
+        .limit(8)
+        .lean();
+
+        res.json(suggestions);
+    } catch (error) {
+        console.error("Error fetching suggestions:", error);
+        res.status(500).json({ message: "Server error" });
+    }
+};
+
 module.exports = {
     getAllProducts,
     getProductById,
     addNewProduct,
     updateProduct,
-    deleteProduct
+    deleteProduct,
+    getProductSuggestions
 };

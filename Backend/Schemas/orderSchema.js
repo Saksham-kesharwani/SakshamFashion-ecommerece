@@ -58,7 +58,14 @@ const orderSchema = new Schema({
         type: String,
         required: true,
         default: 'COD'
-    }
+    },
+    statusUpdates: [
+        {
+            status: { type: String, required: true },
+            message: { type: String },
+            timestamp: { type: Date, default: Date.now }
+        }
+    ]
 }, { timestamps: true });
 
 module.exports = orderSchema;

@@ -117,6 +117,7 @@
 
 .formGroup {
     margin-bottom: 20px;
+    width: calc(100% - 32px);
 }
 
 .formGroup label {

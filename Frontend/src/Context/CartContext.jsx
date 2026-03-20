@@ -17,9 +17,17 @@ export const CartProvider = ({ children }) => {
         }
     }, [user]);
 
+    // Helper to normalize cart items (ensure they have a 'price' field)
+    const normalizeCart = (items) => {
+        return items.map(item => ({
+            ...item,
+            price: item.price || item.discountedPrice || item.originalPrice
+        }));
+    };
+
     // Save guest cart to localStorage
     useEffect(() => {
-        if (!user) {
+        if (!user && cart.length > 0) {
             localStorage.setItem('sf_cart', JSON.stringify(cart));
         }
     }, [cart, user]);
@@ -34,22 +42,24 @@ export const CartProvider = ({ children }) => {
                     if (guestItems.length > 0) {
                         // Sync guest items to server
                         const res = await axiosClient.post('/cart/sync', { guestItems });
-                        setCart(res.data.items);
+                        setCart(normalizeCart(res.data.items || []));
                         localStorage.removeItem('sf_cart');
                         toast.info('Guest cart merged with your account');
                     } else {
                         // Fetch user cart from server
                         const res = await axiosClient.get('/cart');
-                        setCart(res.data.items || []);
+                        setCart(normalizeCart(res.data.items || []));
                     }
                 } catch (error) {
                     console.error("Error handling cart auth change", error);
                 }
             } else {
-                // User logged out, cart will be handled by the "Load from localStorage" useEffect on next mount or logout
-                // Actually, let's clear it and let localStorage effect handle it
                 const savedCart = localStorage.getItem('sf_cart');
-                setCart(savedCart ? JSON.parse(savedCart) : []);
+                if (savedCart) {
+                    setCart(normalizeCart(JSON.parse(savedCart)));
+                } else {
+                    setCart([]);
+                }
             }
         };
 
@@ -141,6 +151,7 @@ export const CartProvider = ({ children }) => {
     };
 
     const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+    const cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
 
     return (
         <CartContext.Provider value={{
@@ -149,7 +160,8 @@ export const CartProvider = ({ children }) => {
             removeFromCart,
             updateQuantity,
             clearCart,
-            cartCount
+            cartCount,
+            cartTotal
         }}>
             {children}
         </CartContext.Provider>

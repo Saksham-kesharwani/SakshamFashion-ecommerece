@@ -53,6 +53,7 @@ function Cart() {
                     </div>
 
                     <div className={styles.items}>
+                        {console.log(cart)}
                         {cart.map(item => (
                             <div key={item._id} className={styles.cartItem}>
                                 <div className={styles.itemImage} onClick={() => navigate(`/product/${item._id}`)} style={{ cursor: 'pointer' }}>

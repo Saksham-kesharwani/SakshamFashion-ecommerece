@@ -21,11 +21,13 @@ import Checkout from '../pages/Customer/Checkout/Checkout'
 import OrderSuccess from '../pages/Customer/OrderSuccess/OrderSuccess'
 import OrderDetails from '../pages/Customer/OrderDetails/OrderDetails'
 import OrderTracking from '../pages/Customer/OrderTracking/OrderTracking'
+import Search from '../pages/Customer/Search/Search'
 import NotFound from '../pages/Customer/NotFound/NotFound'
 
 export const customerRoutes = (
   <Route element={<CartProvider><Layout /></CartProvider>}>
     <Route path="/" element={<Home />} />
+    <Route path="/search" element={<Search />} />
     <Route path="/product/:id" element={<ProductDetails />} />
     <Route path="/about" element={<About />} />
     <Route path="/contact" element={<Contact />} />

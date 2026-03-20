@@ -1,13 +1,16 @@
 import styles from "../Products/AdminProducts.module.css"
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import axiosClient from "../../../api/axiosClient";
 import { ArrayInput } from '../../../components/ui/Form/ArrayInput';
+import { ImageUploadInput } from '../../../components/ui/Form/ImageUploadInput';
 
 function ProductForm({ products, setShowAddModal, setData, setFilteredData, productToEdit, setProductToEdit }) {
     const [formData, setFormData] = useState({
         title: '',
         description: '',
-        price: '',
+        originalPrice: '',
+        discountedPrice: '',
+        discountPercent: '',
         category: '',
         material: '',
         sizes: [],
@@ -18,14 +21,28 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
     });
 
     const categories = [...new Set(products.map(product => product.category))];
+    const [collections, setCollections] = useState([]);
 
-    // when editing, populate formData
-    React.useEffect(() => {
+    useEffect(() => {
+        const fetchCollections = async () => {
+            try {
+                const res = await axiosClient.get('/collections');
+                setCollections(res.data);
+            } catch (err) {
+                console.error("Error fetching collections:", err);
+            }
+        };
+        fetchCollections();
+    }, []);
+
+    useEffect(() => {
         if (productToEdit) {
             setFormData({
                 title: productToEdit.title || '',
                 description: productToEdit.description || '',
-                price: productToEdit.price || '',
+                originalPrice: productToEdit.originalPrice || '',
+                discountedPrice: productToEdit.discountedPrice || '',
+                discountPercent: productToEdit.discountPercent || '',
                 category: productToEdit.category || '',
                 material: productToEdit.material || '',
                 sizes: Array.isArray(productToEdit.sizes) ? productToEdit.sizes : [],
@@ -39,7 +56,9 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
             setFormData({
                 title: '',
                 description: '',
-                price: '',
+                originalPrice: '',
+                discountedPrice: '',
+                discountPercent: '',
                 category: '',
                 material: '',
                 sizes: [],
@@ -53,10 +72,26 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
 
     const handleFormChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
+        let newFormData = { ...formData, [name]: value };
+
+        // Auto-calculations for pricing
+        if (name === 'originalPrice' || name === 'discountPercent') {
+            const original = parseFloat(name === 'originalPrice' ? value : formData.originalPrice);
+            const percent = parseFloat(name === 'discountPercent' ? value : formData.discountPercent);
+
+            if (!isNaN(original) && !isNaN(percent)) {
+                newFormData.discountedPrice = Math.round(original * (1 - percent / 100));
+            }
+        } else if (name === 'discountedPrice') {
+            const original = parseFloat(formData.originalPrice);
+            const discounted = parseFloat(value);
+
+            if (!isNaN(original) && !isNaN(discounted) && original !== 0) {
+                newFormData.discountPercent = Math.round(((original - discounted) / original) * 100);
+            }
+        }
+
+        setFormData(newFormData);
     };
 
     const addSize = (size) => {
@@ -106,7 +141,9 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
         try {
             const productData = {
                 ...formData,
-                price: parseFloat(formData.price),
+                originalPrice: parseFloat(formData.originalPrice),
+                discountedPrice: parseFloat(formData.discountedPrice),
+                discountPercent: parseFloat(formData.discountPercent),
                 stock: parseInt(formData.stock)
             };
 
@@ -127,7 +164,9 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
             setFormData({
                 title: '',
                 description: '',
-                price: '',
+                originalPrice: '',
+                discountedPrice: '',
+                discountPercent: '',
                 category: '',
                 material: '',
                 sizes: [],
@@ -161,11 +200,40 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
                             />
                         </div>
                         <div className={styles.formGroup}>
-                            <label>Price *</label>
+                            <label>Original Price *</label>
                             <input
                                 type="number"
-                                name="price"
-                                value={formData.price}
+                                name="originalPrice"
+                                value={formData.originalPrice}
+                                onChange={handleFormChange}
+                                required
+                                min="0"
+                                step="0.01"
+                                placeholder="0.00"
+                            />
+                        </div>
+                    </div>
+
+                    <div className={styles.formRow}>
+                        <div className={styles.formGroup}>
+                            <label>Discount Percentage (%) *</label>
+                            <input
+                                type="number"
+                                name="discountPercent"
+                                value={formData.discountPercent}
+                                onChange={handleFormChange}
+                                required
+                                min="0"
+                                max="100"
+                                placeholder="0"
+                            />
+                        </div>
+                        <div className={styles.formGroup}>
+                            <label>Discounted Price *</label>
+                            <input
+                                type="number"
+                                name="discountedPrice"
+                                value={formData.discountedPrice}
                                 onChange={handleFormChange}
                                 required
                                 min="0"
@@ -234,13 +302,16 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
                         </div>
                         <div className={styles.formGroup}>
                             <label>Collection</label>
-                            <input
-                                type="text"
+                            <select
                                 name="collection"
                                 value={formData.collection}
                                 onChange={handleFormChange}
-                                placeholder="Collection ID (optional)"
-                            />
+                            >
+                                <option value="">Select Collection (Optional)</option>
+                                {collections.map(col => (
+                                    <option key={col._id} value={col._id}>{col.name}</option>
+                                ))}
+                            </select>
                         </div>
                     </div>
 
@@ -260,9 +331,8 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
                         onRemove={removeColour}
                     />
 
-                    <ArrayInput
-                        label="Images"
-                        placeholder="Add image URL"
+                    <ImageUploadInput
+                        label="Images *"
                         items={formData.images}
                         onAdd={addImage}
                         onRemove={removeImage}

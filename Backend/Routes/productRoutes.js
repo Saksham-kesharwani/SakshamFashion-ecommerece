@@ -5,10 +5,12 @@ const {
     getProductById,
     addNewProduct,
     updateProduct,
-    deleteProduct
+    deleteProduct,
+    getProductSuggestions
 } = require('../Controllers/productController');
 
 // Define routes
+router.get('/suggestions', getProductSuggestions);
 router.get('/', getAllProducts);
 router.get('/:id', getProductById);
 router.post('/addNew', addNewProduct);

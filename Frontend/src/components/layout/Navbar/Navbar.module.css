@@ -128,6 +128,77 @@ header {
     color: #6d6d6d;
 }
 
+/* ===================== Search Suggestions ===================== */
+.searchWrapper {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+}
+
+.suggestionsDropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1), 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    z-index: 2000;
+    overflow: hidden;
+    max-height: 400px;
+    overflow-y: auto;
+    animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.suggestionItem {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.suggestionItem:last-child {
+    border-bottom: none;
+}
+
+.suggestionItem:hover {
+    background: #f8fafc;
+}
+
+.miniSearchIcon {
+    color: #94a3b8;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.suggestionTitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.suggestionCategory {
+    font-size: 12px;
+    color: #64748b;
+    padding: 2px 8px;
+    background: #f1f5f9;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
 /* ===================== Action buttons ===================== */
 .Buttons {
     flex: 0 0 auto;
@@ -472,11 +543,15 @@ header {
     }
 
     /* Search bar wraps to its own full-width row */
-    .inputField {
+    .searchWrapper {
         order: 3;
         flex: 1 1 100%;
         display: flex;
         height: 38px;
+    }
+
+    .inputField {
+        width: 100%;
     }
 
     /* Hide category dropdown on mobile (no room) */

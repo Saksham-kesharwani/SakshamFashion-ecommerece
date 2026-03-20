@@ -20,7 +20,8 @@ const formatOrder = (order) => {
             image: item.image || ''
         })),
         shippingAddress: order.shippingAddress,
-        paymentMethod: order.paymentMethod
+        paymentMethod: order.paymentMethod,
+        statusUpdates: order.statusUpdates || []
     };
 };
 
@@ -38,7 +39,12 @@ const createOrder = async (req, res) => {
             items,
             totalAmount,
             shippingAddress,
-            paymentMethod: paymentMethod || 'COD'
+            paymentMethod: paymentMethod || 'COD',
+            statusUpdates: [{
+                status: 'Ordered',
+                message: 'Order has been placed successfully.',
+                timestamp: new Date()
+            }]
         });
 
         const createdOrder = await order.save();
@@ -151,23 +157,31 @@ const updateOrderStatus = async (req, res) => {
             return res.status(400).json({ message: "Invalid status" });
         }
 
-        const updatedOrder = await Order.findByIdAndUpdate(
-            orderId,
-            { status },
-            { new: true }
-        ).populate('user', 'name');
-
-        if (!updatedOrder) {
-            return res.status(404).json({ message: "Order not found" });
-        }
-
-        // Notify user about status change
         const statusMessages = {
             'Processing': 'Your order is being processed and will be shipped soon.',
             'Shipped': 'Your order has been shipped! It will reach you shortly.',
             'Delivered': 'Your order has been delivered. Enjoy your purchase!',
             'Cancelled': 'Your order has been cancelled.'
         };
+
+        const updatedOrder = await Order.findByIdAndUpdate(
+            orderId,
+            { 
+                status,
+                $push: { 
+                    statusUpdates: { 
+                        status, 
+                        message: statusMessages[status] || `Order status updated to ${status}`,
+                        timestamp: new Date()
+                    } 
+                }
+            },
+            { new: true }
+        ).populate('user', 'name');
+
+        if (!updatedOrder) {
+            return res.status(404).json({ message: "Order not found" });
+        }
 
         await createNotification({
             userId: updatedOrder.user._id,
@@ -187,11 +201,43 @@ const updateOrderStatus = async (req, res) => {
     }
 };
 
+// @desc Add custom status update (Admin)
+const addOrderStatusUpdate = async (req, res) => {
+    try {
+        const { status, message } = req.body;
+        const orderId = req.params.id;
+
+        const updatedOrder = await Order.findByIdAndUpdate(
+            orderId,
+            { 
+                $push: { 
+                    statusUpdates: { 
+                        status, 
+                        message,
+                        timestamp: new Date()
+                    } 
+                }
+            },
+            { new: true }
+        ).populate('user', 'name');
+
+        if (!updatedOrder) {
+            return res.status(404).json({ message: "Order not found" });
+        }
+
+        res.json(formatOrder(updatedOrder));
+    } catch (error) {
+        console.error("Error adding status update:", error);
+        res.status(500).json({ message: "Error adding status update" });
+    }
+};
+
 module.exports = {
     createOrder,
     getUserOrders,
     getOrderById,
     trackOrder,
     getAllOrders,
-    updateOrderStatus
+    updateOrderStatus,
+    addOrderStatusUpdate
 };

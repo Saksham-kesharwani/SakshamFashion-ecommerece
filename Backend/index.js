@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const path = require("path");
 require("dotenv").config();
 
 const app = express();
@@ -23,6 +24,7 @@ app.use(cors({
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use("/uploads", express.static(path.join(__dirname, "public", "uploads")));
 
 // Routes
 const authRoutes = require("./Routes/authRoutes");
@@ -31,12 +33,18 @@ const cartRoutes = require("./Routes/cartRoutes");
 const statsRoutes = require("./Routes/statsRoutes");
 const orderRoutes = require("./Routes/orderRoutes");
 const notificationRoutes = require("./Routes/notificationRoutes");
+const bannerRoutes = require("./Routes/bannerRoutes");
+const collectionRoutes = require("./Routes/collectionRoutes");
+const uploadRoutes = require("./Routes/uploadRoutes");
 
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/banners", bannerRoutes);
+app.use("/api/collections", collectionRoutes);
+app.use("/api/upload", uploadRoutes);
 app.use("/stats", statsRoutes);
 
 // Health route

@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { createOrder, getUserOrders, getOrderById, trackOrder, getAllOrders, updateOrderStatus } = require('../Controllers/orderController');
+const { createOrder, getUserOrders, getOrderById, trackOrder, getAllOrders, updateOrderStatus, addOrderStatusUpdate } = require('../Controllers/orderController');
 const authMiddleware = require('../Middleware/authMiddleware');
 
 // @route POST api/orders/
@@ -20,5 +20,8 @@ router.get('/:id', authMiddleware, getOrderById);
 
 // @route PUT api/orders/:id/status
 router.put('/:id/status', authMiddleware, updateOrderStatus);
+
+// @route POST api/orders/:id/update
+router.post('/:id/update', authMiddleware, addOrderStatusUpdate);
 
 module.exports = router;

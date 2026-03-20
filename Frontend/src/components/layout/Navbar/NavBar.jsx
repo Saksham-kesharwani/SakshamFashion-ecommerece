@@ -1,35 +1,78 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import styles from './Navbar.module.css'
 import { FaShoppingBag, FaBars, FaTimes } from 'react-icons/fa'
 import { IoNotifications } from 'react-icons/io5'
-import { CiSearch } from 'react-icons/ci'
+import { FiSearch } from 'react-icons/fi'
 import { useAuth } from '../../../hooks/useAuth'
 import { useCart } from '../../../hooks/useCart'
 import { useNotifications } from '../../../Context/NotificationContext'
 import NotificationDropdown from '../../Notification/NotificationDropdown'
+import axiosClient from '../../../api/axiosClient'
 
 function NavBar() {
-    const { user } = useAuth();
-    const { cart, cartCount } = useCart();
-    const { unreadCount, markAllRead } = useNotifications();
     const [search, setSearch] = useState('')
     const [selectedCategory, setSelectedCategory] = useState('')
+    const [suggestions, setSuggestions] = useState([])
+    const [showSuggestions, setShowSuggestions] = useState(false)
+    const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false)
     const [menuOpen, setMenuOpen] = useState(false)
     const [showNotifications, setShowNotifications] = useState(false)
+    const { user } = useAuth();
+    const { cart, cartCount, cartTotal } = useCart();
+    const { unreadCount, markAllRead } = useNotifications();
     const navigate = useNavigate()
 
-    // calculate total amount in cart
-    const cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const searchRef = useRef(null)
+
+    // Close suggestions on click outside
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (searchRef.current && !searchRef.current.contains(event.target)) {
+                setShowSuggestions(false)
+            }
+        }
+        document.addEventListener('mousedown', handleClickOutside)
+        return () => document.removeEventListener('mousedown', handleClickOutside)
+    }, [])
+
+    // Debounced Suggestions Fetching
+    useEffect(() => {
+        const timer = setTimeout(async () => {
+            if (search.trim().length >= 2) {
+                try {
+                    setIsLoadingSuggestions(true)
+                    const res = await axiosClient.get(`/products/suggestions?q=${encodeURIComponent(search.trim())}`)
+                    setSuggestions(res.data)
+                    setShowSuggestions(true)
+                } catch (err) {
+                    console.error("Suggestions error:", err)
+                    setSuggestions([])
+                } finally {
+                    setIsLoadingSuggestions(false)
+                }
+            } else {
+                setSuggestions([])
+                setShowSuggestions(false)
+            }
+        }, 300)
+
+        return () => clearTimeout(timer)
+    }, [search])
 
     const handleSearch = (e) => {
         e.preventDefault()
         if (search.trim() || selectedCategory) {
-            // Since /products is removed, for now we just redirect to home
-            // In a real app, you might filter the home page sections
-            navigate('/')
+            navigate(`/search?q=${encodeURIComponent(search.trim())}&category=${selectedCategory}`)
             setMenuOpen(false)
+            setShowSuggestions(false)
         }
+    }
+
+    const handleSuggestionClick = (suggestion) => {
+        setSearch(suggestion.title)
+        setShowSuggestions(false)
+        navigate(`/product/${suggestion._id}`)
     }
 
     return (
@@ -66,31 +109,54 @@ function NavBar() {
                 </button>
                 <Link className={styles.logo} to={"/"}>Saksham Fashion</Link>
 
-                <form className={styles.inputField} onSubmit={handleSearch}>
-                    <select
-                        className={styles.catg}
-                        value={selectedCategory}
-                        onChange={(e) => setSelectedCategory(e.target.value)}
-                    >
-                        <option value="">All Categories</option>
-                        <option value="T-Shirt">T-Shirts</option>
-                        <option value="Shirt">Shirts</option>
-                        <option value="Formal Shirt">Formal Shirts</option>
-                        <option value="Jeans">Jeans</option>
-                        <option value="Pants">Pants</option>
-                        <option value="Jacket">Jackets</option>
-                        <option value="Sweater">Sweaters</option>
-                        <option value="Ethnic">Ethnic Wear</option>
-                    </select>
-                    <div className={styles.searchIcon} onClick={handleSearch} style={{ cursor: 'pointer' }}><CiSearch /></div>
-                    <input
-                        className={styles.search}
-                        type="text"
-                        placeholder="Search for product or category..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                    />
-                </form>
+                {/* Search Bar Structure */}
+                <div className={styles.searchWrapper} ref={searchRef}>
+                    <form className={styles.inputField} onSubmit={handleSearch}>
+                        <select
+                            className={styles.catg}
+                            value={selectedCategory}
+                            onChange={(e) => setSelectedCategory(e.target.value)}
+                        >
+                            <option value="">All Categories</option>
+                            <option value="T-Shirt">T-Shirts</option>
+                            <option value="Shirt">Shirts</option>
+                            <option value="Formal Shirt">Formal Shirts</option>
+                            <option value="Jeans">Jeans</option>
+                            <option value="Pants">Pants</option>
+                            <option value="Jacket">Jackets</option>
+                            <option value="Sweater">Sweaters</option>
+                            <option value="Ethnic">Ethnic Wear</option>
+                        </select>
+                        <button type="submit" className={styles.searchIcon} style={{ cursor: 'pointer' }}><FiSearch /></button>
+                        <input
+                            className={styles.search}
+                            type="text"
+                            placeholder="Search for product or category..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            onFocus={() => search.length >= 2 && setShowSuggestions(true)}
+                        />
+                    </form>
+
+                        {showSuggestions && (suggestions.length > 0 || isLoadingSuggestions) && (
+                            <div className={styles.suggestionsDropdown}>
+                                {isLoadingSuggestions && (
+                                    <div className={styles.suggestionItem}>Loading...</div>
+                                )}
+                                {!isLoadingSuggestions && suggestions.map(suggestion => (
+                                    <div
+                                        key={suggestion._id}
+                                        className={styles.suggestionItem}
+                                        onClick={() => handleSuggestionClick(suggestion)}
+                                    >
+                                        <FiSearch className={styles.miniSearchIcon} />
+                                        <span className={styles.suggestionTitle}>{suggestion.title}</span>
+                                        <span className={styles.suggestionCategory}>in {suggestion.category}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                </div>
 
                 <div className={styles.Buttons}>
                     <Link to="/cart" className={styles.cart}>
@@ -146,4 +212,4 @@ function NavBar() {
     )
 }
 
-export default React.memo(NavBar)
+export default React.memo(NavBar);

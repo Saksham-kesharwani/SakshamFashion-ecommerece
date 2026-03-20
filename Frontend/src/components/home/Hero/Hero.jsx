@@ -1,51 +1,61 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import styles from './Hero.module.css'
+import axiosClient from '../../../api/axiosClient'
 
-const slides = [
+const defaultSlides = [
     {
-        id: 1,
+        id: 'default-1',
         title: "Elevate Your Style",
-        subtitle: "Discover curated fashion that speaks to your unique personality",
+        subtitle: "Discover curated fashion that speaks to your personality",
         image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=800&fit=crop",
         ctaText: "Explore Collection",
         ctaLink: "/"
     },
     {
-        id: 2,
+        id: 'default-2',
         title: "Premium Quality",
-        subtitle: "Handcrafted garments made with the finest materials and attention to detail",
+        subtitle: "Handcrafted garments made with the finest materials",
         image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=800&fit=crop",
         ctaText: "Shop Premium",
-        ctaLink: "/"
-    },
-    {
-        id: 3,
-        title: "New Season Arrivals",
-        subtitle: "Be the first to wear the latest trends and timeless classics",
-        image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&h=800&fit=crop",
-        ctaText: "View New Arrivals",
         ctaLink: "/"
     }
 ]
 
 function Hero() {
-
+    const [banners, setBanners] = useState([]);
     const scrollRef = useRef(null)
 
     useEffect(() => {
+        const fetchBanners = async () => {
+            try {
+                const res = await axiosClient.get('/banners');
+                if (res.data && res.data.length > 0) {
+                    setBanners(res.data);
+                } else {
+                    setBanners(defaultSlides);
+                }
+            } catch (error) {
+                console.error("Error fetching banners:", error);
+                setBanners(defaultSlides);
+            }
+        };
+        fetchBanners();
+    }, []);
+
+    useEffect(() => {
         const slider = scrollRef.current
-        if (!slider) return
+        if (!slider || banners.length === 0) return
 
         let scrollInterval
 
         const startScroll = () => {
             scrollInterval = setInterval(() => {
-                if (slider.children.length === 0) return
+                const firstChild = slider.querySelector(`.${styles.slide}`)
+                if (!firstChild) return
 
-                const slideWidth = slider.children[0].offsetWidth
+                const slideWidth = firstChild.offsetWidth
                 const scrollAmount = slideWidth + 20
-
                 const maxScrollLeft = slider.scrollWidth - slider.clientWidth
 
                 if (slider.scrollLeft >= maxScrollLeft - 10) {
@@ -56,9 +66,7 @@ function Hero() {
             }, 5000)
         }
 
-        const stopScroll = () => {
-            clearInterval(scrollInterval)
-        }
+        const stopScroll = () => clearInterval(scrollInterval)
 
         startScroll()
 
@@ -69,31 +77,29 @@ function Hero() {
 
         return () => {
             clearInterval(scrollInterval)
-
             slider.removeEventListener('mouseenter', stopScroll)
             slider.removeEventListener('mouseleave', startScroll)
             slider.removeEventListener('touchstart', stopScroll)
             slider.removeEventListener('touchend', startScroll)
         }
-
-    }, [])
+    }, [banners]);
 
     return (
         <section className={styles.heroSection}>
             <div className={styles.slides} ref={scrollRef}>
-                {slides.map((slide) => (
+                {banners.map((banner) => (
                     <div
-                        key={slide.id}
+                        key={banner._id || banner.id}
                         className={styles.slide}
                         style={{
-                            backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 100%), url(${slide.image})`
+                            backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 100%), url(${banner.image})`
                         }}
                     >
                         <div className={styles.content}>
-                            <h1 className={styles.title}>{slide.title}</h1>
-                            <p className={styles.subtitle}>{slide.subtitle}</p>
-                            <Link to={slide.ctaLink} className={styles.ctaButton}>
-                                {slide.ctaText}
+                            <h1 className={styles.title}>{banner.title}</h1>
+                            {banner.subtitle && <p className={styles.subtitle}>{banner.subtitle}</p>}
+                            <Link to={banner.link || banner.ctaLink} className={styles.ctaButton}>
+                                {banner.ctaText || 'Shop Now'}
                             </Link>
                         </div>
                     </div>
@@ -103,4 +109,4 @@ function Hero() {
     )
 }
 
-export default Hero
+export default Hero

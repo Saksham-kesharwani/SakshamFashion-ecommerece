@@ -238,12 +238,35 @@
 .stepContent h4 {
     font-size: 15px;
     font-weight: 600;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
+}
+
+.stepHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.stepTime {
+    font-size: 12px;
+    color: var(--admin-text-muted);
+    font-weight: 500;
+}
+
+.stepDate {
+    display: block;
+    font-size: 12px;
+    color: var(--admin-text-muted);
+    margin-top: 4px;
+    font-style: italic;
 }
 
 .stepContent p {
     font-size: 13px;
     color: var(--admin-text-muted);
+    line-height: 1.4;
 }
 
 /* Side Column Styles */
