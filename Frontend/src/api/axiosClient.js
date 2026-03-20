@@ -2,7 +2,7 @@ import axios from 'axios'
 import Cookies from 'js-cookie'
 
 const axiosClient = axios.create({
-  baseURL: 'http://172.16.120.243:5000/api',
+  baseURL: 'ttps://sakshamfashion-api.onrender.com/api',
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
