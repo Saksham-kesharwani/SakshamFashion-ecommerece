@@ -1,15 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import styles from './ProductDetails.module.css';
 import axiosClient from '../../../api/axiosClient';
 import { useCart } from '../../../hooks/useCart';
 import { toast } from 'react-toastify';
-import { FiShoppingCart, FiZap, FiArrowLeft, FiCheck } from 'react-icons/fi';
+import { FiShoppingCart, FiZap, FiArrowLeft, FiCheck, FiShare2, FiCopy } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
+import ProductHomepageCard from '../../../components/home/ProductHomepageCard/ProductHomepageCard';
 
 function ProductDetails() {
     const { id } = useParams();
     const navigate = useNavigate();
     const [product, setProduct] = useState(null);
+    const [similarProducts, setSimilarProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [selectedSize, setSelectedSize] = useState('');
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -17,6 +21,7 @@ function ProductDetails() {
     const [showSizePrompt, setShowSizePrompt] = useState(false);
     const sizeSectionRef = useRef(null);
     const imageWrapperRef = useRef(null);
+    const similarScrollRef = useRef(null);
     const { addToCart } = useCart();
 
     const handleMouseMove = (e) => {
@@ -51,10 +56,22 @@ function ProductDetails() {
 
     useEffect(() => {
         const fetchProduct = async () => {
+            setLoading(true);
             try {
                 const res = await axiosClient.get(`/products/${id}`);
                 setProduct(res.data);
                 setSelectedImageIndex(0); // Reset index when product changes
+                setSelectedSize(''); // Reset size when product changes
+
+                // Fetch similar products
+                if (res.data.category) {
+                    const similarRes = await axiosClient.get(`/products?category=${res.data.category}`);
+                    // Filter out current product and increase limit to 20
+                    const filtered = similarRes.data
+                        .filter(p => p._id !== id)
+                        .slice(0, 20);
+                    setSimilarProducts(filtered);
+                }
             } catch (error) {
                 console.error("Error fetching product:", error);
                 toast.error("Product not found");
@@ -91,6 +108,55 @@ function ProductDetails() {
         navigate('/cart');
     };
 
+    const scrollSimilar = (direction) => {
+        if (similarScrollRef.current) {
+            const scrollAmount = 300;
+            similarScrollRef.current.scrollBy({
+                left: direction === 'left' ? -scrollAmount : scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+    };
+
+    const handleShare = async () => {
+        const shareData = {
+            title: product.title,
+            text: product.description || `Check out this ${product.title} on Saksham Fashion!`,
+            url: window.location.href,
+        };
+
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+            } catch (err) {
+                console.log('Error sharing:', err);
+            }
+        } else {
+            // Fallback: Copy to clipboard
+            try {
+                if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(window.location.href);
+                    toast.success('Link copied to clipboard!');
+                } else {
+                    throw new Error('Clipboard API unavailable');
+                }
+            } catch (err) {
+                // Secondary Fallback if Clipboard API fails (common in non-secure contexts)
+                try {
+                    const textArea = document.createElement("textarea");
+                    textArea.value = window.location.href;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(textArea);
+                    toast.success('Link copied to clipboard!');
+                } catch (secondaryErr) {
+                    toast.error('Failed to copy link');
+                }
+            }
+        }
+    };
+
     if (loading) {
         return <div className={styles.loadingContainer}>Loading product details...</div>;
     }
@@ -101,6 +167,24 @@ function ProductDetails() {
 
     return (
         <div className={styles.detailsPage}>
+            <Helmet>
+                <title>{`${product.title} | Saksham Fashion`}</title>
+                <meta name="description" content={product.description || `Buy ${product.title} at the best price on Saksham Fashion.`} />
+
+                {/* Open Graph / Facebook */}
+                <meta property="og:type" content="product" />
+                <meta property="og:url" content={window.location.href} />
+                <meta property="og:title" content={`${product.title} | Saksham Fashion`} />
+                <meta property="og:description" content={product.description || `Check out this ${product.title} on Saksham Fashion!`} />
+                <meta property="og:image" content={product.images?.[0] || ""} />
+
+                {/* Twitter */}
+                <meta property="twitter:card" content="summary_large_image" />
+                <meta property="twitter:url" content={window.location.href} />
+                <meta property="twitter:title" content={`${product.title} | Saksham Fashion`} />
+                <meta property="twitter:description" content={product.description || `Check out this ${product.title} on Saksham Fashion!`} />
+                <meta property="twitter:image" content={product.images?.[0] || ""} />
+            </Helmet>
             <div className={styles.container}>
                 <button className={styles.backBtn} onClick={() => navigate(-1)}>
                     <FiArrowLeft /> Back
@@ -158,7 +242,12 @@ function ProductDetails() {
                     {/* Product Info */}
                     <div className={styles.infoSection}>
                         <div className={styles.badge}>{product.category}</div>
-                        <h1 className={styles.title}>{product.title}</h1>
+                        <div className={styles.titleRow}>
+                            <h1 className={styles.title}>{product.title}</h1>
+                            <button className={styles.shareBtnIcon} onClick={handleShare} title="Share this product">
+                                <FiShare2 />
+                            </button>
+                        </div>
                         <div className={styles.priceRow}>
                             <span className={styles.price}>₹{product.discountedPrice}</span>
                             {product.originalPrice && <span className={styles.mrp}>₹{product.originalPrice}</span>}
@@ -211,6 +300,37 @@ function ProductDetails() {
                         </div>
                     </div>
                 </div>
+
+                {/* Similar Products Section */}
+                {similarProducts.length > 0 && (
+                    <div className={styles.similarProductsSection}>
+                        <div className={styles.similarHeader}>
+                            <h2 className={styles.sectionTitle}>Similar Products</h2>
+                            <div className={styles.scrollButtons}>
+                                <button className={styles.scrollBtn} onClick={() => scrollSimilar('left')} aria-label="Scroll left">
+                                    <FiArrowLeft />
+                                </button>
+                                <button className={styles.scrollBtn} onClick={() => scrollSimilar('right')} aria-label="Scroll right">
+                                    <FiArrowLeft style={{ transform: 'rotate(180deg)' }} />
+                                </button>
+                            </div>
+                        </div>
+                        <div className={styles.similarScrollContainer} ref={similarScrollRef}>
+                            {similarProducts.map(p => (
+                                <div key={p._id} className={styles.similarProductItem}>
+                                    <ProductHomepageCard
+                                        product={p}
+                                        images={p.images}
+                                        title={p.title}
+                                        discountedPrice={p.discountedPrice}
+                                        originalPrice={p.originalPrice}
+                                        discountPercent={p.discountPercent}
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
             </div>
         </div>
     );

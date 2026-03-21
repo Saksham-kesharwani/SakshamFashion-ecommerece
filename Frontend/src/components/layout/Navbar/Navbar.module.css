@@ -2,14 +2,14 @@ header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: #fff;
-    border-bottom: 1px solid #e5e5e5;
+    background-color: var(--clr-white);
+    border-bottom: 1px solid var(--clr-border);
 }
 
 /* ===================== Top bar ===================== */
 .headerTop {
     padding: 4px 0;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid var(--clr-border);
     font-size: 13px;
 }
 
@@ -25,7 +25,7 @@ header {
 
 .Link {
     text-decoration: none;
-    color: #666;
+    color: var(--clr-text-muted);
     display: inline-flex;
     align-items: center;
     padding: 4px 12px;
@@ -35,12 +35,12 @@ header {
 }
 
 .Link:hover {
-    color: #333;
+    color: var(--clr-text-main);
 }
 
 .heighlight {
-    border-left: 1px solid #ddd;
-    color: #0b5ed7;
+    border-left: 1px solid var(--clr-border);
+    color: var(--clr-secondary);
     font-weight: 600;
 }
 
@@ -59,10 +59,9 @@ header {
     flex: 0 0 auto;
     font-size: 26px;
     font-weight: 600;
-    color: #111111;
+    color: var(--clr-secondary);
     letter-spacing: -0.5px;
     white-space: nowrap;
-    color: #0066cc;
     text-decoration: none;
     line-height: 0.8;
 }
@@ -74,7 +73,7 @@ header {
     height: 38px;
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #ddd;
+    border: 1px solid var(--clr-border);
     min-width: 0;
     /* allow flex shrink */
 }
@@ -83,9 +82,9 @@ header {
     flex: 0 0 150px;
     border: none;
     padding: 0 12px;
-    border-right: 1px solid #ddd;
+    border-right: 1px solid var(--clr-border);
     font-size: 14px;
-    color: #333;
+    color: var(--clr-text-main);
     font-weight: 500;
     cursor: pointer;
     outline: none;
@@ -95,17 +94,17 @@ header {
     background-position: right 14px center;
     background-size: 12px;
     padding-right: 32px;
-    background-color: #fff;
+    background-color: var(--clr-white);
     transition: all 0.2s ease;
 }
 
 .catg:hover {
-    background-color: #f8f9fa;
-    color: #0066cc;
+    background-color: var(--clr-bg-main);
+    color: var(--clr-secondary);
 }
 
 .catg:focus {
-    color: #0066cc;
+    color: var(--clr-secondary);
     outline: none;
 }
 
@@ -114,7 +113,7 @@ header {
     border: none;
     font-size: 14px;
     outline: none;
-    background: #fff;
+    background: var(--clr-white);
     min-width: 0;
 }
 
@@ -125,7 +124,7 @@ header {
     display: flex;
     align-items: center;
     padding: 0 8px;
-    color: #6d6d6d;
+    color: var(--clr-text-muted);
 }
 
 /* ===================== Search Suggestions ===================== */

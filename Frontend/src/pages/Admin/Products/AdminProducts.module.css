@@ -174,14 +174,14 @@
 
 .inStock {
   white-space: nowrap;
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--clr-success-bg);
+  color: var(--clr-success);
 }
 
 .outOfStock {
   white-space: nowrap;
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--clr-danger-bg);
+  color: var(--clr-danger);
 }
 
 .actions {
@@ -211,11 +211,11 @@
 }
 
 .deleteBtn {
-  color: #dc2626;
+  color: var(--clr-danger);
 }
 
 .deleteBtn:hover {
-  background: #fef2f2;
+  background: var(--clr-danger-bg);
   border-color: #fca5a5;
   color: #b91c1c;
 }
@@ -373,7 +373,7 @@
 }
 
 .itemTag button:hover {
-  color: #dc2626;
+  color: var(--clr-danger);
 }
 
 .formActions {
