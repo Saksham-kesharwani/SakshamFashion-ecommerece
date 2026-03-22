@@ -3,10 +3,7 @@ import Cookies from 'js-cookie'
 
 const axiosClient = axios.create({
   baseURL: 'https://sakshamfashion-api.onrender.com/api',
-  timeout: 10000,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  timeout: 60000,
 })
 
 // Add a request interceptor

@@ -29,7 +29,7 @@ const NotFound = () => {
                 </div>
 
                 <div className={styles.suggestions}>
-                    <p>Try searching for something else or browse our <Link to="/">Latest Collections</Link></p>
+                    <p>Try searching for something else or browse our <Link to="/">Latest Products</Link></p>
                 </div>
             </div>
         </div>

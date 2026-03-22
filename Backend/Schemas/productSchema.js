@@ -27,10 +27,7 @@ const productSchema = new Schema({
         min: 0,
         max: 100
     },
-    category: {
-        type: String,
-        required: true
-    },
+
     material: {
         type: String,
         required: true
@@ -47,20 +44,31 @@ const productSchema = new Schema({
         type: String,
         required: true
     }],
-    collection: {
-        type: Schema.Types.ObjectId,
-        ref: 'Collection',
-        required: false
-    },
+
+    sizeStock: [{
+        size: { type: String, required: true },
+        stock: { type: Number, required: true, default: 0, min: 0 }
+    }],
     stock: {
         type: Number,
         required: true,
         default: 0,
         min: 0
     },
+    tags: [{
+        type: String,
+        trim: true
+    }],
     createdAt: {
         type: Date,
         default: Date.now()
+    }
+});
+
+// Sync global stock with sum of sizeStock
+productSchema.pre('save', async function () {
+    if (this.sizeStock && this.sizeStock.length > 0) {
+        this.stock = this.sizeStock.reduce((acc, curr) => acc + curr.stock, 0);
     }
 });
 

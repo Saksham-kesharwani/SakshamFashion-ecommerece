@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { FiSettings, FiPackage, FiImage, FiShoppingCart, FiUsers, FiFolder, FiTrendingUp, FiChevronLeft, FiChevronRight, FiGrid } from 'react-icons/fi'
+import { FiSettings, FiPackage, FiImage, FiShoppingCart, FiUsers, FiTrendingUp, FiChevronLeft, FiChevronRight, FiGrid } from 'react-icons/fi'
 import styles from './AdminSidebar.module.css'
 
 function AdminSidebar() {
@@ -13,7 +13,7 @@ function AdminSidebar() {
     { label: 'Banners', path: '/admin/banners', icon: <FiImage size={20} /> },
     { label: 'Orders', path: '/admin/orders', icon: <FiShoppingCart size={20} /> },
     { label: 'Customers', path: '/admin/customers', icon: <FiUsers size={20} /> },
-    { label: 'Categories', path: '/admin/categories', icon: <FiFolder size={20} /> },
+
     { label: 'Analytics', path: '/admin/analytics', icon: <FiTrendingUp size={20} /> },
     { label: 'Settings', path: '/admin/settings', icon: <FiSettings size={20} /> },
   ]

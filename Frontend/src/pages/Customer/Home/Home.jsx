@@ -4,7 +4,7 @@ import styles from './Home.module.css'
 import { FaWhatsapp, FaChevronLeft, FaChevronRight, FaSpinner } from 'react-icons/fa'
 import Hero from '../../../components/home/Hero/Hero'
 import StatsSection from '../../../components/home/StatsSection/StatsSection'
-import Categories from '../../../components/home/Categories/Categories'
+
 import Testimonials from '../../../components/home/Testimonials/Testimonials'
 import axiosClient from '../../../api/axiosClient'
 import ProductHomepageCard from '../../../components/home/ProductHomepageCard/ProductHomepageCard'
@@ -48,13 +48,11 @@ function Home() {
     fetchData()
   }, [])
 
-  // Memoize filtered products to prevent expensive re-calculations on scroll re-renders
-  const featuredProducts = useMemo(() => products.slice(0, 8), [products])
-  const tshirtProducts = useMemo(() => products.filter(product => product.category === 'T-Shirt'), [products])
-  const sweaterProducts = useMemo(() => products.filter(product => product.category === 'Sweater'), [products])
-  const jeanProducts = useMemo(() => products.filter(product => product.category === 'Jeans'), [products])
-  const shirtProducts = useMemo(() => products.filter(product => product.category === 'Shirt'), [products])
-  const pantProducts = useMemo(() => products.filter(product => product.category === 'Pants'), [products])
+  // Filter products by 'featured' tag for the featured section
+  const featuredProducts = useMemo(() => {
+    return products.filter(p => p.tags && p.tags.includes('featured'))
+  }, [products])
+
 
   useEffect(() => {
     if (products.length > 0) {
@@ -104,16 +102,6 @@ function Home() {
     switch (section) {
       case 'featured':
         return featuredProducts
-      case 'tshirts':
-        return tshirtProducts
-      case 'sweaters':
-        return sweaterProducts
-      case 'jeans':
-        return jeanProducts
-      case 'shirts':
-        return shirtProducts
-      case 'pants':
-        return pantProducts
       default:
         return []
     }
@@ -124,9 +112,7 @@ function Home() {
   return (
     <>
       <Hero />
-      <div className={styles.categ}>
-        <Categories />
-      </div>
+
 
       {error && (
         <div className={styles.errorContainer}>
@@ -141,41 +127,7 @@ function Home() {
         sectionKey="featured"
         sliderRef={(el) => sliderRefs.current['featured'] = el}
       />
-      <ProductSection
-        title="T-Shirts"
-        products={getSectionProducts('tshirts')}
-        loading={loading}
-        sectionKey="tshirts"
-        sliderRef={(el) => sliderRefs.current['tshirts'] = el}
-      />
-      <ProductSection
-        title="Sweaters"
-        products={getSectionProducts('sweaters')}
-        loading={loading}
-        sectionKey="sweaters"
-        sliderRef={(el) => sliderRefs.current['sweaters'] = el}
-      />
-      <ProductSection
-        title="Jeans"
-        products={getSectionProducts('jeans')}
-        loading={loading}
-        sectionKey="jeans"
-        sliderRef={(el) => sliderRefs.current['jeans'] = el}
-      />
-      <ProductSection
-        title="Shirts"
-        products={getSectionProducts('shirts')}
-        loading={loading}
-        sectionKey="shirts"
-        sliderRef={(el) => sliderRefs.current['shirts'] = el}
-      />
-      <ProductSection
-        title="Pants"
-        products={getSectionProducts('pants')}
-        loading={loading}
-        sectionKey="pants"
-        sliderRef={(el) => sliderRefs.current['pants'] = el}
-      />
+
 
       <Testimonials />
 

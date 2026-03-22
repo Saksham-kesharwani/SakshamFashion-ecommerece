@@ -12,7 +12,9 @@ const ProductHomepageCard = ({ product, images, title, discountedPrice, original
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [showSizeSelector, setShowSizeSelector] = useState(false);
     const [pendingAction, setPendingAction] = useState(null); // 'cart' or 'buy'
-    const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
+    const sizes = (product && product.sizes && product.sizes.length > 0) ? product.sizes : ['S', 'M', 'L', 'XL', 'XXL'];
+    
+    const isTotalOutOfStock = product?.stock === 0;
 
     useEffect(() => {
         let interval;
@@ -75,6 +77,13 @@ const ProductHomepageCard = ({ product, images, title, discountedPrice, original
                     ) : (
                         <div className={styles.placeholderImage}>No Image</div>
                     )}
+                    
+                    {isTotalOutOfStock && (
+                        <div className={styles.outOfStockOverlay}>
+                            <div className={styles.outOfStockText}>OUT OF STOCK</div>
+                        </div>
+                    )}
+
                     <div className={styles.badge}>Trending</div>
 
                     {/* Image indicators */}
@@ -90,19 +99,21 @@ const ProductHomepageCard = ({ product, images, title, discountedPrice, original
                     )}
 
                     {/* Hover actions - Overlay above metadata */}
-                    <div className={styles.actionButtons}>
+                    <div className={`${styles.actionButtons} ${isTotalOutOfStock ? styles.btnDisabled : ''}`}>
                         <button
                             className={styles.cartBtn}
-                            title="Add to Cart"
-                            onClick={(e) => handleActionClick(e, 'cart')}
+                            title={isTotalOutOfStock ? "Out of Stock" : "Add to Cart"}
+                            onClick={(e) => !isTotalOutOfStock && handleActionClick(e, 'cart')}
+                            disabled={isTotalOutOfStock}
                         >
                             <FiShoppingCart />
                         </button>
                         <button
                             className={styles.buyNowBtn}
-                            onClick={(e) => handleActionClick(e, 'buy')}
+                            onClick={(e) => !isTotalOutOfStock && handleActionClick(e, 'buy')}
+                            disabled={isTotalOutOfStock}
                         >
-                            <FiZap /> Buy Now
+                            <FiZap /> {isTotalOutOfStock ? 'Sold Out' : 'Buy Now'}
                         </button>
                     </div>
 
@@ -124,19 +135,25 @@ const ProductHomepageCard = ({ product, images, title, discountedPrice, original
                                 </button>
                                 <h4>Select Size</h4>
                                 <div className={styles.sizeOptions}>
-                                    {sizes.map(size => (
-                                        <button
-                                            key={size}
-                                            className={styles.sizeBtn}
-                                            onClick={(e) => {
-                                                e.preventDefault();
-                                                e.stopPropagation();
-                                                handleSizeSelect(size)
-                                            }}
-                                        >
-                                            {size}
-                                        </button>
-                                    ))}
+                                    {sizes.map(size => {
+                                        const sizeInfo = product?.sizeStock?.find(s => s.size === size);
+                                        const isSizeOutOfStock = sizeInfo && sizeInfo.stock === 0;
+                                        
+                                        return (
+                                            <button
+                                                key={size}
+                                                className={`${styles.sizeBtn} ${isSizeOutOfStock ? styles.sizeBtnDisabled : ''}`}
+                                                disabled={isSizeOutOfStock}
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    e.stopPropagation();
+                                                    if (!isSizeOutOfStock) handleSizeSelect(size);
+                                                }}
+                                            >
+                                                {size}
+                                            </button>
+                                        );
+                                    })}
                                 </div>
                             </div>
                         </div>

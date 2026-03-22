@@ -35,9 +35,13 @@ const customerSchema = new Schema({
       country: { type: String, default: 'India' },
       phone: { type: String, required: true },
       email: { type: String },
-      isDefault: { type: Boolean, default: false }
     }
-  ]
-});
+  ],
+  status: {
+    type: String,
+    enum: ['Active', 'Inactive'],
+    default: 'Active'
+  }
+}, { timestamps: true });
 
 module.exports = customerSchema;

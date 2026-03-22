@@ -10,7 +10,7 @@ function AdminProducts() {
     const [data, setData] = useState([]);
     const [filteredData, setFilteredData] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
-    const [selectedCategory, setSelectedCategory] = useState('all');
+
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage] = useState(10);
     const [selectedProducts, setSelectedProducts] = useState([]);
@@ -20,9 +20,9 @@ function AdminProducts() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axiosClient.get('/products');
-                setData(response.data);
-                setFilteredData(response.data);
+                const productRes = await axiosClient.get('/products');
+                setData(productRes.data);
+                setFilteredData(productRes.data);
             } catch (error) {
                 console.error('Error fetching data:', error);
             }
@@ -39,15 +39,11 @@ function AdminProducts() {
             );
         }
 
-        if (selectedCategory !== 'all') {
-            filtered = filtered.filter(product => product.category === selectedCategory);
-        }
+
 
         setFilteredData(filtered);
         setCurrentPage(1);
-    }, [searchTerm, selectedCategory, data]);
-
-    const categories = [...new Set(data.map(product => product.category))];
+    }, [searchTerm, data]);
 
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -124,18 +120,7 @@ function AdminProducts() {
                         className={styles.searchInput}
                     />
                 </div>
-                <div className={styles.categoryFilter}>
-                    <select
-                        value={selectedCategory}
-                        onChange={(e) => setSelectedCategory(e.target.value)}
-                        className={styles.categorySelect}
-                    >
-                        <option value="all">All Categories</option>
-                        {categories.map(category => (
-                            <option key={category} value={category}>{category}</option>
-                        ))}
-                    </select>
-                </div>
+
                 {selectedProducts.length > 0 && (
                     <button className={styles.bulkDeleteBtn} onClick={handleBulkDelete}>
                         Delete Selected ({selectedProducts.length})
@@ -163,10 +148,7 @@ function AdminProducts() {
                         className: styles.productName,
                         accessor: 'title'
                     },
-                    {
-                        header: 'Category',
-                        render: (row) => row.category || 'N/A'
-                    },
+
                     {
                         header: 'Orig. Price',
                         render: (row) => `₹${row.originalPrice || 0}`

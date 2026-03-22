@@ -73,16 +73,27 @@ export const CartProvider = ({ children }) => {
             price: product.discountedPrice || product.price || product.originalPrice
         };
 
+        // Check available stock
+        const sizeInfo = product.sizeStock?.find(s => s.size === size);
+        const availableStock = sizeInfo ? sizeInfo.stock : 0;
+
+        // Find existing quantity in cart
+        const existingItem = cart.find(item =>
+            (item._id === cartItem._id) && item.size === size
+        );
+        const currentQuantity = existingItem ? existingItem.quantity : 0;
+
+        if (currentQuantity + quantity > availableStock) {
+            toast.error(`Sorry, only ${availableStock} items in stock for size ${size}`);
+            return;
+        }
+
         // Optimistic update for UI responsiveness
         setCart(prev => {
-            const existingItem = prev.find(item =>
-                (item._id === cartItem._id) && item.size === size
-            );
-
             if (existingItem) {
                 return prev.map(item =>
                     (item._id === cartItem._id) && item.size === size
-                        ? { ...item, quantity: item.quantity + quantity }
+                        ? { ...item, quantity: currentQuantity + quantity }
                         : item
                 );
             } else {
@@ -120,6 +131,19 @@ export const CartProvider = ({ children }) => {
         if (quantity <= 0) {
             removeFromCart(productId, size);
             return;
+        }
+
+        const existingItem = cart.find(item => item._id === productId && item.size === size);
+        if (existingItem) {
+            if (quantity > existingItem.quantity) {
+                const sizeInfo = existingItem.sizeStock?.find(s => s.size === size);
+                const availableStock = sizeInfo ? sizeInfo.stock : 999; // Fallback if no stock info
+                
+                if (quantity > availableStock) {
+                    toast.error(`Only ${availableStock} items available in this size`);
+                    return;
+                }
+            }
         }
 
         setCart(prev => prev.map(item =>

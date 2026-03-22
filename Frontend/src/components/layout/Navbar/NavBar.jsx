@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import styles from './Navbar.module.css'
 import { FaShoppingBag, FaBars, FaTimes } from 'react-icons/fa'
 import { IoNotifications } from 'react-icons/io5'
@@ -12,7 +12,7 @@ import axiosClient from '../../../api/axiosClient'
 
 function NavBar() {
     const [search, setSearch] = useState('')
-    const [selectedCategory, setSelectedCategory] = useState('')
+
     const [suggestions, setSuggestions] = useState([])
     const [showSuggestions, setShowSuggestions] = useState(false)
     const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false)
@@ -22,8 +22,16 @@ function NavBar() {
     const { cart, cartCount, cartTotal } = useCart();
     const { unreadCount, markAllRead } = useNotifications();
     const navigate = useNavigate()
+    const location = useLocation()
 
     const searchRef = useRef(null)
+    const inputRef = useRef(null)
+
+    // Close suggestions on route change (as soon as results displayed)
+    useEffect(() => {
+        setShowSuggestions(false)
+        setSuggestions([])
+    }, [location.pathname, location.search])
 
     // Close suggestions on click outside
     useEffect(() => {
@@ -62,17 +70,23 @@ function NavBar() {
 
     const handleSearch = (e) => {
         e.preventDefault()
-        if (search.trim() || selectedCategory) {
-            navigate(`/search?q=${encodeURIComponent(search.trim())}&category=${selectedCategory}`)
+        if (search.trim()) {
+            navigate(`/search?q=${encodeURIComponent(search.trim())}`)
             setMenuOpen(false)
             setShowSuggestions(false)
+            if (inputRef.current) {
+                inputRef.current.blur()
+            }
         }
     }
 
     const handleSuggestionClick = (suggestion) => {
-        setSearch(suggestion.title)
+        setSearch(suggestion)
         setShowSuggestions(false)
-        navigate(`/product/${suggestion._id}`)
+        navigate(`/search?q=${encodeURIComponent(suggestion)}`)
+        if (inputRef.current) {
+            inputRef.current.blur()
+        }
     }
 
     return (
@@ -112,50 +126,36 @@ function NavBar() {
                 {/* Search Bar Structure */}
                 <div className={styles.searchWrapper} ref={searchRef}>
                     <form className={styles.inputField} onSubmit={handleSearch}>
-                        <select
-                            className={styles.catg}
-                            value={selectedCategory}
-                            onChange={(e) => setSelectedCategory(e.target.value)}
-                        >
-                            <option value="">All Categories</option>
-                            <option value="T-Shirt">T-Shirts</option>
-                            <option value="Shirt">Shirts</option>
-                            <option value="Formal Shirt">Formal Shirts</option>
-                            <option value="Jeans">Jeans</option>
-                            <option value="Pants">Pants</option>
-                            <option value="Jacket">Jackets</option>
-                            <option value="Sweater">Sweaters</option>
-                            <option value="Ethnic">Ethnic Wear</option>
-                        </select>
+
                         <button type="submit" className={styles.searchIcon} style={{ cursor: 'pointer' }}><FiSearch /></button>
                         <input
+                            ref={inputRef}
                             className={styles.search}
                             type="text"
-                            placeholder="Search for product or category..."
+                            placeholder="Search for product..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             onFocus={() => search.length >= 2 && setShowSuggestions(true)}
                         />
                     </form>
 
-                        {showSuggestions && (suggestions.length > 0 || isLoadingSuggestions) && (
-                            <div className={styles.suggestionsDropdown}>
-                                {isLoadingSuggestions && (
-                                    <div className={styles.suggestionItem}>Loading...</div>
-                                )}
-                                {!isLoadingSuggestions && suggestions.map(suggestion => (
-                                    <div
-                                        key={suggestion._id}
-                                        className={styles.suggestionItem}
-                                        onClick={() => handleSuggestionClick(suggestion)}
-                                    >
-                                        <FiSearch className={styles.miniSearchIcon} />
-                                        <span className={styles.suggestionTitle}>{suggestion.title}</span>
-                                        <span className={styles.suggestionCategory}>in {suggestion.category}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        )}
+                    {showSuggestions && (suggestions.length > 0 || isLoadingSuggestions) && (
+                        <div className={styles.suggestionsDropdown}>
+                            {isLoadingSuggestions && (
+                                <div className={styles.suggestionItem}>Loading...</div>
+                            )}
+                            {!isLoadingSuggestions && suggestions.map((suggestion, index) => (
+                                <div
+                                    key={index}
+                                    className={styles.suggestionItem}
+                                    onClick={() => handleSuggestionClick(suggestion)}
+                                >
+                                    <FiSearch className={styles.miniSearchIcon} />
+                                    <span className={styles.suggestionTitle}>{suggestion}</span>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
 
                 <div className={styles.Buttons}>
@@ -170,10 +170,10 @@ function NavBar() {
                             <span className={styles.cartTotal}>₹{cartTotal.toLocaleString('en-IN')}</span>
                         )}
                     </Link>
-                    
+
                     <div style={{ position: 'relative' }}>
-                        <button 
-                            className={styles.notification} 
+                        <button
+                            className={styles.notification}
                             aria-label="Notifications"
                             onClick={() => {
                                 setShowNotifications(!showNotifications);

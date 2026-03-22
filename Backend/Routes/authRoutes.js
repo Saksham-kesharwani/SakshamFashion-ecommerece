@@ -13,7 +13,10 @@ const {
     addAddress,
     editAddress,
     deleteAddress,
-    setDefaultAddress
+    setDefaultAddress,
+    getAllCustomers,
+    toggleCustomerStatus,
+    deleteCustomer
 } = require('../Controllers/authController');
 
 // @route POST api/auth/request-otp
@@ -50,6 +53,11 @@ router.post('/address', authMiddleware, addAddress);
 router.put('/address/:id', authMiddleware, editAddress);
 router.delete('/address/:id', authMiddleware, deleteAddress);
 router.put('/address/:id/default', authMiddleware, setDefaultAddress);
+
+// Admin routes
+router.get('/admin/customers', authMiddleware, getAllCustomers);
+router.put('/admin/customers/:id/status', authMiddleware, toggleCustomerStatus);
+router.delete('/admin/customers/:id', authMiddleware, deleteCustomer);
 
 module.exports = router;
 

@@ -9,7 +9,7 @@ const defaultSlides = [
         title: "Elevate Your Style",
         subtitle: "Discover curated fashion that speaks to your personality",
         image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=800&fit=crop",
-        ctaText: "Explore Collection",
+        ctaText: "Explore Products",
         ctaLink: "/"
     },
     {

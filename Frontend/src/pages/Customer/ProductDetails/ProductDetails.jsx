@@ -18,6 +18,7 @@ function ProductDetails() {
     const [selectedSize, setSelectedSize] = useState('');
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
     const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
+    const [isZooming, setIsZooming] = useState(false);
     const [showSizePrompt, setShowSizePrompt] = useState(false);
     const sizeSectionRef = useRef(null);
     const imageWrapperRef = useRef(null);
@@ -28,11 +29,24 @@ function ProductDetails() {
         const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
         const x = ((e.clientX - left) / width) * 100;
         const y = ((e.clientY - top) / height) * 100;
-        setZoomPosition({ x, y });
+        
+        // Lens is 40% of the image (scale = 2.5). Half is 20%.
+        // Clamp the center so the lens doesn't overflow the image boundaries.
+        const MathClamp = (val, min, max) => Math.min(Math.max(val, min), max);
+        const cx = MathClamp(x, 20, 80);
+        const cy = MathClamp(y, 20, 80);
+
+        setZoomPosition({ x: cx, y: cy });
+        setIsZooming(true);
+    };
+
+    const handleMouseEnter = () => {
+        setIsZooming(true);
     };
 
     const handleMouseLeave = () => {
         setZoomPosition({ x: 50, y: 50 });
+        setIsZooming(false);
     };
 
     const handleImageScroll = (e) => {
@@ -63,14 +77,22 @@ function ProductDetails() {
                 setSelectedImageIndex(0); // Reset index when product changes
                 setSelectedSize(''); // Reset size when product changes
 
-                // Fetch similar products
-                if (res.data.category) {
-                    const similarRes = await axiosClient.get(`/products?category=${res.data.category}`);
-                    // Filter out current product and increase limit to 20
+                // Fetch similar products based on tags
+                try {
+                    let similarRes;
+                    if (res.data.tags && res.data.tags.length > 0) {
+                        const tagsQuery = res.data.tags.join(',');
+                        similarRes = await axiosClient.get(`/products?tags=${tagsQuery}`);
+                    } else {
+                        similarRes = await axiosClient.get('/products');
+                    }
+                    
                     const filtered = similarRes.data
                         .filter(p => p._id !== id)
                         .slice(0, 20);
                     setSimilarProducts(filtered);
+                } catch (err) {
+                    console.error("Error fetching similar products:", err);
                 }
             } catch (error) {
                 console.error("Error fetching product:", error);
@@ -163,7 +185,13 @@ function ProductDetails() {
 
     if (!product) return null;
 
-    const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
+    const sizes = (product && product.sizes && product.sizes.length > 0) ? product.sizes : ['S', 'M', 'L', 'XL', 'XXL'];
+    const isTotalOutOfStock = product?.stock === 0;
+    
+    // Get stock info for selected size
+    const selectedSizeInfo = product?.sizeStock?.find(s => s.size === selectedSize);
+    const isSelectedSizeOutOfStock = selectedSize && selectedSizeInfo && selectedSizeInfo.stock === 0;
+    const isLowStock = selectedSize && selectedSizeInfo && selectedSizeInfo.stock > 0 && selectedSizeInfo.stock < 3;
 
     return (
         <div className={styles.detailsPage}>
@@ -177,6 +205,7 @@ function ProductDetails() {
                 <meta property="og:title" content={`${product.title} | Saksham Fashion`} />
                 <meta property="og:description" content={product.description || `Check out this ${product.title} on Saksham Fashion!`} />
                 <meta property="og:image" content={product.images?.[0] || ""} />
+                <meta property="product:availability" content={isTotalOutOfStock ? "out of stock" : "in stock"} />
 
                 {/* Twitter */}
                 <meta property="twitter:card" content="summary_large_image" />
@@ -208,6 +237,7 @@ function ProductDetails() {
                             className={styles.ImageWrapper}
                             ref={imageWrapperRef}
                             onMouseMove={handleMouseMove}
+                            onMouseEnter={handleMouseEnter}
                             onMouseLeave={handleMouseLeave}
                             onScroll={handleImageScroll}
                         >
@@ -222,10 +252,34 @@ function ProductDetails() {
                                         />
                                     </div>
                                 ))
-                            ) : (
+                             ) : (
                                 <div className={styles.noImage}>No Image Available</div>
                             )}
+
+                            {/* Zoom Highlight Lens */}
+                            {isZooming && product.images && product.images.length > 0 && (
+                                <div 
+                                    className={styles.zoomLens}
+                                    style={{
+                                        left: `calc(${selectedImageIndex * 100}% + ${zoomPosition.x}%)`,
+                                        top: `${zoomPosition.y}%`
+                                    }}
+                                />
+                            )}
                         </div>
+
+                        {/* Zoom Preview Overlay */}
+                        {isZooming && product.images && product.images.length > 0 && (
+                            <div 
+                                className={styles.zoomPreview}
+                                style={{
+                                    backgroundImage: `url(${product.images[selectedImageIndex]})`,
+                                    backgroundPosition: `${(zoomPosition.x - 20) * (5/3)}% ${(zoomPosition.y - 20) * (5/3)}%`,
+                                    backgroundSize: '250%',
+                                    backgroundRepeat: 'no-repeat'
+                                }}
+                            />
+                        )}
 
                         {/* Pagination Dots */}
                         <div className={styles.paginationDots}>
@@ -241,7 +295,7 @@ function ProductDetails() {
 
                     {/* Product Info */}
                     <div className={styles.infoSection}>
-                        <div className={styles.badge}>{product.category}</div>
+
                         <div className={styles.titleRow}>
                             <h1 className={styles.title}>{product.title}</h1>
                             <button className={styles.shareBtnIcon} onClick={handleShare} title="Share this product">
@@ -252,6 +306,7 @@ function ProductDetails() {
                             <span className={styles.price}>₹{product.discountedPrice}</span>
                             {product.originalPrice && <span className={styles.mrp}>₹{product.originalPrice}</span>}
                             {product.discountPercent && <span className={styles.discount}>({product.discountPercent}% OFF)</span>}
+                            {isTotalOutOfStock && <span className={styles.outOfStockBadge}>Sold Out</span>}
                         </div>
                         <p className={styles.taxInfo}>inclusive of all taxes</p>
 
@@ -262,26 +317,51 @@ function ProductDetails() {
                                 <h3>Select Size</h3>
                                 <button className={styles.sizeGuideBtn}>Size Guide</button>
                             </div>
-                            <div className={styles.sizeOptions}>
-                                {sizes.map(size => (
-                                    <button
-                                        key={size}
-                                        className={`${styles.sizeBtn} ${selectedSize === size ? styles.selectedSize : ''}`}
-                                        onClick={() => { setSelectedSize(size); setShowSizePrompt(false); }}
-                                    >
-                                        {size}
-                                    </button>
-                                ))}
+                             <div className={styles.sizeOptions}>
+                                {sizes.map(size => {
+                                    const sizeInfo = product?.sizeStock?.find(s => s.size === size);
+                                    const isSizeOutOfStock = sizeInfo && sizeInfo.stock === 0;
+                                    
+                                    return (
+                                        <button
+                                            key={size}
+                                            className={`${styles.sizeBtn} ${selectedSize === size ? styles.selectedSize : ''} ${isSizeOutOfStock ? styles.sizeBtnOutOfStock : ''}`}
+                                            onClick={() => { 
+                                                if (!isSizeOutOfStock) {
+                                                    setSelectedSize(size); 
+                                                    setShowSizePrompt(false); 
+                                                }
+                                            }}
+                                            disabled={isSizeOutOfStock}
+                                            title={isSizeOutOfStock ? "Out of Stock" : ""}
+                                        >
+                                            {size}
+                                        </button>
+                                    );
+                                })}
                             </div>
+                            {isLowStock && (
+                                <p className={styles.lowStockAlert}>
+                                    <FiZap /> Only {selectedSizeInfo.stock} left in stock - buy soon!
+                                </p>
+                            )}
                             {showSizePrompt && !selectedSize && <p className={styles.sizeError}>⬆ Please select a size to continue</p>}
                         </div>
 
                         <div className={styles.actionButtons}>
-                            <button className={styles.addToCartBtn} onClick={handleAddToCart}>
-                                <FiShoppingCart /> Add to Cart
+                            <button 
+                                className={`${styles.addToCartBtn} ${(isTotalOutOfStock || isSelectedSizeOutOfStock) ? styles.btnDisabled : ''}`} 
+                                onClick={handleAddToCart}
+                                disabled={isTotalOutOfStock || isSelectedSizeOutOfStock}
+                            >
+                                <FiShoppingCart /> {(isTotalOutOfStock || isSelectedSizeOutOfStock) ? 'Out of Stock' : 'Add to Cart'}
                             </button>
-                            <button className={styles.buyNowBtn} onClick={handleBuyNow}>
-                                <FiZap /> Buy Now
+                            <button 
+                                className={`${styles.buyNowBtn} ${(isTotalOutOfStock || isSelectedSizeOutOfStock) ? styles.btnDisabled : ''}`} 
+                                onClick={handleBuyNow}
+                                disabled={isTotalOutOfStock || isSelectedSizeOutOfStock}
+                            >
+                                <FiZap /> {(isTotalOutOfStock || isSelectedSizeOutOfStock) ? 'Sold Out' : 'Buy Now'}
                             </button>
                         </div>
 

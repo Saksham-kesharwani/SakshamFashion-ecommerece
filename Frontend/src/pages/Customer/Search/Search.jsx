@@ -9,13 +9,13 @@ const Search = () => {
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
     const query = queryParams.get('q') || '';
-    const category = queryParams.get('category') || '';
+
 
     const [products, setProducts] = useState([]);
     const [filteredProducts, setFilteredProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    
+
     const [sortBy, setSortBy] = useState('newest');
     const [priceRange, setPriceRange] = useState('all');
     const [selectedSizes, setSelectedSizes] = useState([]);
@@ -34,7 +34,7 @@ const Search = () => {
         const fetchResults = async () => {
             try {
                 setLoading(true);
-                const res = await axiosClient.get(`/products?q=${query}&category=${category}`);
+                const res = await axiosClient.get(`/products?q=${query}`);
                 setProducts(res.data);
                 setFilteredProducts(res.data);
 
@@ -63,7 +63,7 @@ const Search = () => {
         };
 
         fetchResults();
-    }, [query, category]);
+    }, [query]);
 
     // Apply Client-side Filtering and Sorting
     useEffect(() => {
@@ -143,7 +143,6 @@ const Search = () => {
                     <div className={styles.headerTitle}>
                         <h1>
                             <FiSearch /> Results for "{query || 'All Products'}"
-                            {category && <span className={styles.categoryBadge}>{category}</span>}
                         </h1>
                         <p className={styles.resultCount}>Showing {filteredProducts.length} items</p>
                     </div>
@@ -153,8 +152,8 @@ const Search = () => {
                             <FiFilter /> Filters
                         </button>
                         <div className={styles.sortWrapper} ref={sortRef}>
-                            <button 
-                                className={styles.sortToggle} 
+                            <button
+                                className={styles.sortToggle}
                                 onClick={() => setIsSortOpen(!isSortOpen)}
                             >
                                 <span className={styles.sortLabel}>Sort By:</span>
@@ -163,11 +162,11 @@ const Search = () => {
                                 </span>
                                 <FiChevronDown className={`${styles.sortIcon} ${isSortOpen ? styles.rotateIcon : ''}`} />
                             </button>
-                            
+
                             {isSortOpen && (
                                 <div className={styles.sortDropdown}>
                                     {sortOptions.map(opt => (
-                                        <div 
+                                        <div
                                             key={opt.value}
                                             className={`${styles.sortOption} ${sortBy === opt.value ? styles.activeOption : ''}`}
                                             onClick={() => {
@@ -193,7 +192,7 @@ const Search = () => {
                             <h3>Price Bracket</h3>
                             <div className={styles.priceGrid}>
                                 {priceOptions.map(opt => (
-                                    <button 
+                                    <button
                                         key={opt.value}
                                         className={`${styles.filterButton} ${priceRange === opt.value ? styles.activeFilter : ''}`}
                                         onClick={() => setPriceRange(opt.value)}
@@ -211,10 +210,10 @@ const Search = () => {
                                 <h3>Sizes</h3>
                                 <div className={styles.tagGrid}>
                                     {availableSizes.map(size => (
-                                        <button 
+                                        <button
                                             key={size}
                                             className={`${styles.tagButton} ${selectedSizes.includes(size) ? styles.activeTag : ''}`}
-                                            onClick={() => setSelectedSizes(prev => 
+                                            onClick={() => setSelectedSizes(prev =>
                                                 prev.includes(size) ? prev.filter(s => s !== size) : [...prev, size]
                                             )}
                                         >
@@ -232,10 +231,10 @@ const Search = () => {
                                 <div className={styles.checkList}>
                                     {availableMaterials.map(mat => (
                                         <label key={mat} className={styles.checkItem}>
-                                            <input 
-                                                type="checkbox" 
+                                            <input
+                                                type="checkbox"
                                                 checked={selectedMaterials.includes(mat)}
-                                                onChange={() => setSelectedMaterials(prev => 
+                                                onChange={() => setSelectedMaterials(prev =>
                                                     prev.includes(mat) ? prev.filter(m => m !== mat) : [...prev, mat]
                                                 )}
                                             />
@@ -252,10 +251,10 @@ const Search = () => {
                                 <h3>Colours</h3>
                                 <div className={styles.tagGrid}>
                                     {availableColours.map(col => (
-                                        <button 
+                                        <button
                                             key={col}
                                             className={`${styles.tagButton} ${selectedColours.includes(col) ? styles.activeTag : ''}`}
-                                            onClick={() => setSelectedColours(prev => 
+                                            onClick={() => setSelectedColours(prev =>
                                                 prev.includes(col) ? prev.filter(c => c !== col) : [...prev, col]
                                             )}
                                         >
@@ -320,8 +319,8 @@ const Search = () => {
                                 <h4>Price</h4>
                                 {priceOptions.map(opt => (
                                     <label key={opt.value} className={styles.radioLabel}>
-                                        <input 
-                                            type="radio" 
+                                        <input
+                                            type="radio"
                                             name="price"
                                             checked={priceRange === opt.value}
                                             onChange={() => setPriceRange(opt.value)}
@@ -337,10 +336,10 @@ const Search = () => {
                                     <h4>Sizes</h4>
                                     <div className={styles.tagGrid}>
                                         {availableSizes.map(size => (
-                                            <button 
+                                            <button
                                                 key={size}
                                                 className={`${styles.tagButton} ${selectedSizes.includes(size) ? styles.activeTag : ''}`}
-                                                onClick={() => setSelectedSizes(prev => 
+                                                onClick={() => setSelectedSizes(prev =>
                                                     prev.includes(size) ? prev.filter(s => s !== size) : [...prev, size]
                                                 )}
                                             >
@@ -358,10 +357,10 @@ const Search = () => {
                                     <div className={styles.checkList}>
                                         {availableMaterials.map(mat => (
                                             <label key={mat} className={styles.checkItem}>
-                                                <input 
-                                                    type="checkbox" 
+                                                <input
+                                                    type="checkbox"
                                                     checked={selectedMaterials.includes(mat)}
-                                                    onChange={() => setSelectedMaterials(prev => 
+                                                    onChange={() => setSelectedMaterials(prev =>
                                                         prev.includes(mat) ? prev.filter(m => m !== mat) : [...prev, mat]
                                                     )}
                                                 />
@@ -378,10 +377,10 @@ const Search = () => {
                                     <h4>Colours</h4>
                                     <div className={styles.tagGrid}>
                                         {availableColours.map(col => (
-                                            <button 
+                                            <button
                                                 key={col}
                                                 className={`${styles.tagButton} ${selectedColours.includes(col) ? styles.activeTag : ''}`}
-                                                onClick={() => setSelectedColours(prev => 
+                                                onClick={() => setSelectedColours(prev =>
                                                     prev.includes(col) ? prev.filter(c => c !== col) : [...prev, col]
                                                 )}
                                             >

@@ -11,29 +11,21 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
         originalPrice: '',
         discountedPrice: '',
         discountPercent: '',
-        category: '',
+
         material: '',
         sizes: [],
         colours: [],
+        tags: [],
         images: [],
-        collection: '',
+        sizeStock: [],
         stock: ''
     });
 
-    const categories = [...new Set(products.map(product => product.category))];
-    const [collections, setCollections] = useState([]);
+    // Track images uploaded during this modal session that aren't saved yet
+    const [newlyUploadedImages, setNewlyUploadedImages] = useState([]);
 
-    useEffect(() => {
-        const fetchCollections = async () => {
-            try {
-                const res = await axiosClient.get('/collections');
-                setCollections(res.data);
-            } catch (err) {
-                console.error("Error fetching collections:", err);
-            }
-        };
-        fetchCollections();
-    }, []);
+
+
 
     useEffect(() => {
         if (productToEdit) {
@@ -43,12 +35,13 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
                 originalPrice: productToEdit.originalPrice || '',
                 discountedPrice: productToEdit.discountedPrice || '',
                 discountPercent: productToEdit.discountPercent || '',
-                category: productToEdit.category || '',
+
                 material: productToEdit.material || '',
                 sizes: Array.isArray(productToEdit.sizes) ? productToEdit.sizes : [],
                 colours: Array.isArray(productToEdit.colours) ? productToEdit.colours : [],
+                tags: Array.isArray(productToEdit.tags) ? productToEdit.tags : [],
                 images: Array.isArray(productToEdit.images) ? productToEdit.images : [],
-                collection: productToEdit.collection || '',
+                sizeStock: Array.isArray(productToEdit.sizeStock) ? productToEdit.sizeStock : [],
                 stock: productToEdit.stock || ''
             });
         } else {
@@ -59,12 +52,13 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
                 originalPrice: '',
                 discountedPrice: '',
                 discountPercent: '',
-                category: '',
+
                 material: '',
                 sizes: [],
                 colours: [],
+                tags: [],
                 images: [],
-                collection: '',
+                sizeStock: [],
                 stock: ''
             });
         }
@@ -97,14 +91,25 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
     const addSize = (size) => {
         setFormData(prev => ({
             ...prev,
-            sizes: [...prev.sizes, size]
+            sizes: [...prev.sizes, size],
+            sizeStock: [...prev.sizeStock, { size, stock: 0 }]
         }));
     };
 
     const removeSize = (size) => {
         setFormData(prev => ({
             ...prev,
-            sizes: prev.sizes.filter(s => s !== size)
+            sizes: prev.sizes.filter(s => s !== size),
+            sizeStock: prev.sizeStock.filter(s => s.size !== size)
+        }));
+    };
+
+    const handleSizeStockChange = (size, stock) => {
+        setFormData(prev => ({
+            ...prev,
+            sizeStock: prev.sizeStock.map(item =>
+                item.size === size ? { ...item, stock: parseInt(stock) || 0 } : item
+            )
         }));
     };
 
@@ -122,11 +127,26 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
         }));
     };
 
+    const addTag = (tag) => {
+        setFormData(prev => ({
+            ...prev,
+            tags: [...prev.tags, tag]
+        }));
+    };
+
+    const removeTag = (tag) => {
+        setFormData(prev => ({
+            ...prev,
+            tags: prev.tags.filter(t => t !== tag)
+        }));
+    };
+
     const addImage = (image) => {
         setFormData(prev => ({
             ...prev,
             images: [...prev.images, image]
         }));
+        setNewlyUploadedImages(prev => [...prev, image]); // Track for cleanup
     };
 
     const removeImage = (image) => {
@@ -134,17 +154,38 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
             ...prev,
             images: prev.images.filter(img => img !== image)
         }));
+        setNewlyUploadedImages(prev => prev.filter(url => url !== image)); // Stop tracking if already deleted
+    };
+
+    const cleanupNewImages = async () => {
+        if (newlyUploadedImages.length === 0) return;
+        try {
+            console.log("Cleaning up unsaved product images:", newlyUploadedImages);
+            await Promise.all(newlyUploadedImages.map(url =>
+                axiosClient.delete('/upload', { data: { url } })
+            ));
+        } catch (error) {
+            console.error("Error during cancel cleanup:", error);
+        } finally {
+            setNewlyUploadedImages([]);
+        }
+    };
+
+    const handleCancel = async () => {
+        await cleanupNewImages();
+        setShowAddModal(false);
+        setProductToEdit(null);
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
+            const { stock, ...productDataWithoutStock } = formData;
             const productData = {
-                ...formData,
+                ...productDataWithoutStock,
                 originalPrice: parseFloat(formData.originalPrice),
                 discountedPrice: parseFloat(formData.discountedPrice),
-                discountPercent: parseFloat(formData.discountPercent),
-                stock: parseInt(formData.stock)
+                discountPercent: parseFloat(formData.discountPercent)
             };
 
             if (productToEdit) {
@@ -167,14 +208,14 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
                 originalPrice: '',
                 discountedPrice: '',
                 discountPercent: '',
-                category: '',
+
                 material: '',
                 sizes: [],
                 colours: [],
                 images: [],
-                collection: '',
                 stock: ''
             });
+            setNewlyUploadedImages([]); // SUCCESS: Clear tracking
             setShowAddModal(false);
             setProductToEdit(null);
         } catch (error) {
@@ -256,24 +297,7 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
                     </div>
 
                     <div className={styles.formRow}>
-                        <div className={styles.formGroup}>
-                            <label>Category *</label>
-                            <select
-                                name="category"
-                                value={formData.category}
-                                onChange={handleFormChange}
-                                required
-                            >
-                                <option value="">Select category</option>
-                                {categories.map(cat => (
-                                    <option key={cat} value={cat}>{cat}</option>
-                                ))}
-                                <option value="T-Shirts">T-Shirts</option>
-                                <option value="Jeans">Jeans</option>
-                                <option value="Shirts">Shirts</option>
-                                <option value="Trowsers">Trowsers</option>
-                            </select>
-                        </div>
+
                         <div className={styles.formGroup}>
                             <label>Material *</label>
                             <input
@@ -287,31 +311,27 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
                         </div>
                     </div>
 
-                    <div className={styles.formRow}>
-                        <div className={styles.formGroup}>
-                            <label>Stock *</label>
-                            <input
-                                type="number"
-                                name="stock"
-                                value={formData.stock}
-                                onChange={handleFormChange}
-                                required
-                                min="0"
-                                placeholder="0"
-                            />
-                        </div>
-                        <div className={styles.formGroup}>
-                            <label>Collection</label>
-                            <select
-                                name="collection"
-                                value={formData.collection}
-                                onChange={handleFormChange}
-                            >
-                                <option value="">Select Collection (Optional)</option>
-                                {collections.map(col => (
-                                    <option key={col._id} value={col._id}>{col.name}</option>
-                                ))}
-                            </select>
+
+
+                    <div className={styles.formGroup}>
+                        <label>Stock per Size</label>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: '10px', background: '#f8fafc', padding: '15px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                            {formData.sizeStock.length === 0 ? (
+                                <p style={{ fontSize: '13px', color: '#64748b', gridColumn: '1/-1' }}>Add some sizes below to manage their stock.</p>
+                            ) : (
+                                formData.sizeStock.map((item, idx) => (
+                                    <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                                        <span style={{ fontSize: '12px', fontWeight: '600', color: '#475569' }}>Size: {item.size}</span>
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            value={item.stock}
+                                            onChange={(e) => handleSizeStockChange(item.size, e.target.value)}
+                                            style={{ padding: '6px 10px', fontSize: '13px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
+                                        />
+                                    </div>
+                                ))
+                            )}
                         </div>
                     </div>
 
@@ -331,6 +351,14 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
                         onRemove={removeColour}
                     />
 
+                    <ArrayInput
+                        label="Tags"
+                        placeholder="Add tag (e.g., t-shirt, cargo pants)"
+                        items={formData.tags}
+                        onAdd={addTag}
+                        onRemove={removeTag}
+                    />
+
                     <ImageUploadInput
                         label="Images *"
                         items={formData.images}
@@ -340,7 +368,7 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
 
                     <div className={styles.formActions}>
                         <button type="submit" className={styles.submitBtn}>{productToEdit ? 'Update Product' : 'Add Product'}</button>
-                        <button type="button" onClick={() => { setShowAddModal(false); setProductToEdit(null); }} className={styles.cancelBtn}>Cancel</button>
+                        <button type="button" onClick={handleCancel} className={styles.cancelBtn}>Cancel</button>
                     </div>
                 </form>
             </div>

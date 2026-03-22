@@ -2,6 +2,10 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const Customer = require('../Models/customerModel');
 const OtpUser = require('../Models/otpModel');
+const Order = require('../Models/orderModel');
+const Cart = require('../Models/cartModel');
+const Notification = require('../Models/notificationModel');
+const mongoose = require('mongoose');
 
 // Utility to generate a 6-digit OTP
 const generateOTP = () => {
@@ -19,6 +23,9 @@ const requestOtp = async (req, res) => {
 
         // Check if user exists
         const existingUser = await Customer.findOne({ phone });
+        if (existingUser && existingUser.status === 'Inactive') {
+            return res.status(403).json({ message: 'Your account is blocked. You cannot login. Please contact support.' });
+        }
 
         // Generate OTP
         const otp = generateOTP();
@@ -53,6 +60,9 @@ const checkPhone = async (req, res) => {
         if (!phone) return res.status(400).json({ message: 'Phone number is required' });
 
         const user = await Customer.findOne({ phone });
+        if (user && user.status === 'Inactive') {
+            return res.status(403).json({ message: 'Your account is blocked. You cannot login. Please contact support.' });
+        }
         res.json({ exists: !!user });
     } catch (err) {
         console.error(err);
@@ -79,6 +89,10 @@ const verifyOtpLogin = async (req, res) => {
                 message: 'OTP verified. Please complete registration.',
                 newUser: true
             });
+        }
+
+        if (user.status === 'Inactive') {
+            return res.status(403).json({ message: 'Your account is blocked. You cannot login. Please contact support.' });
         }
 
         // If it's a reset flow, do NOT delete OTP record yet as it's needed for reset password step
@@ -191,6 +205,10 @@ const loginWithPassword = async (req, res) => {
             return res.status(400).json({ message: 'Invalid credentials' });
         }
 
+        if (user.status === 'Inactive') {
+            return res.status(403).json({ message: 'Your account is blocked. You cannot login. Please contact support.' });
+        }
+
         if (!user.password) {
             return res.status(400).json({ message: 'Password not set for this account. Please login with OTP.' });
         }
@@ -266,9 +284,11 @@ const resetPasswordWithOtp = async (req, res) => {
 const getUserDetails = async (req, res) => {
     try {
         const user = await Customer.findById(req.user.id);
-
         if (!user) {
-            return res.status(404).json({ message: 'User not found' });
+            // Check by string ID just in case (for legacy support)
+            const userStr = await Customer.findOne({ _id: req.user.id });
+            if (!userStr) return res.status(404).json({ message: 'User not found' });
+            return res.json(userStr);
         }
         res.json(user);
     } catch (err) {
@@ -410,6 +430,66 @@ const setDefaultAddress = async (req, res) => {
     }
 };
 
+// @desc Get all customers (Admin only)
+const getAllCustomers = async (req, res) => {
+    try {
+        const customers = await Customer.find({}).sort({ createdAt: -1 });
+        res.json(customers);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error fetching customers' });
+    }
+};
+
+// @desc Toggle customer status (Admin only)
+const toggleCustomerStatus = async (req, res) => {
+    try {
+        let customer = await Customer.findById(req.params.id);
+        if (!customer) {
+            // Handle string-based IDs fallback
+            customer = await Customer.findOne({ _id: req.params.id });
+        }
+        
+        if (!customer) return res.status(404).json({ message: 'Customer not found' });
+
+        customer.status = customer.status === 'Active' ? 'Inactive' : 'Active';
+        await customer.save();
+        res.json(customer);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error toggling status' });
+    }
+};
+
+// @desc Delete customer (Admin only)
+const deleteCustomer = async (req, res) => {
+    try {
+        const id = req.params.id;
+        let customer = await Customer.findByIdAndDelete(id);
+        if (!customer) {
+            // Handle string-based IDs fallback
+            customer = await Customer.findOneAndDelete({ _id: id });
+        }
+        
+        if (!customer) return res.status(404).json({ message: 'Customer not found' });
+
+        // Cascade delete related data (handle both ObjectId and String ID)
+        const deleteQuery = { $or: [{ user: id }] };
+        if (mongoose.Types.ObjectId.isValid(id)) {
+            deleteQuery.$or.push({ user: new mongoose.Types.ObjectId(id) });
+        }
+
+        await Order.deleteMany(deleteQuery);
+        await Cart.deleteMany(deleteQuery);
+        await Notification.deleteMany(deleteQuery);
+
+        res.json({ message: 'Customer and all related data deleted successfully' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error deleting customer' });
+    }
+};
+
 module.exports = {
     requestOtp,
     checkPhone,
@@ -423,5 +503,8 @@ module.exports = {
     addAddress,
     editAddress,
     deleteAddress,
-    setDefaultAddress
+    setDefaultAddress,
+    getAllCustomers,
+    toggleCustomerStatus,
+    deleteCustomer
 };

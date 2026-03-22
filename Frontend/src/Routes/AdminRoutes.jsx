@@ -7,7 +7,7 @@ import AdminProducts from '../pages/Admin/Products/AdminProducts.jsx'
 import AdminBanners from '../pages/Admin/Banners/AdminBanners.jsx'
 import AdminOrders from '../pages/Admin/Orders/AdminOrders.jsx'
 import AdminCustomers from '../pages/Admin/Customers/AdminCustomers.jsx'
-import AdminCategories from '../pages/Admin/Categories/AdminCategories.jsx'
+
 import AdminAnalytics from '../pages/Admin/Analytics/AdminAnalytics.jsx'
 import AdminSettings from '../pages/Admin/Settings/AdminSettings.jsx'
 
@@ -19,7 +19,6 @@ export const adminRoutes = (
       <Route path="banners" element={<AdminBanners />} />
       <Route path="orders" element={<AdminOrders />} />
       <Route path="customers" element={<AdminCustomers />} />
-      <Route path="categories" element={<AdminCategories />} />
       <Route path="analytics" element={<AdminAnalytics />} />
       <Route path="settings" element={<AdminSettings />} />
     </Route>

@@ -8,7 +8,13 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-const allowedOrigins = [process.env.FRONTEND_URL, 'http://172.16.120.243:5173'];
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://172.16.120.243:5173',
+  "http://172.20.111.121:5173"
+];
 app.use(cors({
   origin: function (origin, callback) {
     // allow requests with no origin (like mobile apps or curl requests)
@@ -34,8 +40,9 @@ const statsRoutes = require("./Routes/statsRoutes");
 const orderRoutes = require("./Routes/orderRoutes");
 const notificationRoutes = require("./Routes/notificationRoutes");
 const bannerRoutes = require("./Routes/bannerRoutes");
-const collectionRoutes = require("./Routes/collectionRoutes");
+
 const uploadRoutes = require("./Routes/uploadRoutes");
+
 
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
@@ -43,9 +50,10 @@ app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/banners", bannerRoutes);
-app.use("/api/collections", collectionRoutes);
+
 app.use("/api/upload", uploadRoutes);
-app.use("/stats", statsRoutes);
+app.use("/api/stats", statsRoutes);
+
 
 // Health route
 app.get("/", (req, res) => {

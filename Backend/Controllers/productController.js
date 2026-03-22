@@ -3,16 +3,22 @@ const Product = require("../Models/productModel");
 // @desc Get all products
 const getAllProducts = async (req, res) => {
     try {
-        const { q, category } = req.query;
+        const { q, tags } = req.query;
         let filter = {};
 
         if (q) {
-            filter.title = { $regex: q, $options: 'i' };
+            filter.$or = [
+                { title: { $regex: q, $options: 'i' } },
+                { tags: { $regex: q, $options: 'i' } }
+            ];
         }
 
-        if (category && category !== 'all') {
-            filter.category = category;
+        if (tags) {
+            const tagList = tags.split(',');
+            filter.tags = { $in: tagList };
         }
+
+
 
         const products = await Product.find(filter).lean();
         return res.json(products);
@@ -39,7 +45,8 @@ const getProductById = async (req, res) => {
 // @desc Add a new product
 const addNewProduct = async (req, res) => {
     try {
-        const product = new Product(req.body);
+        const body = { ...req.body };
+        const product = new Product(body);
         const savedProduct = await product.save();
         res.json(savedProduct);
     } catch (error) {
@@ -52,30 +59,54 @@ const addNewProduct = async (req, res) => {
 const updateProduct = async (req, res) => {
     try {
         const id = req.params.id;
-        const update = req.body;
-        const options = { new: true, runValidators: true };
-        const updatedProduct = await Product.findByIdAndUpdate(id, update, options);
-        if (!updatedProduct) {
+        const updateData = { ...req.body };
+
+        const product = await Product.findById(id);
+        if (!product) {
             return res.status(404).json({ message: "Product not found" });
         }
+
+        // Filter out restricted fields to prevent re-assignment errors
+        const restricted = ['_id', '__v', 'stock'];
+        Object.keys(updateData).forEach(key => {
+            if (!restricted.includes(key)) {
+                product[key] = updateData[key];
+            }
+        });
+
+        // Explicitly mark sizeStock as modified if it exists to ensure hooks/save works correctly
+        if (updateData.sizeStock) {
+            product.markModified('sizeStock');
+        }
+
+        const updatedProduct = await product.save();
         res.json(updatedProduct);
     } catch (error) {
         console.error("Error updating product:", error);
-        res.status(500).json({ message: "Server error" });
+        res.status(500).json({ message: "Server error", error: error.message });
     }
 };
+
+const { deleteFromCloudinary } = require("../utils/cloudinaryHelper");
 
 // @desc Delete a product
 const deleteProduct = async (req, res) => {
     try {
         const id = req.params.id;
-        const result = await Product.findByIdAndDelete(id);
-        if (!result) {
+        const product = await Product.findById(id);
+        if (!product) {
             return res.status(404).json({ message: "Product not found" });
         }
+
+        // Delete all associated images from Cloudinary
+        if (product.images && product.images.length > 0) {
+            await Promise.all(product.images.map(imgUrl => deleteFromCloudinary(imgUrl)));
+        }
+
+        await Product.findByIdAndDelete(id);
         res.json({
             message: "Product deleted successfully",
-            product: result
+            product
         });
     } catch (error) {
         console.error("Error deleting product:", error);
@@ -83,21 +114,33 @@ const deleteProduct = async (req, res) => {
     }
 };
 
-// @desc Get product search suggestions
+// @desc Get product search suggestions (Tags & Categories)
 const getProductSuggestions = async (req, res) => {
     try {
         const { q } = req.query;
         if (!q) return res.json([]);
 
-        // Search for titles matching the query (starting with or containing)
-        const suggestions = await Product.find({
-            title: { $regex: q, $options: 'i' }
-        })
-        .select('title category _id')
-        .limit(8)
-        .lean();
+        const regex = new RegExp(q, 'i');
 
-        res.json(suggestions);
+        // Aggregate unique tags that match the query
+        const matchingTags = await Product.aggregate([
+            { $unwind: "$tags" },
+            { $match: { tags: regex } },
+            { $group: { _id: "$tags" } },
+            { $limit: 5 }
+        ]);
+
+
+
+        // Combine and format as simple strings
+        const suggestions = [
+            ...matchingTags.map(t => t._id)
+        ];
+
+        // Ensure uniqueness if a tag matches a suggestion
+        const uniqueSuggestions = [...new Set(suggestions)];
+
+        res.json(uniqueSuggestions);
     } catch (error) {
         console.error("Error fetching suggestions:", error);
         res.status(500).json({ message: "Server error" });

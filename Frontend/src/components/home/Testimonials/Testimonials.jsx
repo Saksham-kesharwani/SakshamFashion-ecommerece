@@ -17,7 +17,7 @@ function Testimonials() {
             name: "Rahul Kumar",
             location: "Delhi",
             rating: 5,
-            text: "Great collection of traditional wear. The fabric quality is excellent and the stitching is perfect. Highly recommended!",
+            text: "Great variety of traditional wear. The fabric quality is excellent and the stitching is perfect. Highly recommended!",
             avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face"
         },
         {

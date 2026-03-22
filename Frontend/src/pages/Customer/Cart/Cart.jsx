@@ -53,7 +53,6 @@ function Cart() {
                     </div>
 
                     <div className={styles.items}>
-                        {console.log(cart)}
                         {cart.map(item => (
                             <div key={item._id} className={styles.cartItem}>
                                 <div className={styles.itemImage} onClick={() => navigate(`/product/${item._id}`)} style={{ cursor: 'pointer' }}>
@@ -66,13 +65,19 @@ function Cart() {
                                         <FiTrash2 />
                                         </button>
                                     </div>
-                                    <p className={styles.itemMeta}>Category: {item.category} | Size: {item.size}</p>
+                                    <p className={styles.itemMeta}>Size: {item.size}</p>
                                     
                                     <div className={styles.itemControls}>
                                         <div className={styles.quantity}>
                                             <button onClick={() => updateQuantity(item._id, item.size, item.quantity - 1)}><FiMinus /></button>
                                             <span>{item.quantity}</span>
-                                            <button onClick={() => updateQuantity(item._id, item.size, item.quantity + 1)}><FiPlus /></button>
+                                            <button 
+                                                onClick={() => updateQuantity(item._id, item.size, item.quantity + 1)}
+                                                disabled={item.quantity >= (item.sizeStock?.find(s => s.size === item.size)?.stock || 0)}
+                                                title={item.quantity >= (item.sizeStock?.find(s => s.size === item.size)?.stock || 0) ? "Maximum stock reached" : ""}
+                                            >
+                                                <FiPlus />
+                                            </button>
                                         </div>
                                         <div className={styles.itemPricing}>
                                             <div className={styles.priceInfo}>

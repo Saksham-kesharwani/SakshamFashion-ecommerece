@@ -21,9 +21,7 @@ export const ImageUploadInput = ({ items, label, onAdd, onRemove }) => {
 
         try {
             setUploading(true);
-            const res = await axiosClient.post('/upload', formData, {
-                headers: { 'Content-Type': 'multipart/form-data' }
-            });
+            const res = await axiosClient.post('/upload', formData);
             onAdd(res.data.url);
         } catch (error) {
             console.error('Error uploading image:', error);
@@ -34,15 +32,27 @@ export const ImageUploadInput = ({ items, label, onAdd, onRemove }) => {
         }
     };
 
+    const handleRemove = async (url) => {
+        try {
+            // Call DELETE /api/upload to remove from Cloudinary
+            await axiosClient.delete('/upload', { data: { url } });
+            onRemove(url);
+        } catch (error) {
+            console.error('Error deleting image:', error);
+            // Even if delete fails on Cloudinary, we should remove from UI
+            onRemove(url);
+        }
+    };
+
     return (
         <div className={styles.formGroup}>
             <label>{label}</label>
             <div className={styles.uploadContainer}>
                 <label className={styles.uploadBox}>
-                    <input 
-                        type="file" 
-                        accept="image/*" 
-                        onChange={handleFileChange} 
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileChange}
                         disabled={uploading}
                         className={styles.hiddenInput}
                     />
@@ -58,14 +68,14 @@ export const ImageUploadInput = ({ items, label, onAdd, onRemove }) => {
                         </div>
                     )}
                 </label>
-                
+
                 <div className={styles.imageGrid}>
                     {items.map((url, index) => (
                         <div key={index} className={styles.imagePreview}>
                             <img src={url} alt={`Product ${index}`} />
-                            <button 
-                                type="button" 
-                                onClick={() => onRemove(url)} 
+                            <button
+                                type="button"
+                                onClick={() => handleRemove(url)}
                                 className={styles.removeImgBtn}
                                 title="Remove Image"
                             >

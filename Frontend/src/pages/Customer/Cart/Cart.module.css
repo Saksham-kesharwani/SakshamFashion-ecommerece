@@ -160,6 +160,12 @@
     color: var(--admin-primary, #0066cc);
 }
 
+.quantity button:disabled {
+    cursor: not-allowed;
+    color: #cbd5e1;
+    background-color: #f8fafc;
+}
+
 .quantity span {
     font-weight: 600;
     min-width: 20px;

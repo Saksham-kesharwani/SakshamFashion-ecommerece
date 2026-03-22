@@ -21,7 +21,7 @@ function About() {
                             to a leading name in the fashion industry.
                         </p>
                         <p>
-                            We believe that fashion is a form of self-expression. Our collections are carefully curated to 
+                            We believe that fashion is a form of self-expression. Our products are carefully curated to 
                             empower individuals to feel confident and look their best, no matter the occasion.
                         </p>
                     </div>

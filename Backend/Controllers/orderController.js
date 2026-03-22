@@ -49,6 +49,18 @@ const createOrder = async (req, res) => {
 
         const createdOrder = await order.save();
 
+        // Reduce stock for each item ordered
+        const Product = require("../Models/productModel");
+        await Promise.all(items.map(async (item) => {
+            if (item.product) {
+                // Decrement specific size stock AND global stock
+                await Product.updateOne(
+                    { _id: item.product, "sizeStock.size": item.size },
+                    { $inc: { "sizeStock.$.stock": -item.quantity, stock: -item.quantity } }
+                );
+            }
+        }));
+
         await Cart.findOneAndUpdate(
             { user: req.user.id },
             { $set: { items: [] } }
@@ -151,10 +163,35 @@ const updateOrderStatus = async (req, res) => {
     try {
         const { status } = req.body;
         const orderId = req.params.id;
+        const oldOrder = await Order.findById(orderId);
+
+        if (!oldOrder) {
+            return res.status(404).json({ message: "Order not found" });
+        }
 
         const validStatuses = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
         if (!validStatuses.includes(status)) {
             return res.status(400).json({ message: "Invalid status" });
+        }
+
+        // Handle Stock Restoration/Reduction on status change
+        const Product = require("../Models/productModel");
+        if (status === 'Cancelled' && oldOrder.status !== 'Cancelled') {
+            // Restore stock
+            await Promise.all(oldOrder.items.map(async (item) => {
+                await Product.updateOne(
+                    { _id: item.product, "sizeStock.size": item.size },
+                    { $inc: { "sizeStock.$.stock": item.quantity, stock: item.quantity } }
+                );
+            }));
+        } else if (status !== 'Cancelled' && oldOrder.status === 'Cancelled') {
+            // Re-reduce stock if un-cancelled
+            await Promise.all(oldOrder.items.map(async (item) => {
+                await Product.updateOne(
+                    { _id: item.product, "sizeStock.size": item.size },
+                    { $inc: { "sizeStock.$.stock": -item.quantity, stock: -item.quantity } }
+                );
+            }));
         }
 
         const statusMessages = {

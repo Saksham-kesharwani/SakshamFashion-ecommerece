@@ -50,14 +50,23 @@ const updateBanner = async (req, res) => {
     }
 };
 
+const { deleteFromCloudinary } = require("../utils/cloudinaryHelper");
+
 // @desc Delete a banner
 const deleteBanner = async (req, res) => {
     try {
         const id = req.params.id;
-        const result = await Banner.findByIdAndDelete(id);
-        if (!result) {
+        const banner = await Banner.findById(id);
+        if (!banner) {
             return res.status(404).json({ message: "Banner not found" });
         }
+
+        // Delete image from Cloudinary if it exists
+        if (banner.image) {
+            await deleteFromCloudinary(banner.image);
+        }
+
+        await Banner.findByIdAndDelete(id);
         res.json({ message: "Banner deleted successfully" });
     } catch (error) {
         console.error("Error deleting banner:", error);
