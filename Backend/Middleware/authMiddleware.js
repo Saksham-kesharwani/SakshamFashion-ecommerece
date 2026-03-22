@@ -12,7 +12,11 @@ const authMiddleware = (req, res, next) => {
 
     // Verify token
     try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secretkey');
+        if (!process.env.JWT_SECRET) {
+            console.error("CRITICAL: JWT_SECRET not found in environment variables.");
+            return res.status(500).json({ message: "Server configuration error" });
+        }
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
         req.user = decoded.user;
         next();
     } catch (err) {

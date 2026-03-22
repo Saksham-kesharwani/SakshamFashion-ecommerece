@@ -1,4 +1,11 @@
 const jwt = require('jsonwebtoken');
+
+const signToken = (payload) => {
+    if (!process.env.JWT_SECRET) {
+        throw new Error('JWT_SECRET is not defined in environment variables');
+    }
+    return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '7d' });
+};
 const bcrypt = require('bcrypt');
 const Customer = require('../Models/customerModel');
 const OtpUser = require('../Models/otpModel');
@@ -106,24 +113,22 @@ const verifyOtpLogin = async (req, res) => {
         await OtpUser.deleteOne({ _id: otpRecord._id });
 
         // Generate JWT
-        const payload = { user: { id: user.id } };
-        jwt.sign(
-            payload,
-            process.env.JWT_SECRET || 'secretkey',
-            { expiresIn: '7d' },
-            (err, token) => {
-                if (err) throw err;
-                res.json({
-                    token,
-                    user: {
-                        id: user.id,
-                        name: user.name,
-                        email: user.email,
-                        phone: user.phone
-                    }
-                });
-            }
-        );
+        const payload = { user: { id: user.id, role: user.role } };
+        try {
+            const token = signToken(payload);
+            res.json({
+                token,
+                user: {
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    phone: user.phone
+                }
+            });
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({ message: 'Server configuration error' });
+        }
 
     } catch (err) {
         console.error(err);
@@ -166,24 +171,22 @@ const registerUser = async (req, res) => {
         await OtpUser.deleteOne({ _id: otpRecord._id });
 
         // Generate JWT
-        const payload = { user: { id: savedUser.id } };
-        jwt.sign(
-            payload,
-            process.env.JWT_SECRET || 'secretkey',
-            { expiresIn: '7d' },
-            (err, token) => {
-                if (err) throw err;
-                res.json({
-                    token,
-                    user: {
-                        id: savedUser.id,
-                        name: savedUser.name,
-                        email: savedUser.email,
-                        phone: savedUser.phone
-                    }
-                });
-            }
-        );
+        const payload = { user: { id: savedUser.id, role: savedUser.role } };
+        try {
+            const token = signToken(payload);
+            res.json({
+                token,
+                user: {
+                    id: savedUser.id,
+                    name: savedUser.name,
+                    email: savedUser.email,
+                    phone: savedUser.phone
+                }
+            });
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({ message: 'Server configuration error' });
+        }
 
     } catch (err) {
         console.error(err);
@@ -219,24 +222,22 @@ const loginWithPassword = async (req, res) => {
         }
 
         // Generate JWT
-        const payload = { user: { id: user.id } };
-        jwt.sign(
-            payload,
-            process.env.JWT_SECRET || 'secretkey',
-            { expiresIn: '7d' },
-            (err, token) => {
-                if (err) throw err;
-                res.json({
-                    token,
-                    user: {
-                        id: user.id,
-                        name: user.name,
-                        email: user.email,
-                        phone: user.phone
-                    }
-                });
-            }
-        );
+        const payload = { user: { id: user.id, role: user.role } };
+        try {
+            const token = signToken(payload);
+            res.json({
+                token,
+                user: {
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    phone: user.phone
+                }
+            });
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({ message: 'Server configuration error' });
+        }
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: 'Server error' });

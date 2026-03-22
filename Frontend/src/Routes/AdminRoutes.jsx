@@ -12,7 +12,7 @@ import AdminAnalytics from '../pages/Admin/Analytics/AdminAnalytics.jsx'
 import AdminSettings from '../pages/Admin/Settings/AdminSettings.jsx'
 
 export const adminRoutes = (
-  <Route path="/admin" element={<ProtectedRoute />}>
+  <Route path="/admin" element={<ProtectedRoute adminOnly={true} />}>
     <Route element={<AdminLayout />}>
       <Route index element={<AdminDashboard />} />
       <Route path="products" element={<AdminProducts />} />

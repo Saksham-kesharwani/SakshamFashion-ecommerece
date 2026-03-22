@@ -7,9 +7,11 @@ const getAllProducts = async (req, res) => {
         let filter = {};
 
         if (q) {
+            // Escape special regex characters to prevent ReDoS/Injection
+            const sanitizedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             filter.$or = [
-                { title: { $regex: q, $options: 'i' } },
-                { tags: { $regex: q, $options: 'i' } }
+                { title: { $regex: sanitizedQ, $options: 'i' } },
+                { tags: { $regex: sanitizedQ, $options: 'i' } }
             ];
         }
 
@@ -83,7 +85,7 @@ const updateProduct = async (req, res) => {
         res.json(updatedProduct);
     } catch (error) {
         console.error("Error updating product:", error);
-        res.status(500).json({ message: "Server error", error: error.message });
+        res.status(500).json({ message: "Server error" });
     }
 };
 
@@ -120,7 +122,9 @@ const getProductSuggestions = async (req, res) => {
         const { q } = req.query;
         if (!q) return res.json([]);
 
-        const regex = new RegExp(q, 'i');
+        // Escape regex special characters
+        const sanitizedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(sanitizedQ, 'i');
 
         // Aggregate unique tags that match the query
         const matchingTags = await Product.aggregate([

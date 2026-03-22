@@ -103,6 +103,9 @@ function NavBar() {
                             <>
                                 <Link className={`${styles.Link} ${styles.heighlight}`} to="/account">Account</Link>
                                 <Link className={`${styles.Link} ${styles.heighlight}`} to="/orders">Orders</Link>
+                                {user.role === 'admin' && (
+                                    <Link className={`${styles.Link} ${styles.heighlight}`} to="/admin">Admin Panel</Link>
+                                )}
                             </>
                         ) : (
                             <Link className={`${styles.Link} ${styles.heighlight}`} to="/login">Login or Sign Up</Link>
@@ -198,6 +201,9 @@ function NavBar() {
                             <>
                                 <Link className={`${styles.mobileLink}`} to="/account" onClick={() => setMenuOpen(false)}>Account</Link>
                                 <Link className={`${styles.mobileLink}`} to="/orders" onClick={() => setMenuOpen(false)}>Orders</Link>
+                                {user.role === 'admin' && (
+                                    <Link className={`${styles.mobileLink}`} to="/admin" onClick={() => setMenuOpen(false)}>Admin Panel</Link>
+                                )}
                             </>
                         ) : (
                             <Link className={`${styles.mobileLink}`} to="/login" onClick={() => setMenuOpen(false)}>Login or Sign Up</Link>

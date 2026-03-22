@@ -2,10 +2,24 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const path = require("path");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
 require("dotenv").config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Security Middleware
+app.use(helmet());
+
+// Basic Rate Limiting
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 20, // Limit each IP to 20 requests per windowMs for auth routes
+  message: { message: "Too many requests from this IP, please try again after 15 minutes" },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
 
 // Middleware
 const allowedOrigins = [
@@ -44,6 +58,9 @@ const bannerRoutes = require("./Routes/bannerRoutes");
 const uploadRoutes = require("./Routes/uploadRoutes");
 
 
+app.use("/api/auth/request-otp", authLimiter);
+app.use("/api/auth/verify-otp-login", authLimiter);
+
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
@@ -53,12 +70,6 @@ app.use("/api/banners", bannerRoutes);
 
 app.use("/api/upload", uploadRoutes);
 app.use("/api/stats", statsRoutes);
-
-
-// Health route
-app.get("/", (req, res) => {
-  res.send("Saksham Fashion API running");
-});
 
 // MongoDB Connection
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/sakshamfashion";

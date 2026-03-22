@@ -8,14 +8,16 @@ const {
     deleteBanner
 } = require('../Controllers/bannerController');
 const authMiddleware = require('../Middleware/authMiddleware');
+const adminMiddleware = require('../Middleware/adminMiddleware');
+const { bannerValidationRules, validate } = require('../Middleware/validationMiddleware');
 
 // Public routes
 router.get('/', getActiveBanners);
 
-// Admin routes (assuming same authMiddleware for now)
-router.get('/all', authMiddleware, getAllBanners);
-router.post('/', authMiddleware, createBanner);
-router.put('/:id', authMiddleware, updateBanner);
-router.delete('/:id', authMiddleware, deleteBanner);
+// Admin routes
+router.get('/all', authMiddleware, adminMiddleware, getAllBanners);
+router.post('/', authMiddleware, adminMiddleware, bannerValidationRules, validate, createBanner);
+router.put('/:id', authMiddleware, adminMiddleware, bannerValidationRules, validate, updateBanner);
+router.delete('/:id', authMiddleware, adminMiddleware, deleteBanner);
 
 module.exports = router;

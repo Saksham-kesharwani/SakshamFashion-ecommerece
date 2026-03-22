@@ -41,6 +41,11 @@ const customerSchema = new Schema({
     type: String,
     enum: ['Active', 'Inactive'],
     default: 'Active'
+  },
+  role: {
+    type: String,
+    enum: ['customer', 'admin'],
+    default: 'customer'
   }
 }, { timestamps: true });
 

@@ -220,6 +220,13 @@ function ProductForm({ products, setShowAddModal, setData, setFilteredData, prod
             setProductToEdit(null);
         } catch (error) {
             console.error(productToEdit ? 'Error updating product:' : 'Error adding product:', error);
+            if (error.response && error.response.data && error.response.data.errors) {
+                console.log("Validation Details:", error.response.data.errors);
+                const firstError = error.response.data.errors[0];
+                toast.error(`${firstError.field}: ${firstError.message}`);
+            } else {
+                toast.error(productToEdit ? "Failed to update product" : "Failed to add product");
+            }
         }
     };
 
