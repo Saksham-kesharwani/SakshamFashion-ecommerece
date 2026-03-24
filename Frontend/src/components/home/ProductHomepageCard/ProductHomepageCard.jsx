@@ -71,6 +71,7 @@ const ProductHomepageCard = ({ product, images, title, discountedPrice, original
                                 key={index}
                                 src={img}
                                 alt={`${title} ${index + 1}`}
+                                loading="lazy"
                                 className={`${styles.productImage} ${index === currentImageIndex ? styles.activeImage : styles.inactiveImage}`}
                             />
                         ))

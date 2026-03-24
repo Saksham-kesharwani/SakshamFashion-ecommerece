@@ -1,28 +1,30 @@
-import React from 'react'
+import React, { lazy } from 'react'
 import { Route } from 'react-router-dom'
 import Layout from '../Layouts/Layout'
 import ProtectedRoute from '../components/ui/ProtectedRoute'
-import Home from '../pages/Customer/Home/Home'
-import About from '../pages/Customer/About/About'
-import Contact from '../pages/Customer/Contact/Contact'
-import Cart from '../pages/Customer/Cart/Cart'
-import UserAuth from '../pages/Customer/UserAuth/UserAuth'
-import UserAccount from '../pages/Customer/UserAccount/UserAccount'
-import ShippingPolicy from '../pages/Customer/PrivacyPages/ShippingPolicy'
-import ReturnExchange from '../pages/Customer/PrivacyPages/ReturnExchange'
-import RefundPolicy from '../pages/Customer/PrivacyPages/RefundPolicy'
-import SizeGuide from '../pages/Customer/PrivacyPages/SizeGuide'
-import TermsAndConditions from '../pages/Customer/PrivacyPages/TermsAndConditions'
-import PrivacyPolicy from '../pages/Customer/PrivacyPages/PrivacyPolicy'
-import FAQs from '../pages/Customer/FAQs/FAQs'
-import ProductDetails from '../pages/Customer/ProductDetails/ProductDetails'
 import { CartProvider } from '../Context/CartContext'
-import Checkout from '../pages/Customer/Checkout/Checkout'
-import OrderSuccess from '../pages/Customer/OrderSuccess/OrderSuccess'
-import OrderDetails from '../pages/Customer/OrderDetails/OrderDetails'
-import OrderTracking from '../pages/Customer/OrderTracking/OrderTracking'
-import Search from '../pages/Customer/Search/Search'
-import NotFound from '../pages/Customer/NotFound/NotFound'
+
+// Lazy load components
+const Home = lazy(() => import('../pages/Customer/Home/Home'))
+const About = lazy(() => import('../pages/Customer/About/About'))
+const Contact = lazy(() => import('../pages/Customer/Contact/Contact'))
+const Cart = lazy(() => import('../pages/Customer/Cart/Cart'))
+const UserAuth = lazy(() => import('../pages/Customer/UserAuth/UserAuth'))
+const UserAccount = lazy(() => import('../pages/Customer/UserAccount/UserAccount'))
+const ShippingPolicy = lazy(() => import('../pages/Customer/PrivacyPages/ShippingPolicy'))
+const ReturnExchange = lazy(() => import('../pages/Customer/PrivacyPages/ReturnExchange'))
+const RefundPolicy = lazy(() => import('../pages/Customer/PrivacyPages/RefundPolicy'))
+const SizeGuide = lazy(() => import('../pages/Customer/PrivacyPages/SizeGuide'))
+const TermsAndConditions = lazy(() => import('../pages/Customer/PrivacyPages/TermsAndConditions'))
+const PrivacyPolicy = lazy(() => import('../pages/Customer/PrivacyPages/PrivacyPolicy'))
+const FAQs = lazy(() => import('../pages/Customer/FAQs/FAQs'))
+const ProductDetails = lazy(() => import('../pages/Customer/ProductDetails/ProductDetails'))
+const Checkout = lazy(() => import('../pages/Customer/Checkout/Checkout'))
+const OrderSuccess = lazy(() => import('../pages/Customer/OrderSuccess/OrderSuccess'))
+const OrderDetails = lazy(() => import('../pages/Customer/OrderDetails/OrderDetails'))
+const OrderTracking = lazy(() => import('../pages/Customer/OrderTracking/OrderTracking'))
+const Search = lazy(() => import('../pages/Customer/Search/Search'))
+const NotFound = lazy(() => import('../pages/Customer/NotFound/NotFound'))
 
 export const customerRoutes = (
   <Route element={<CartProvider><Layout /></CartProvider>}>

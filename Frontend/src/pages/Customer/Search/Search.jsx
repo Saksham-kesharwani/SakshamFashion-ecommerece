@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import axiosClient from '../../../api/axiosClient';
 import ProductHomepageCard from '../../../components/home/ProductHomepageCard/ProductHomepageCard';
+import { Helmet } from 'react-helmet-async';
 import styles from './Search.module.css';
 import { FiSearch, FiFilter, FiAlertCircle, FiChevronDown, FiX, FiCheck } from 'react-icons/fi';
 
@@ -137,6 +138,11 @@ const Search = () => {
 
     return (
         <div className={styles.searchPage}>
+            <Helmet>
+                <title>{query ? `Search results for "${query}" | Saksham Fashion` : "Search Products | Saksham Fashion"}</title>
+                <meta name="description" content={query ? `Find the best results for "${query}" at Saksham Fashion.` : "Search through our extensive catalog of premium fashion."} />
+                <meta name="robots" content="noindex, follow" /> {/* Common practice for search pages to avoid duplicate content issues */}
+            </Helmet>
             <div className={styles.container}>
                 {/* Search Header */}
                 <div className={styles.searchHeader}>

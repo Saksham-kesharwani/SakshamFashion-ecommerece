@@ -11,42 +11,42 @@ function Testimonials() {
             location: "Mumbai",
             rating: 5,
             text: "Amazing quality and fast delivery! The dresses are exactly as shown in the pictures. Will definitely shop again.",
-            avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
+            avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face&auto=format&q=75"
         },
         {
             name: "Rahul Kumar",
             location: "Delhi",
             rating: 5,
             text: "Great variety of traditional wear. The fabric quality is excellent and the stitching is perfect. Highly recommended!",
-            avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face"
+            avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face&auto=format&q=75"
         },
         {
             name: "Anjali Patel",
             location: "Ahmedabad",
             rating: 5,
             text: "Love the variety and the customer service is outstanding. Found the perfect outfit for my wedding reception.",
-            avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
+            avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face&auto=format&q=75"
         },
         {
             name: "Sneha Reddy",
             location: "Hyderabad",
             rating: 5,
             text: "The selection of jewelry is breathtaking. I bought a necklace set and the craftsmanship is superb. Very happy with my purchase!",
-            avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face"
+            avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face&auto=format&q=75"
         },
         {
             name: "Vikram Singh",
             location: "Jaipur",
             rating: 5,
             text: "Excellent shopping experience. The sizing guide was very helpful and the fit is perfect. The delivery was right on time.",
-            avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face"
+            avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face&auto=format&q=75"
         },
         {
             name: "Meera Iyer",
             location: "Bangalore",
             rating: 5,
             text: "I've been a regular customer for months now. The quality of fabric and the unique designs kept me coming back. Five stars!",
-            avatar: "https://images.unsplash.com/photo-1554151228-14d9def656e4?w=100&h=100&fit=crop&crop=face"
+            avatar: "https://images.unsplash.com/photo-1554151228-14d9def656e4?w=100&h=100&fit=crop&crop=face&auto=format&q=75"
         }
     ]
 

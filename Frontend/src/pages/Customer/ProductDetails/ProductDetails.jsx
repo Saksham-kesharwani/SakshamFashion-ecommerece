@@ -213,6 +213,29 @@ function ProductDetails() {
                 <meta property="twitter:title" content={`${product.title} | Saksham Fashion`} />
                 <meta property="twitter:description" content={product.description || `Check out this ${product.title} on Saksham Fashion!`} />
                 <meta property="twitter:image" content={product.images?.[0] || ""} />
+
+                {/* Structured Data (JSON-LD) */}
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        "@context": "https://schema.org/",
+                        "@type": "Product",
+                        "name": product.title,
+                        "image": product.images || [],
+                        "description": product.description || `Buy ${product.title} at the best price on Saksham Fashion.`,
+                        "brand": {
+                            "@type": "Brand",
+                            "name": "Saksham Fashion"
+                        },
+                        "offers": {
+                            "@type": "Offer",
+                            "url": window.location.href,
+                            "priceCurrency": "INR",
+                            "price": product.discountedPrice,
+                            "itemCondition": "https://schema.org/NewCondition",
+                            "availability": isTotalOutOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock"
+                        }
+                    })}
+                </script>
             </Helmet>
             <div className={styles.container}>
                 <button className={styles.backBtn} onClick={() => navigate(-1)}>
@@ -229,7 +252,7 @@ function ProductDetails() {
                                     className={`${styles.thumbnailWrapper} ${selectedImageIndex === index ? styles.activeThumbnail : ''}`}
                                     onClick={() => scrollToImage(index)}
                                 >
-                                    <img src={img} alt={`${product.title} ${index + 1}`} className={styles.thumbnailImage} />
+                                    <img src={img} alt={`${product.title} ${index + 1}`} loading="lazy" className={styles.thumbnailImage} />
                                 </div>
                             ))}
                         </div>

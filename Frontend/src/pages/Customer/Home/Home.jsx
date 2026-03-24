@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import styles from './Home.module.css'
 import { FaWhatsapp, FaChevronLeft, FaChevronRight, FaSpinner } from 'react-icons/fa'
 import Hero from '../../../components/home/Hero/Hero'
@@ -111,6 +112,12 @@ function Home() {
 
   return (
     <>
+      <Helmet>
+        <title>Saksham Fashion | Let's Shop Beyond Boundaries</title>
+        <meta name="description" content="Discover premium quality fashion at Saksham Fashion. Shop our featured collection of T-shirts, sweaters, jeans, and more." />
+        <meta property="og:title" content="Saksham Fashion | Let's Shop Beyond Boundaries" />
+        <meta property="og:description" content="Discover premium quality fashion at Saksham Fashion. Shop our featured collection today." />
+      </Helmet>
       <Hero />
 
 

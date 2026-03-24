@@ -1,15 +1,15 @@
-import React from 'react'
+import React, { lazy } from 'react'
 import { Route } from 'react-router-dom'
 import AdminLayout from '../Layouts/AdminLayout'
 import ProtectedRoute from '../components/ui/ProtectedRoute'
-import AdminDashboard from '../pages/Admin/Dashboard/AdminDashboard.jsx'
-import AdminProducts from '../pages/Admin/Products/AdminProducts.jsx'
-import AdminBanners from '../pages/Admin/Banners/AdminBanners.jsx'
-import AdminOrders from '../pages/Admin/Orders/AdminOrders.jsx'
-import AdminCustomers from '../pages/Admin/Customers/AdminCustomers.jsx'
 
-import AdminAnalytics from '../pages/Admin/Analytics/AdminAnalytics.jsx'
-import AdminSettings from '../pages/Admin/Settings/AdminSettings.jsx'
+const AdminDashboard = lazy(() => import('../pages/Admin/Dashboard/AdminDashboard.jsx'))
+const AdminProducts = lazy(() => import('../pages/Admin/Products/AdminProducts.jsx'))
+const AdminBanners = lazy(() => import('../pages/Admin/Banners/AdminBanners.jsx'))
+const AdminOrders = lazy(() => import('../pages/Admin/Orders/AdminOrders.jsx'))
+const AdminCustomers = lazy(() => import('../pages/Admin/Customers/AdminCustomers.jsx'))
+const AdminAnalytics = lazy(() => import('../pages/Admin/Analytics/AdminAnalytics.jsx'))
+const AdminSettings = lazy(() => import('../pages/Admin/Settings/AdminSettings.jsx'))
 
 export const adminRoutes = (
   <Route path="/admin" element={<ProtectedRoute adminOnly={true} />}>

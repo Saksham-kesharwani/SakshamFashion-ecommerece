@@ -1,9 +1,14 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import styles from './About.module.css';
 
 function About() {
     return (
         <div className={styles.aboutPage}>
+            <Helmet>
+                <title>About Us | Saksham Fashion</title>
+                <meta name="description" content="Learn more about Saksham Fashion, our mission, and our commitment to premium quality apparel since 2010." />
+            </Helmet>
             <section className={styles.hero}>
                 <div className={styles.heroContent}>
                     <h1>Our Story</h1>
@@ -26,7 +31,7 @@ function About() {
                         </p>
                     </div>
                     <div className={styles.imageBlock}>
-                        <img src="https://images.unsplash.com/photo-1441984908747-52199f7d4681?auto=format&fit=crop&q=80&w=1000" alt="Boutique" />
+                        <img src="https://images.unsplash.com/photo-1441984908747-52199f7d4681?auto=format&fit=crop&q=75&w=800" alt="Boutique" />
                     </div>
                 </div>
 
@@ -44,7 +49,7 @@ function About() {
                         </p>
                     </div>
                     <div className={styles.imageBlock}>
-                        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=1000" alt="Fashion Design" />
+                        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=75&w=800" alt="Fashion Design" />
                     </div>
                 </div>
 

@@ -8,7 +8,7 @@ const defaultSlides = [
         id: 'default-1',
         title: "Elevate Your Style",
         subtitle: "Discover curated fashion that speaks to your personality",
-        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=800&fit=crop",
+        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&auto=format&q=75",
         ctaText: "Explore Products",
         ctaLink: "/"
     },
@@ -16,7 +16,7 @@ const defaultSlides = [
         id: 'default-2',
         title: "Premium Quality",
         subtitle: "Handcrafted garments made with the finest materials",
-        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=800&fit=crop",
+        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&auto=format&q=75",
         ctaText: "Shop Premium",
         ctaLink: "/"
     }
