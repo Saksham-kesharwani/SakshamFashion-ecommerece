@@ -1,112 +1,104 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import styles from './Hero.module.css'
 import axiosClient from '../../../api/axiosClient'
+import { IoChevronBack, IoChevronForward } from 'react-icons/io5'
 
 const defaultSlides = [
     {
-        id: 'default-1',
-        title: "Elevate Your Style",
-        subtitle: "Discover curated fashion that speaks to your personality",
-        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&auto=format&q=75",
-        ctaText: "Explore Products",
-        ctaLink: "/"
+        id: 1,
+        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1520&h=400&auto=format&fit=crop",
+        link: "/shop"
     },
     {
-        id: 'default-2',
-        title: "Premium Quality",
-        subtitle: "Handcrafted garments made with the finest materials",
-        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&auto=format&q=75",
-        ctaText: "Shop Premium",
-        ctaLink: "/"
+        id: 2,
+        image: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1520&h=400&auto=format&fit=crop",
+        link: "/shop"
+    },
+    {
+        id: 3,
+        image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=1520&h=400&auto=format&fit=crop",
+        link: "/shop"
     }
-]
+];
 
 function Hero() {
-    const [banners, setBanners] = useState([]);
+    const [banners, setBanners] = useState(defaultSlides);
+    const [currentIndex, setCurrentIndex] = useState(0);
     const scrollRef = useRef(null)
 
     useEffect(() => {
         const fetchBanners = async () => {
-            try {
+            try { 
                 const res = await axiosClient.get('/banners');
                 if (res.data && res.data.length > 0) {
                     setBanners(res.data);
-                } else {
-                    setBanners(defaultSlides);
                 }
             } catch (error) {
                 console.error("Error fetching banners:", error);
-                setBanners(defaultSlides);
             }
         };
         fetchBanners();
     }, []);
 
+    const nextSlide = () => {
+        setCurrentIndex((prevIndex) => (prevIndex + 1) % banners.length);
+    };
+
+    const prevSlide = () => {
+        setCurrentIndex((prevIndex) => (prevIndex - 1 + banners.length) % banners.length);
+    };
+
     useEffect(() => {
-        const slider = scrollRef.current
-        if (!slider || banners.length === 0) return
+        if (banners.length <= 1) return;
 
-        let scrollInterval
+        const interval = setInterval(() => {
+            nextSlide();
+        }, 8000);
 
-        const startScroll = () => {
-            scrollInterval = setInterval(() => {
-                const firstChild = slider.querySelector(`.${styles.slide}`)
-                if (!firstChild) return
-
-                const slideWidth = firstChild.offsetWidth
-                const scrollAmount = slideWidth + 20
-                const maxScrollLeft = slider.scrollWidth - slider.clientWidth
-
-                if (slider.scrollLeft >= maxScrollLeft - 10) {
-                    slider.scrollTo({ left: 0, behavior: 'smooth' })
-                } else {
-                    slider.scrollBy({ left: scrollAmount, behavior: 'smooth' })
-                }
-            }, 5000)
-        }
-
-        const stopScroll = () => clearInterval(scrollInterval)
-
-        startScroll()
-
-        slider.addEventListener('mouseenter', stopScroll)
-        slider.addEventListener('mouseleave', startScroll)
-        slider.addEventListener('touchstart', stopScroll)
-        slider.addEventListener('touchend', startScroll)
-
-        return () => {
-            clearInterval(scrollInterval)
-            slider.removeEventListener('mouseenter', stopScroll)
-            slider.removeEventListener('mouseleave', startScroll)
-            slider.removeEventListener('touchstart', stopScroll)
-            slider.removeEventListener('touchend', startScroll)
-        }
+        return () => clearInterval(interval);
     }, [banners]);
+
+    useEffect(() => {
+        if (scrollRef.current) {
+            scrollRef.current.scrollTo({
+                left: currentIndex * scrollRef.current.offsetWidth,
+                behavior: 'smooth'
+            });
+        }
+    }, [currentIndex]);
 
     return (
         <section className={styles.heroSection}>
             <div className={styles.slides} ref={scrollRef}>
                 {banners.map((banner) => (
-                    <div
-                        key={banner._id || banner.id}
-                        className={styles.slide}
-                        style={{
-                            backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 100%), url(${banner.image})`
-                        }}
-                    >
-                        <div className={styles.content}>
-                            <h1 className={styles.title}>{banner.title}</h1>
-                            {banner.subtitle && <p className={styles.subtitle}>{banner.subtitle}</p>}
-                            <Link to={banner.link || banner.ctaLink} className={styles.ctaButton}>
-                                {banner.ctaText || 'Shop Now'}
-                            </Link>
-                        </div>
-                    </div>
+                    <a key={banner._id || banner.id} className={styles.slide} href={banner.link}>
+                        <img src={banner.image} alt="Slide" />
+                    </a>
                 ))}
             </div>
+
+            {banners.length > 1 && (
+                <>
+                    <button className={`${styles.navBtn} ${styles.prevBtn}`} onClick={prevSlide}>
+                        <IoChevronBack />
+                    </button>
+                    <button className={`${styles.navBtn} ${styles.nextBtn}`} onClick={nextSlide}>
+                        <IoChevronForward />
+                    </button>
+
+                    <div className={styles.dots}>
+                        {banners.map((_, index) => (
+                            <button
+                                key={index}
+                                className={`${styles.dot} ${index === currentIndex ? styles.active : ''}`}
+                                onClick={() => setCurrentIndex(index)}
+                            />
+                        ))}
+                    </div>
+                </>
+            )}
         </section>
     )
 }
 
-export default Hero
+export default Hero;

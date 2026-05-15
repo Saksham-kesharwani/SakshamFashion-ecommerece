@@ -9,6 +9,13 @@ require("dotenv").config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+const dns = require("dns");
+
+dns.setServers([
+    '1.1.1.1',
+    '8.8.8.8'
+])
+
 // Security Middleware
 app.use(helmet());
 
@@ -27,7 +34,7 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   'http://172.16.120.243:5173',
-  "http://172.20.111.121:5173"
+  "http://192.168.43.250:5173"
 ];
 app.use(cors({
   origin: function (origin, callback) {

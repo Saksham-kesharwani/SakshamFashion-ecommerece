@@ -9,7 +9,7 @@ function Footer() {
             <div className={styles.footerImage}>
                 "Let's Shop Beyond Boundaries"
             </div>
-            <div className={styles.footerDown}>
+            <div className={styles.footerDown}> 
                 <div className={styles.footerLogoSection}>
                     <div className={styles.footerLogo}>
                         <span className={styles.logoPart1}>Saksham Fashion</span> <br />
@@ -58,4 +58,4 @@ function Footer() {
     )
 }
 
-export default React.memo(Footer)
+export default React.memo(Footer)

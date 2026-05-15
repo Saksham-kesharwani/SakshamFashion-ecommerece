@@ -124,8 +124,7 @@ function NavBar() {
                 >
                     {menuOpen ? <FaTimes /> : <FaBars />}
                 </button>
-                <Link className={styles.logo} to={"/"}>Saksham Fashion</Link>
-
+                <Link className={styles.logo} to={"/"}><img src='/logo.png'></img><div className={styles.name}>SakshamFashion</div></Link>
                 {/* Search Bar Structure */}
                 <div className={styles.searchWrapper} ref={searchRef}>
                     <form className={styles.inputField} onSubmit={handleSearch}>

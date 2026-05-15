@@ -128,7 +128,7 @@ function Home() {
       )}
 
       <ProductSection
-        title="Featured Products"
+        title="FEATURED"
         products={getSectionProducts('featured')}
         loading={loading}
         sectionKey="featured"
@@ -140,7 +140,7 @@ function Home() {
 
       {/* WhatsApp floating button */}
       <a
-        href="https://wa.me/1234567890"
+        href="https://wa.me/7974564298"
         target="_blank"
         rel="noopener noreferrer"
         className={styles.whatsappButton}
