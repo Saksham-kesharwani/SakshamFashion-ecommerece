@@ -11,8 +11,7 @@ const storage = new CloudinaryStorage({
     cloudinary,
     params: {
         folder: 'sakshamfashion',
-        allowed_formats: ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'],
-        transformation: [{ width: 500, height: 500, crop: 'limit' }]
+        allowed_formats: ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif']
     }
 });
 

@@ -13,7 +13,7 @@ const deleteFromCloudinary = async (url) => {
         // Cloudinary URL format: 
         // https://res.cloudinary.com/[cloud_name]/image/upload/v[version]/[folder]/[public_id].[ext]
         // We need: [folder]/[public_id]
-        
+        console.log(url);
         const parts = url.split('/');
         const fileNameWithExt = parts.pop(); // [public_id].[ext]
         const folder = parts.pop(); // sakshamfashion (or whatever folder)

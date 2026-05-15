@@ -13,7 +13,7 @@ const dns = require("dns");
 
 dns.setServers([
     '1.1.1.1',
-    '8.8.8.8'
+    '8.8.8.8',
 ])
 
 // Security Middleware
@@ -31,10 +31,7 @@ const authLimiter = rateLimit({
 // Middleware
 const allowedOrigins = [
   process.env.FRONTEND_URL,
-  'http://localhost:5173',
-  'http://127.0.0.1:5173',
-  'http://172.16.120.243:5173',
-  "http://192.168.43.250:5173"
+  'http://192.168.29.41:5173'
 ];
 app.use(cors({
   origin: function (origin, callback) {

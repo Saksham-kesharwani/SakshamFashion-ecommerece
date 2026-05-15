@@ -26,6 +26,11 @@ const bannerSchema = new Schema({
     order: {
         type: Number,
         default: 0
+    },
+    device: {
+        type: String,
+        enum: ['all', 'desktop', 'mobile'],
+        default: 'all'
     }
 }, { timestamps: true });
 

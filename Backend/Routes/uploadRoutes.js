@@ -7,15 +7,18 @@ const { uploadImage } = require('../Controllers/uploadController');
 const authMiddleware = require('../Middleware/authMiddleware');
 const adminMiddleware = require('../Middleware/adminMiddleware');
 
-router.post('/', (req, res, next) => {
+router.post('/', authMiddleware, adminMiddleware, (req, res, next) => {
     upload.single('image')(req, res, (err) => {
         if (err) {
-            console.error('SERVER_UPLOAD_MIDDLEWARE_ERROR:', err);
-            return res.status(500).json({ message: 'Upload Middleware Error', error: err.message });
+            console.error('CLOUDINARY_UPLOAD_ERROR:', err);
+            return res.status(500).json({
+                message: 'Error uploading to Cloudinary',
+                error: err.message
+            });
         }
         next();
     });
-}, authMiddleware, adminMiddleware, uploadImage);
+}, uploadImage);
 
 // Add DELETE route
 const { deleteImage } = require('../Controllers/uploadController');
