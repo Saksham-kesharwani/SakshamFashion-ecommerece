@@ -12,8 +12,8 @@ const PORT = process.env.PORT || 5000;
 const dns = require("dns");
 
 dns.setServers([
-    '1.1.1.1',
-    '8.8.8.8',
+  '1.1.1.1',
+  '8.8.8.8',
 ])
 
 // Security Middleware
@@ -74,7 +74,10 @@ app.use("/api/banners", bannerRoutes);
 
 app.use("/api/upload", uploadRoutes);
 app.use("/api/stats", statsRoutes);
-
+app.use("/api/healthCheck", (req, res) => {
+  console.log("Api is running Fine");
+  return res.status(200).send("OK");
+})
 // MongoDB Connection
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/sakshamfashion";
 
