@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import styles from '../AdminPageTemplate.module.css'
+import templateStyles from '../AdminPageTemplate.module.css'
+import bannerStyles from './AdminBanners.module.css'
 import AdminTable from '../../../components/ui/AdminTable/AdminTable'
 import StatusBadge from '../../../components/ui/StatusBadge/StatusBadge'
 import axiosClient from '../../../api/axiosClient'
@@ -19,7 +20,8 @@ function AdminBanners() {
     image: '',
     link: '/',
     active: true,
-    order: 0
+    order: 0,
+    device: 'all'
   });
 
   // Track images uploaded during this modal session that aren't saved yet
@@ -48,13 +50,14 @@ function AdminBanners() {
       image: banner.image,
       link: banner.link || '/',
       active: banner.active,
-      order: banner.order || 0
+      order: banner.order || 0,
+      device: banner.device || 'all'
     });
     setEditId(banner._id);
     setIsEditing(true);
     setShowModal(true);
   };
-
+ 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -75,7 +78,7 @@ function AdminBanners() {
   };
 
   const resetForm = () => {
-    setFormData({ title: '', subtitle: '', image: '', link: '/', active: true, order: 0 });
+    setFormData({ title: '', subtitle: '', image: '', link: '/', active: true, order: 0, device: 'all' });
     setIsEditing(false);
     setEditId(null);
     setNewlyUploadedImages([]); // Clear session tracking
@@ -133,15 +136,15 @@ function AdminBanners() {
   };
 
   return (
-    <div className={styles.adminPage}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <div className={templateStyles.adminPage}>
+      <div className={bannerStyles.header}>
         <h1>Banner Management</h1>
-        <button className={styles.addBtn} onClick={() => { resetForm(); setShowModal(true); }}>
+        <button className={templateStyles.addBtn} onClick={() => { resetForm(); setShowModal(true); }}>
           <FiPlus /> Add New Banner
         </button>
       </div>
       
-      <div className={styles.content}>
+      <div className={templateStyles.content}>
         {loading ? (
           <p>Loading banners...</p>
         ) : (
@@ -159,7 +162,7 @@ function AdminBanners() {
                           <img 
                               src={row.image} 
                               alt={row.title} 
-                              style={{ height: '60px', width: '120px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #ddd' }} 
+                              className={bannerStyles.previewImg}
                           />
                       )
                   },
@@ -167,19 +170,23 @@ function AdminBanners() {
                       header: 'Title',
                       render: (row) => (
                         <div>
-                          <div style={{ fontWeight: '500' }}>{row.title}</div>
-                          <div style={{ fontSize: '12px', color: '#666' }}>{row.subtitle}</div>
+                          <div className={bannerStyles.titleContainer}>{row.title}</div>
+                          <div className={bannerStyles.subtitleText}>{row.subtitle}</div>
                         </div>
                       )
                   },
                   {
                       header: 'Link URL',
-                      render: (row) => <span style={{ color: '#667eea', fontSize: '13px' }}>{row.link}</span>
+                      render: (row) => <span className={bannerStyles.linkText}>{row.link}</span>
+                  },
+                  {
+                      header: 'Device',
+                      render: (row) => <span style={{ textTransform: 'capitalize' }}>{row.device || 'All'}</span>
                   },
                   {
                       header: 'Status',
                       render: (row) => (
-                        <div onClick={() => toggleStatus(row)} style={{ cursor: 'pointer' }}>
+                        <div onClick={() => toggleStatus(row)} className={bannerStyles.statusContainer}>
                           <StatusBadge status={row.active ? 'Active' : 'Inactive'} />
                         </div>
                       )
@@ -187,16 +194,16 @@ function AdminBanners() {
                   {
                       header: 'Actions',
                       render: (row) => (
-                          <div style={{ display: 'flex', gap: '8px' }}>
+                          <div className={bannerStyles.actionButtons}>
                               <button 
                                 onClick={() => handleEdit(row)}
-                                style={{ color: '#667eea', padding: '6px', cursor: 'pointer', border: '1px solid #c3dafe', borderRadius: '4px', background: '#ebf4ff', display: 'flex' }}
+                                className={bannerStyles.editBtn}
                               >
                                 <FiEdit2 size={14} />
                               </button>
                               <button 
                                 onClick={() => handleDelete(row._id)}
-                                style={{ color: '#dc2626', padding: '6px', cursor: 'pointer', border: '1px solid #fecaca', borderRadius: '4px', background: '#fef2f2', display: 'flex' }}
+                                className={bannerStyles.deleteBtn}
                               >
                                 <FiTrash2 size={14} />
                               </button>
@@ -209,54 +216,61 @@ function AdminBanners() {
       </div>
 
       {showModal && (
-        <div style={{
-          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-          backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000
-        }}>
-          <div style={{
-            backgroundColor: 'white', padding: '30px', borderRadius: '12px', width: '600px', maxWidth: '90%',
-            boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)', maxHeight: '90vh', overflowY: 'auto'
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-              <h2 style={{ margin: 0 }}>{isEditing ? 'Edit Banner' : 'Add New Banner'}</h2>
-              <FiX onClick={handleCancel} style={{ cursor: 'pointer', fontSize: '24px' }} />
+        <div className={bannerStyles.modalOverlay}>
+          <div className={bannerStyles.modalContent}>
+            <div className={bannerStyles.modalHeader}>
+              <h2>{isEditing ? 'Edit Banner' : 'Add New Banner'}</h2>
+              <FiX onClick={handleCancel} className={bannerStyles.closeIcon} />
             </div>
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-              <div style={{ display: 'flex', gap: '15px' }}>
-                <div style={{ flex: 1 }}>
-                  <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', fontWeight: '500' }}>Title *</label>
+            <form onSubmit={handleSubmit} className={bannerStyles.form}>
+              <div className={bannerStyles.formRow}>
+                <div className={bannerStyles.formGroup}>
+                  <label className={bannerStyles.formLabel}>Title *</label>
                   <input 
                     type="text" required placeholder="Summer Arrivals"
-                    style={{ width: 'calc(100% - 20px)', padding: '10px', borderRadius: '6px', border: '1px solid #ddd', outline: 'none' }}
+                    className={bannerStyles.inputField}
                     value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})}
                   />
                 </div>
-                <div style={{ width: '100px' }}>
-                  <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', fontWeight: '500' }}>Order</label>
+                <div className={bannerStyles.orderInputWrapper}>
+                  <label className={bannerStyles.formLabel}>Order</label>
                   <input 
                     type="number" min="0"
-                    style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #ddd', outline: 'none' }}
+                    className={bannerStyles.inputField}
                     value={formData.order} onChange={e => setFormData({...formData, order: parseInt(e.target.value)})}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', fontWeight: '500' }}>Subtitle (Optional)</label>
+                <label className={bannerStyles.formLabel}>Subtitle (Optional)</label>
                 <input 
                   type="text" placeholder="Up to 50% OFF"
-                  style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #ddd', outline: 'none' }}
+                  className={bannerStyles.inputField}
                   value={formData.subtitle} onChange={e => setFormData({...formData, subtitle: e.target.value})}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', marginBottom: '5px', fontSize: '14px', fontWeight: '500' }}>Link URL</label>
+                <label className={bannerStyles.formLabel}>Link URL</label>
                 <input 
                   type="text" placeholder="/products"
-                  style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #ddd', outline: 'none' }}
+                  className={bannerStyles.inputField}
                   value={formData.link} onChange={e => setFormData({...formData, link: e.target.value})}
                 />
+              </div>
+
+              <div>
+                <label className={bannerStyles.formLabel}>Target Device</label>
+                <select 
+                  className={bannerStyles.inputField}
+                  value={formData.device} 
+                  onChange={e => setFormData({...formData, device: e.target.value})}
+                >
+                  <option value="all">All Devices</option>
+                  <option value="desktop">Desktop Only</option>
+                  <option value="mobile">Mobile Only</option>
+                </select>
               </div>
 
               <ImageUploadInput
@@ -267,14 +281,14 @@ function AdminBanners() {
                 maxImages={1}
               />
 
-              <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
+              <div className={bannerStyles.modalFooter}>
                 <button 
                   type="button" onClick={handleCancel}
-                  style={{ flex: 1, padding: '12px', borderRadius: '6px', border: '1px solid #ddd', background: '#f9fafb', cursor: 'pointer' }}
+                  className={bannerStyles.cancelBtn}
                 >Cancel</button>
                 <button 
                   type="submit"
-                  style={{ flex: 1, padding: '12px', borderRadius: '6px', border: 'none', background: '#667eea', color: 'white', cursor: 'pointer', fontWeight: '600' }}
+                  className={bannerStyles.submitBtn}
                 >{isEditing ? 'Update Banner' : 'Add Banner'}</button>
               </div>
             </form>

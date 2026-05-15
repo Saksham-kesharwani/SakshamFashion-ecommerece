@@ -24,21 +24,55 @@ const defaultSlides = [
 function Hero() {
     const [banners, setBanners] = useState(defaultSlides);
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
     const scrollRef = useRef(null)
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 768);
+        };
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    const handleScroll = () => {
+        if (scrollRef.current) {
+            const index = Math.round(scrollRef.current.scrollLeft / scrollRef.current.offsetWidth);
+            if (index !== currentIndex) {
+                setCurrentIndex(index);
+            }
+        }
+    };
+
+    useEffect(() => {
+        const slider = scrollRef.current;
+        if (slider) {
+            slider.addEventListener('scroll', handleScroll);
+        }
+        return () => {
+            if (slider) slider.removeEventListener('scroll', handleScroll);
+        };
+    }, [currentIndex]);
 
     useEffect(() => {
         const fetchBanners = async () => {
             try { 
                 const res = await axiosClient.get('/banners');
                 if (res.data && res.data.length > 0) {
-                    setBanners(res.data);
+                    const filtered = res.data.filter(banner => {
+                        const device = banner.device || 'all';
+                        if (device === 'all') return true;
+                        return isMobile ? device === 'mobile' : device === 'desktop';
+                    });
+                    
+                    setBanners(filtered.length > 0 ? filtered : defaultSlides);
                 }
             } catch (error) {
                 console.error("Error fetching banners:", error);
             }
         };
         fetchBanners();
-    }, []);
+    }, [isMobile]);
 
     const nextSlide = () => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % banners.length);
@@ -58,12 +92,18 @@ function Hero() {
         return () => clearInterval(interval);
     }, [banners]);
 
+    // Only scrollTo if the scroll position is different from expected
+    // to avoid fighting with manual scroll
     useEffect(() => {
         if (scrollRef.current) {
-            scrollRef.current.scrollTo({
-                left: currentIndex * scrollRef.current.offsetWidth,
-                behavior: 'smooth'
-            });
+            const currentScroll = scrollRef.current.scrollLeft;
+            const targetScroll = currentIndex * scrollRef.current.offsetWidth;
+            if (Math.abs(currentScroll - targetScroll) > 10) {
+                scrollRef.current.scrollTo({
+                    left: targetScroll,
+                    behavior: 'smooth'
+                });
+            }
         }
     }, [currentIndex]);
 

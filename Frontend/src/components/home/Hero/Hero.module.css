@@ -9,7 +9,7 @@
 .slides {
     display: flex;
     overflow: hidden;
-    height: min(400px, 60vh);
+    aspect-ratio: 1520 / 400;
     width: 100%;
     scroll-snap-type: x mandatory;
 }
@@ -24,6 +24,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
 }
 
@@ -92,17 +93,15 @@
 
 @media (max-width: 768px) {
     .slides {
-        height: 250px;
+        aspect-ratio: 16 / 9;
+        overflow-x: auto;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE/Edge */
+    }
+    .slides::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
     }
     .navBtn {
-        width: 35px;
-        height: 35px;
-        font-size: 18px;
-    }
-    .prevBtn {
-        left: 10px;
-    }
-    .nextBtn {
-        right: 10px;
+        display: none;
     }
 }
