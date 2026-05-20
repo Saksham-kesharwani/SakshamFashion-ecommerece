@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const asyncHandler = require('../Middleware/asyncHandler').default;
 const {
     requestOtp,
     checkPhone,
@@ -20,22 +21,22 @@ const {
 } = require('../Controllers/authController');
 
 // @route POST api/auth/request-otp
-router.post('/request-otp', requestOtp);
+router.post('/request-otp', asyncHandler(requestOtp));
 
 // @route POST api/auth/check-phone
-router.post('/check-phone', checkPhone);
+router.post('/check-phone', asyncHandler(checkPhone));
 
 // @route POST api/auth/verify-otp-login
-router.post('/verify-otp-login', verifyOtpLogin);
+router.post('/verify-otp-login', asyncHandler(verifyOtpLogin));
 
 // @route POST api/auth/login-password
-router.post('/login-password', loginWithPassword);
+router.post('/login-password', asyncHandler(loginWithPassword));
 
 // @route POST api/auth/reset-password
-router.post('/reset-password', resetPasswordWithOtp);
+router.post('/reset-password', asyncHandler(resetPasswordWithOtp));
 
 // @route POST api/auth/register
-router.post('/register', registerUser);
+router.post('/register', asyncHandler(registerUser));
 
 const authMiddleware = require('../Middleware/authMiddleware');
 

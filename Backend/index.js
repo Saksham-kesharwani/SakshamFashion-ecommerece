@@ -60,6 +60,7 @@ const notificationRoutes = require("./Routes/notificationRoutes");
 const bannerRoutes = require("./Routes/bannerRoutes");
 
 const uploadRoutes = require("./Routes/uploadRoutes");
+const errorHandler = require("./Middleware/errorHandler").default;
 
 
 app.use("/api/auth/request-otp", authLimiter);
@@ -77,7 +78,9 @@ app.use("/api/stats", statsRoutes);
 app.use("/api/healthCheck", (req, res) => {
   console.log("Api is running Fine");
   return res.status(200).send("OK");
-})
+});
+
+app.use(errorHandler);
 // MongoDB Connection
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/sakshamfashion";
 

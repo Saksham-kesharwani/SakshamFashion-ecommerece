@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const asyncHandler = require('../Middleware/asyncHandler').default;
 const { 
     getCart, 
     addToCart, 
@@ -10,11 +11,11 @@ const {
 } = require('../Controllers/cartController');
 const authMiddleware = require('../Middleware/authMiddleware');
 
-router.get('/', authMiddleware, getCart);
-router.post('/add', authMiddleware, addToCart);
-router.post('/sync', authMiddleware, syncCart);
-router.delete('/remove', authMiddleware, removeFromCart);
-router.put('/update', authMiddleware, updateQuantity);
-router.delete('/clear', authMiddleware, clearCart);
+router.get('/', authMiddleware, asyncHandler(getCart));
+router.post('/add', authMiddleware, asyncHandler(addToCart));
+router.post('/sync', authMiddleware, asyncHandler(syncCart));
+router.delete('/remove', authMiddleware, asyncHandler(removeFromCart));
+router.put('/update', authMiddleware, asyncHandler(updateQuantity));
+router.delete('/clear', authMiddleware, asyncHandler(clearCart));
 
 module.exports = router;

@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const asyncHandler = require('../Middleware/asyncHandler').default;
 const {
     getAllProducts,
     getProductById,
@@ -13,11 +14,11 @@ const adminMiddleware = require('../Middleware/adminMiddleware');
 const { productValidationRules, validate } = require('../Middleware/validationMiddleware');
 
 // Define routes
-router.get('/suggestions', getProductSuggestions);
-router.get('/', getAllProducts);
-router.get('/:id', getProductById);
-router.post('/addNew', authMiddleware, adminMiddleware, productValidationRules, validate, addNewProduct);
-router.put('/:id', authMiddleware, adminMiddleware, productValidationRules, validate, updateProduct);
-router.delete('/:id', authMiddleware, adminMiddleware, deleteProduct);
+router.get('/suggestions', asyncHandler(getProductSuggestions));
+router.get('/', asyncHandler(getAllProducts));
+router.get('/:id', asyncHandler(getProductById));
+router.post('/addNew', authMiddleware, adminMiddleware, productValidationRules, validate, asyncHandler(addNewProduct));
+router.put('/:id', authMiddleware, adminMiddleware, productValidationRules, validate, asyncHandler(updateProduct));
+router.delete('/:id', authMiddleware, adminMiddleware, asyncHandler(deleteProduct));
 
 module.exports = router;

@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
+const asyncHandler = require('../Middleware/asyncHandler').default;
 const { storage } = require('../cloudConfig');
 const upload = multer({ storage });
 const { uploadImage } = require('../Controllers/uploadController');
@@ -18,10 +19,10 @@ router.post('/', authMiddleware, adminMiddleware, (req, res, next) => {
         }
         next();
     });
-}, uploadImage);
+}, asyncHandler(uploadImage));
 
 // Add DELETE route
 const { deleteImage } = require('../Controllers/uploadController');
-router.delete('/', authMiddleware, adminMiddleware, deleteImage);
+router.delete('/', authMiddleware, adminMiddleware, asyncHandler(deleteImage));
 
 module.exports = router;
